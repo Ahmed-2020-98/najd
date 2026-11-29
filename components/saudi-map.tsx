@@ -1,0 +1,57 @@
+import { SAUDI_HUBS, SAUDI_PATH, SAUDI_VIEWBOX } from "@/lib/saudi-map";
+
+const labelled = new Set(["Riyadh", "Jubail", "Dammam", "Jeddah", "Yanbu", "Jazan"]);
+
+/** Saudi Arabia outline (Natural Earth data) with industrial hubs we can mobilize to. */
+export function SaudiMap({ className = "" }: { className?: string }) {
+  const riyadh = SAUDI_HUBS.find((h) => h.name === "Riyadh")!;
+  return (
+    <svg viewBox={SAUDI_VIEWBOX} className={className} role="img" aria-label="Map of Saudi Arabia showing coverage across major industrial hubs: Riyadh, Jubail, Dammam, Jeddah, Yanbu and Jazan">
+      <defs>
+        <radialGradient id="ksa-fill" cx="0.6" cy="0.45">
+          <stop offset="0" stopColor="#2b3a85" />
+          <stop offset="1" stopColor="#121a3f" />
+        </radialGradient>
+        <pattern id="ksa-dots" width="9" height="9" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="1.1" fill="#6b7cc4" fillOpacity="0.45" />
+        </pattern>
+      </defs>
+      <path d={SAUDI_PATH} fill="url(#ksa-fill)" stroke="#6b7cc4" strokeWidth="1.5" />
+      <path d={SAUDI_PATH} fill="url(#ksa-dots)" />
+      {SAUDI_HUBS.filter((h) => h.name !== "Riyadh").map((h) => (
+        <path
+          key={`r-${h.name}`}
+          d={`M${riyadh.x} ${riyadh.y} Q ${(riyadh.x + h.x) / 2} ${Math.min(riyadh.y, h.y) - 40} ${h.x} ${h.y}`}
+          fill="none"
+          stroke="#29c8ff"
+          strokeOpacity="0.55"
+          strokeWidth="1.5"
+          strokeDasharray="4 6"
+        >
+          <animate attributeName="stroke-dashoffset" from="40" to="0" dur="2.4s" repeatCount="indefinite" />
+        </path>
+      ))}
+      {SAUDI_HUBS.map((h) => (
+        <g key={h.name} transform={`translate(${h.x} ${h.y})`}>
+          <circle r="14" fill="#29c8ff" fillOpacity="0.15">
+            <animate attributeName="r" values="5;18;5" dur="3s" repeatCount="indefinite" />
+            <animate attributeName="fill-opacity" values="0.35;0;0.35" dur="3s" repeatCount="indefinite" />
+          </circle>
+          <circle r={h.name === "Riyadh" ? 6 : 4.5} fill={h.name === "Riyadh" ? "#ffffff" : "#29c8ff"} />
+          {labelled.has(h.name) && (
+            <text
+              x={h.name === "Jeddah" || h.name === "Yanbu" ? -10 : 10}
+              y={h.name === "Dammam" ? 16 : h.name === "Jubail" ? -8 : 4}
+              textAnchor={h.name === "Jeddah" || h.name === "Yanbu" ? "end" : "start"}
+              fill="#e8ecf8"
+              fontSize="14"
+              fontWeight="600"
+            >
+              {h.name}
+            </text>
+          )}
+        </g>
+      ))}
+    </svg>
+  );
+}
