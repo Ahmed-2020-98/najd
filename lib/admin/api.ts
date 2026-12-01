@@ -19,9 +19,10 @@ export class ApiError extends Error {
 
 /** Calls the Laravel API with the signed-in user's token. Redirects to login when it is missing or expired. */
 export async function adminFetch<T = unknown>(path: string, init: RequestInit = {}): Promise<T> {
-  if (!API) throw new ApiError(503, "CMS_API_URL is not configured.");
+  // Read the session first: it makes every dashboard page request-time (never prerendered).
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!token) redirect("/admin/login");
+  // No backend configured yet (e.g. before hosting): the login page explains this.
+  if (!API || !token) redirect("/admin/login");
 
   const headers = new Headers(init.headers);
   headers.set("Accept", "application/json");

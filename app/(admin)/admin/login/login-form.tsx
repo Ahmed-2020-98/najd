@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { login } from "../actions";
 
-export function LoginForm() {
+export function LoginForm({ configured }: { configured: boolean }) {
   const [state, action, pending] = useActionState(login, undefined);
   return (
     <Card className="w-full max-w-sm">
@@ -19,6 +19,11 @@ export function LoginForm() {
         <CardDescription>سجّل الدخول لتعديل محتوى الموقع</CardDescription>
       </CardHeader>
       <CardContent>
+        {!configured && (
+          <Alert className="mb-4">
+            <AlertDescription>لوحة التحكم غير متصلة بالخادم بعد. ستعمل بعد رفع الباك اند (Laravel) على الاستضافة وضبط CMS_API_URL.</AlertDescription>
+          </Alert>
+        )}
         <form action={action} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="email">البريد الإلكتروني</Label>
@@ -33,7 +38,7 @@ export function LoginForm() {
               <AlertDescription>{state.error}</AlertDescription>
             </Alert>
           )}
-          <Button type="submit" className="w-full" disabled={pending}>
+          <Button type="submit" className="w-full" disabled={pending || !configured}>
             {pending ? "جارٍ الدخول…" : "دخول"}
           </Button>
         </form>
