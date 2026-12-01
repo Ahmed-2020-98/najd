@@ -55,7 +55,7 @@ export function SaudiMap({ className = "", locale = "en", theme = "light" }: { c
         </path>
       ))}
       {SAUDI_HUBS.map((h) => (
-        <g key={h.name} transform={`translate(${h.x} ${h.y})`}>
+        <g key={h.name} className="map-hub" transform={`translate(${h.x} ${h.y})`}>
           <circle r="14" fill={k.pulse} fillOpacity="0.15">
             <animate attributeName="r" values="5;18;5" dur="3s" repeatCount="indefinite" />
             <animate attributeName="fill-opacity" values="0.35;0;0.35" dur="3s" repeatCount="indefinite" />

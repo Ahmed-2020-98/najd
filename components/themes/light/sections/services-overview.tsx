@@ -24,7 +24,7 @@ export function ServicesOverview({ c, locale, learnMore }: SectionProps<"service
           title={<Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />}
           intro={tr(c.intro, locale)}
         />
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="dim-siblings mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {c.items.map((it, i) => (
             <Reveal key={i} delay={(i % 3) * 90} className="lift group relative">
               <Reticle />

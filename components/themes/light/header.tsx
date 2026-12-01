@@ -70,7 +70,7 @@ export function Header({
               href={l.href}
               aria-current={isActive(l.href) ? "page" : undefined}
               className={`relative px-3 py-2 text-sm font-medium transition hover:text-indigo ${
-                isActive(l.href) ? "text-indigo after:absolute after:inset-x-3 after:-bottom-[19px] after:h-0.5 after:bg-indigo" : "text-ink/75"
+                isActive(l.href) ? "text-indigo after:absolute after:inset-x-3 after:-bottom-[19px] after:h-0.5 after:bg-indigo" : "nav-line text-ink/75"
               }`}
             >
               {l.label}
@@ -78,11 +78,11 @@ export function Header({
           ))}
         </nav>
         <div className="flex items-center gap-3">
-          <ThemeToggle locale={locale} className="border border-line text-ink hover:border-indigo hover:text-indigo" />
+          <ThemeToggle locale={locale} className="border border-line text-ink hover:border-indigo hover:text-indigo [&_svg]:transition-transform [&_svg]:duration-500 hover:[&_svg]:rotate-45" />
           {langSwitch("hidden sm:inline-flex")}
           <Link
             href={localize("/contact", locale)}
-            className="chamfer chamfer-sm hidden bg-indigo px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-deep sm:inline-flex"
+            className="btn-sheen chamfer chamfer-sm hidden bg-indigo px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-deep sm:inline-flex"
           >
             {ctaLabel}
           </Link>

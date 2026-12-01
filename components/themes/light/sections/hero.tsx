@@ -62,11 +62,12 @@ export function Hero({ c, locale }: SectionProps<"hero">) {
           {c.stats.map((s, i) => (
             <div
               key={i}
-              className={`flex flex-col gap-1.5 py-7 pe-4 ${i % 2 === 1 ? "border-s border-line ps-5" : ""} ${i > 0 ? "lg:border-s lg:border-line lg:ps-6" : ""} ${i > 1 ? "border-t border-line lg:border-t-0" : ""}`}
+              className={`group relative flex flex-col gap-1.5 py-7 pe-4 transition-colors duration-300 hover:bg-white ${i % 2 === 1 ? "border-s border-line ps-5" : ""} ${i > 0 ? "lg:border-s lg:border-line lg:ps-6" : ""} ${i > 1 ? "border-t border-line lg:border-t-0" : ""}`}
             >
+              <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-indigo transition-transform duration-300 group-hover:scale-x-100 rtl:origin-right" aria-hidden="true" />
               <dt className="order-2 text-sm leading-snug text-muted">{tr(s.label, locale)}</dt>
               <dd className="order-1 flex items-baseline gap-2 font-display text-2xl font-bold text-ink sm:text-3xl">
-                <span className="tabular text-xs font-semibold text-cyan-deep">0{i + 1}</span>
+                <span className="tabular text-xs font-semibold text-cyan-deep transition-colors group-hover:text-indigo">0{i + 1}</span>
                 {tr(s.value, locale)}
               </dd>
             </div>

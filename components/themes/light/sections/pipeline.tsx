@@ -37,7 +37,7 @@ export function Pipeline({ c, locale }: SectionProps<"pipeline">) {
             <p className="mt-4 text-sm text-muted/80">{tr(c.sliderHint, locale)}</p>
           </Reveal>
         </div>
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="dim-siblings mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {c.systems.map((s, i) => {
             const photo = s.image.src.includes("/img/") || s.image.src.includes("/illustrations/");
             return (

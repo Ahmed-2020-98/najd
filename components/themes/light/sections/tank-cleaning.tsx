@@ -43,7 +43,7 @@ export function TankCleaning({ c, locale }: SectionProps<"tankCleaning">) {
           </Reveal>
         </div>
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="dim-siblings mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {c.features.map((f, i) => (
             <ChamferCard key={i} delay={i * 80} tone="dark" code={`C-0${i + 1}`}>
               <div className="p-6">

@@ -6,7 +6,7 @@ export function PrimaryButton({ href, children, tone = "light" }: { href: string
   return (
     <Link
       href={href}
-      className={`chamfer chamfer-sm group inline-flex items-center gap-3 px-6 py-3.5 font-semibold transition ${
+      className={`btn-sheen chamfer chamfer-sm group inline-flex items-center gap-3 px-6 py-3.5 font-semibold transition ${
         tone === "dark" ? "bg-cyan text-ink hover:bg-white" : "bg-indigo text-white hover:bg-indigo-deep"
       }`}
     >
@@ -21,8 +21,8 @@ export function TextLink({ href, children, tone = "light" }: { href: string; chi
   return (
     <Link
       href={href}
-      className={`group inline-flex items-center gap-2 border-b-2 pb-1 font-semibold transition ${
-        tone === "dark" ? "border-white/30 text-white hover:border-cyan" : "border-indigo/30 text-ink hover:border-indigo"
+      className={`link-draw group inline-flex items-center gap-2 border-b-2 pb-1 font-semibold transition ${
+        tone === "dark" ? "border-white/30 text-white hover:border-cyan" : "border-indigo/20 text-ink hover:text-indigo"
       }`}
     >
       {children}

@@ -18,7 +18,7 @@ export function Why({ c, locale }: SectionProps<"why">) {
               {c.reasons.map((r, i) => (
                 <ChamferCard key={i} delay={i * 90}>
                   <div className="flex gap-5 p-6">
-                    <span className="tabular font-display text-2xl font-bold text-indigo">0{i + 1}</span>
+                    <span className="tabular inline-flex h-11 w-11 shrink-0 items-center justify-center border border-line font-display text-lg font-bold text-indigo transition-colors duration-300 group-hover:border-indigo group-hover:bg-indigo group-hover:text-white">0{i + 1}</span>
                     <div>
                       <h3 className="font-display text-lg font-bold text-ink">{tr(r.title, locale)}</h3>
                       <p className="mt-2 text-sm leading-relaxed text-muted">{tr(r.body, locale)}</p>
@@ -40,8 +40,8 @@ export function Why({ c, locale }: SectionProps<"why">) {
             {/* Labels follow the image's fixed left-to-right panel order. */}
             <div dir="ltr" className="grid grid-cols-4 border-t border-line bg-white text-center text-xs font-semibold uppercase tracking-[0.16em] text-ink sm:text-sm">
               {c.environments.map((e, i) => (
-                <span key={i} className={`py-3 ${i > 0 ? "border-l border-line" : ""}`}>
-                  <span className="tabular me-1.5 text-indigo">0{i + 1}</span>
+                <span key={i} className={`group py-3 transition-colors duration-300 hover:bg-indigo-wash ${i > 0 ? "border-l border-line" : ""}`}>
+                  <span className="tabular me-1.5 text-indigo transition-colors group-hover:text-cyan-deep">0{i + 1}</span>
                   {tr(e, locale)}
                 </span>
               ))}

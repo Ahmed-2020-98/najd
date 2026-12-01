@@ -23,7 +23,7 @@ export function TankInspection({ c, locale }: SectionProps<"tankInspection">) {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="dim-siblings mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {c.methods.map((m, i) => (
             <ChamferCard key={i} delay={(i % 3) * 90} code={`T-0${i + 1}`}>
               <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-paper">

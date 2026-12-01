@@ -38,6 +38,7 @@ export function Photo({
         preload={preload}
         className={`${className} ${zoom ? "transition-transform duration-700 group-hover:scale-[1.03]" : ""}`}
       />
+      <span className="scan-line" aria-hidden="true" />
     </div>
   );
 }

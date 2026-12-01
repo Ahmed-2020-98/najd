@@ -13,7 +13,7 @@ export function Equipment({ c, locale }: SectionProps<"equipment">) {
       <GeodesicCage className="pointer-events-none absolute -end-40 top-6 h-[520px] w-[520px] opacity-60 sm:-end-24 lg:end-0" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading index="08" eyebrow={tr(c.eyebrow, locale)} title={<Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />} intro={tr(c.intro, locale)} />
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
+        <div className="dim-siblings mt-14 grid gap-6 md:grid-cols-2">
           {c.items.map((k, i) => (
             <ChamferCard key={i} delay={(i % 2) * 110} code={`E-0${i + 1}`} label={k.name}>
               <div className={`relative aspect-[16/10] overflow-hidden border-b border-line ${productBackdrop}`}>
