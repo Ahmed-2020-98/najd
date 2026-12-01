@@ -1,24 +1,28 @@
 import { getContent } from "@/lib/content";
 import { tr, type Locale } from "@/lib/i18n";
-import { Header } from "./header";
-import { Footer } from "./sections/contact";
+import { Header as DarkHeader } from "./themes/dark/header";
+import { Footer as DarkFooter } from "./themes/dark/sections/contact";
+import { Header as LightHeader } from "./themes/light/header";
+import { Footer as LightFooter } from "./themes/light/sections/contact";
+import { Themed } from "./themed";
 
-/** Header + page + footer, with navigation labels from the CMS. */
+/** Header + page + footer, in both designs (CSS shows the active one). */
 export async function SiteChrome({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   const { sections } = await getContent();
   const site = sections.site;
   if (!site) return <main>{children}</main>;
+  const headerProps = {
+    locale,
+    nav: site.nav.map((n) => ({ href: n.href, label: tr(n.label, locale) })),
+    homeLabel: tr(site.homeLabel, locale),
+    contactLabel: tr(site.contactLabel, locale),
+    ctaLabel: tr(site.requestCta, locale),
+  };
   return (
     <>
-      <Header
-        locale={locale}
-        nav={site.nav.map((n) => ({ href: n.href, label: tr(n.label, locale) }))}
-        homeLabel={tr(site.homeLabel, locale)}
-        contactLabel={tr(site.contactLabel, locale)}
-        ctaLabel={tr(site.requestCta, locale)}
-      />
+      <Themed dark={<DarkHeader {...headerProps} />} light={<LightHeader {...headerProps} />} />
       <main>{children}</main>
-      <Footer site={site} locale={locale} />
+      <Themed dark={<DarkFooter site={site} locale={locale} />} light={<LightFooter site={site} locale={locale} />} />
     </>
   );
 }

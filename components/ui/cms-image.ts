@@ -8,3 +8,6 @@ import { tr, type Locale } from "@/lib/i18n";
 export const flip = (img: Pick<ImageField, "flip"> | undefined) => (img?.flip ? "rtl:-scale-x-100" : "");
 
 export const alt = (img: ImageField | undefined, locale: Locale) => (img?.alt ? tr(img.alt, locale) : "");
+
+/** The dark design's image: uses `srcDark` when an editor set one (e.g. a photo where the light design uses an illustration). */
+export const darkSrc = (img: { src: string; srcDark?: string }) => img.srcDark || img.src;

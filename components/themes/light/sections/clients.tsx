@@ -1,8 +1,8 @@
 import Image from "next/image";
 import type { SectionProps } from "@/lib/content";
 import { tr } from "@/lib/i18n";
-import { Reveal } from "../reveal";
-import { SectionHeading } from "../section-heading";
+import { Reveal } from "@/components/reveal";
+import { SectionHeading } from "@/components/themes/light/section-heading";
 
 export function Clients({ c, locale }: SectionProps<"clients">) {
   return (

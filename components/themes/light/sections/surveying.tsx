@@ -1,10 +1,10 @@
 import type { SectionProps } from "@/lib/content";
 import { tr } from "@/lib/i18n";
-import { ImageCard } from "../image-card";
-import { PointCloud } from "../point-cloud";
-import { Reveal } from "../reveal";
-import { Accent, SectionHeading } from "../section-heading";
-import { alt } from "../ui/cms-image";
+import { ImageCard } from "@/components/themes/light/image-card";
+import { PointCloud } from "@/components/point-cloud";
+import { Reveal } from "@/components/reveal";
+import { Accent, SectionHeading } from "@/components/themes/light/section-heading";
+import { alt } from "@/components/ui/cms-image";
 
 export function Surveying({ c, locale }: SectionProps<"surveying">) {
   return (

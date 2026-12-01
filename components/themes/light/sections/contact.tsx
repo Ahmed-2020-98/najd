@@ -1,12 +1,12 @@
 import Image from "next/image";
 import type { SectionProps } from "@/lib/content";
 import { tr, type Locale } from "@/lib/i18n";
-import { NajdLogo, SaduPattern } from "../brand";
-import { Reveal } from "../reveal";
-import { Accent, SectionHeading } from "../section-heading";
-import { Arrow } from "../ui/arrow";
-import { ChamferCard, ChamferFrame } from "../ui/chamfer-card";
-import { flip } from "../ui/cms-image";
+import { NajdLogo, SaduPattern } from "@/components/brand";
+import { Reveal } from "@/components/reveal";
+import { Accent, SectionHeading } from "@/components/themes/light/section-heading";
+import { Arrow } from "@/components/ui/arrow";
+import { ChamferCard, ChamferFrame } from "@/components/ui/chamfer-card";
+import { flip } from "@/components/ui/cms-image";
 
 type Channels = SectionProps<"site">["c"]["channels"];
 

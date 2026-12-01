@@ -1,9 +1,9 @@
 import type { SectionProps } from "@/lib/content";
 import { tr } from "@/lib/i18n";
-import { SaduPattern } from "../brand";
-import { SectionHeading } from "../section-heading";
-import { ChamferCard } from "../ui/chamfer-card";
-import { ValueIcon } from "../ui/value-icons";
+import { SaduPattern } from "@/components/brand";
+import { SectionHeading } from "@/components/themes/light/section-heading";
+import { ChamferCard } from "@/components/ui/chamfer-card";
+import { ValueIcon } from "@/components/ui/value-icons";
 
 export function Values({ c, locale }: SectionProps<"values">) {
   return (

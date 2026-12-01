@@ -1,11 +1,11 @@
 import Image from "next/image";
 import type { SectionProps } from "@/lib/content";
 import { tr } from "@/lib/i18n";
-import { ImageCard } from "../image-card";
-import { Reveal } from "../reveal";
-import { Accent, SectionHeading } from "../section-heading";
-import { ChamferFrame } from "../ui/chamfer-card";
-import { alt, flip } from "../ui/cms-image";
+import { ImageCard } from "@/components/themes/light/image-card";
+import { Reveal } from "@/components/reveal";
+import { Accent, SectionHeading } from "@/components/themes/light/section-heading";
+import { ChamferFrame } from "@/components/ui/chamfer-card";
+import { alt, flip } from "@/components/ui/cms-image";
 
 export function Services({ c, locale }: SectionProps<"services">) {
   return (

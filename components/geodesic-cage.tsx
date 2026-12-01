@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 /** Abstract rotating geodesic cage (nod to collision-tolerant drones). Pauses off-screen. */
-export function GeodesicCage({ className = "" }: { className?: string }) {
+export function GeodesicCage({ className = "", theme = "light" }: { className?: string; theme?: "light" | "dark" }) {
   const mount = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -21,10 +21,10 @@ export function GeodesicCage({ className = "" }: { className?: string }) {
 
     const group = new THREE.Group();
     const geo = new THREE.IcosahedronGeometry(1.9, 1);
-    group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x4b5eaa, transparent: true, opacity: 0.35 })));
-    const nodes = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0x0a8fc2, size: 0.07 }));
+    group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial(theme === "dark" ? { color: 0x6b7cc4, transparent: true, opacity: 0.9 } : { color: 0x4b5eaa, transparent: true, opacity: 0.35 })));
+    const nodes = new THREE.Points(geo, new THREE.PointsMaterial(theme === "dark" ? { color: 0x29c8ff, size: 0.09 } : { color: 0x0a8fc2, size: 0.07 }));
     group.add(nodes);
-    const inner = new THREE.Mesh(new THREE.OctahedronGeometry(0.55, 0), new THREE.MeshBasicMaterial({ color: 0x29c8ff, wireframe: true, transparent: true, opacity: 0.6 }));
+    const inner = new THREE.Mesh(new THREE.OctahedronGeometry(0.55, 0), new THREE.MeshBasicMaterial(theme === "dark" ? { color: 0x29c8ff, wireframe: true } : { color: 0x29c8ff, wireframe: true, transparent: true, opacity: 0.6 }));
     group.add(inner);
     scene.add(group);
 
@@ -72,7 +72,7 @@ export function GeodesicCage({ className = "" }: { className?: string }) {
       renderer.dispose();
       el.removeChild(renderer.domElement);
     };
-  }, []);
+  }, [theme]);
 
   return <div ref={mount} className={className} aria-hidden="true" />;
 }

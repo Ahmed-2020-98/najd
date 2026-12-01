@@ -1,10 +1,10 @@
 import Image from "next/image";
 import type { SectionProps } from "@/lib/content";
 import { tr } from "@/lib/i18n";
-import { GeodesicCageLazy as GeodesicCage } from "../geodesic-cage-lazy";
-import { Chips } from "../image-card";
-import { Accent, SectionHeading } from "../section-heading";
-import { ChamferCard } from "../ui/chamfer-card";
+import { GeodesicCageLazy as GeodesicCage } from "@/components/geodesic-cage-lazy";
+import { Chips } from "@/components/themes/light/image-card";
+import { Accent, SectionHeading } from "@/components/themes/light/section-heading";
+import { ChamferCard } from "@/components/ui/chamfer-card";
 import { productBackdrop } from "./services-overview";
 
 export function Equipment({ c, locale }: SectionProps<"equipment">) {

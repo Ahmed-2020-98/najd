@@ -28,6 +28,8 @@
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui;
 
   --animate-float: float 7s ease-in-out infinite;
+  --animate-scan: scan 3.2s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
 }
 
 @keyframes float {
@@ -120,4 +122,82 @@ body {
 }
 [dir="rtl"] .font-display {
   font-stretch: normal;
+}
+
+/* ------------------------------------------------------------------ */
+/* Two designs, one page: dark (previous design) and light (new design). */
+/* <html data-theme> is set before paint by components/theme-script.tsx. */
+/* Without JavaScript the dark design shows.                            */
+/* ------------------------------------------------------------------ */
+:root:not([data-theme="light"]) .theme-light,
+:root[data-theme="light"] .theme-dark {
+  display: none;
+}
+:root:not([data-theme="light"]),
+:root:not([data-theme="light"]) body {
+  background: #060a1c;
+  color-scheme: dark;
+}
+
+/* Restore the previous design's tokens inside the dark design. Tailwind v4 utilities
+   read these variables at runtime, so the restored components render exactly as before. */
+.theme-dark {
+  --color-ink: #060a1c;
+  --color-ink-2: #0b1230;
+  --color-ink-3: #121a3f;
+  --color-cyan-deep: #0aa6dd;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui;
+  --animate-float: float-dark 7s ease-in-out infinite;
+  color: #e8ecf8;
+  font-family: var(--font-sans);
+}
+.lang-ar .theme-dark {
+  --font-display: var(--font-plex-arabic), ui-sans-serif, system-ui;
+  --font-sans: var(--font-plex-arabic), ui-sans-serif, system-ui;
+}
+.theme-dark .font-display {
+  font-stretch: normal;
+}
+
+@keyframes float-dark {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(1.5deg); }
+}
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* Previous design's utilities (used only by components/themes/dark). */
+.text-gradient {
+  background: linear-gradient(100deg, #ffffff 10%, var(--color-cyan) 60%, var(--color-indigo-soft));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[dir="rtl"] .text-gradient {
+  background-image: linear-gradient(260deg, #ffffff 10%, var(--color-cyan) 60%, var(--color-indigo-soft));
+}
+.glass {
+  background: rgba(14, 22, 56, 0.55);
+  border: 1px solid rgba(120, 140, 220, 0.18);
+  backdrop-filter: blur(14px);
+}
+.grid-lines {
+  background-image:
+    linear-gradient(rgba(75, 94, 170, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(75, 94, 170, 0.14) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.theme-dark .reveal {
+  transform: translateY(28px);
+  transition-duration: 0.8s;
+}
+.theme-dark .reveal.is-visible {
+  transform: none;
 }

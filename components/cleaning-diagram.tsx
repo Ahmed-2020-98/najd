@@ -31,23 +31,24 @@ const L = {
 };
 
 /** Simplified, code-built view of the multi-robot Zone 0 tank-cleaning setup. */
-export function CleaningDiagram({ locale = "en" }: { locale?: Locale }) {
+export function CleaningDiagram({ locale = "en", idPrefix = "cd" }: { locale?: Locale; idPrefix?: string }) {
   const t = L[locale];
+  const id = (name: string) => `${idPrefix}-${name}`;
   return (
-    <svg viewBox="0 0 800 430" direction="ltr" className="h-auto w-full" role="img" aria-labelledby="cd-title cd-desc">
-      <title id="cd-title">{t.title}</title>
-      <desc id="cd-desc">{t.desc}</desc>
+    <svg viewBox="0 0 800 430" direction="ltr" className="h-auto w-full" role="img" aria-labelledby={`${id("title")} ${id("desc")}`}>
+      <title id={id("title")}>{t.title}</title>
+      <desc id={id("desc")}>{t.desc}</desc>
       <defs>
-        <linearGradient id="cd-wall" x1="0" x2="1">
+        <linearGradient id={id("wall")} x1="0" x2="1">
           <stop offset="0" stopColor="#1b2660" />
           <stop offset="0.5" stopColor="#2b3a85" />
           <stop offset="1" stopColor="#1b2660" />
         </linearGradient>
-        <radialGradient id="cd-floor">
+        <radialGradient id={id("floor")}>
           <stop offset="0" stopColor="#3a2a10" />
           <stop offset="1" stopColor="#120c05" />
         </radialGradient>
-        <marker id="cd-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <marker id={id("arrow")} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0 0 10 5 0 10z" fill="#29c8ff" />
         </marker>
       </defs>
@@ -55,8 +56,8 @@ export function CleaningDiagram({ locale = "en" }: { locale?: Locale }) {
       <ellipse cx="400" cy="300" rx="380" ry="118" fill="none" stroke="#ffb547" strokeOpacity="0.35" strokeDasharray="6 8" />
       <text x="24" y="424" fill="#ffb547" fontSize="13" fontWeight="600" letterSpacing="2">{t.zone1}</text>
       {/* tank */}
-      <path d="M150 120 V290 A250 82 0 0 0 650 290 V120" fill="url(#cd-wall)" stroke="#4b5eaa" />
-      <ellipse cx="400" cy="290" rx="250" ry="82" fill="url(#cd-floor)" stroke="#6b7cc4" />
+      <path d="M150 120 V290 A250 82 0 0 0 650 290 V120" fill={`url(#${id("wall")})`} stroke="#4b5eaa" />
+      <ellipse cx="400" cy="290" rx="250" ry="82" fill={`url(#${id("floor")})`} stroke="#6b7cc4" />
       <ellipse cx="400" cy="120" rx="250" ry="40" fill="#0b1230" stroke="#6b7cc4" />
       <text x="400" y="128" textAnchor="middle" fill="#ffb547" fontSize="14" fontWeight="700" letterSpacing="3">{t.zone0}</text>
       {/* robots */}
@@ -69,8 +70,8 @@ export function CleaningDiagram({ locale = "en" }: { locale?: Locale }) {
       ))}
       <text x="395" y="345" textAnchor="middle" fill="#e8ecf8" fontSize="13">{t.robots}</text>
       {/* hoses to pits */}
-      <path d="M290 300 C220 320 170 330 120 330" fill="none" stroke="#29c8ff" strokeWidth="2.5" markerEnd="url(#cd-arrow)" />
-      <path d="M500 282 C590 300 640 330 690 330" fill="none" stroke="#29c8ff" strokeWidth="2.5" markerEnd="url(#cd-arrow)" />
+      <path d="M290 300 C220 320 170 330 120 330" fill="none" stroke="#29c8ff" strokeWidth="2.5" markerEnd={`url(#${id("arrow")})`} />
+      <path d="M500 282 C590 300 640 330 690 330" fill="none" stroke="#29c8ff" strokeWidth="2.5" markerEnd={`url(#${id("arrow")})`} />
       <text x="110" y="302" textAnchor="middle" fill="#29c8ff" fontSize="12">{t.rate}</text>
       <text x="700" y="302" textAnchor="middle" fill="#29c8ff" fontSize="12">{t.rate}</text>
       {/* pits */}
@@ -89,7 +90,7 @@ export function CleaningDiagram({ locale = "en" }: { locale?: Locale }) {
         </g>
       ))}
       {/* to recovery */}
-      <path d="M705 360 C705 400 560 410 470 412" fill="none" stroke="#29c8ff" strokeWidth="2.5" strokeDasharray="5 6" markerEnd="url(#cd-arrow)" />
+      <path d="M705 360 C705 400 560 410 470 412" fill="none" stroke="#29c8ff" strokeWidth="2.5" strokeDasharray="5 6" markerEnd={`url(#${id("arrow")})`} />
       <rect x="275" y="396" width="215" height="30" rx="15" fill="#ffb547" />
       <text x="382" y="416" textAnchor="middle" fill="#060a1c" fontSize="12" fontWeight="700">{t.recovery}</text>
     </svg>

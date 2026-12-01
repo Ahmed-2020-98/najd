@@ -1,13 +1,13 @@
 import Image from "next/image";
 import type { SectionProps } from "@/lib/content";
 import { tr } from "@/lib/i18n";
-import { SaduPattern } from "../brand";
-import { CleaningDiagram } from "../cleaning-diagram";
-import { CountUp } from "../count-up";
-import { Reveal } from "../reveal";
-import { Accent, SectionHeading } from "../section-heading";
-import { ChamferCard, Reticle } from "../ui/chamfer-card";
-import { alt, flip } from "../ui/cms-image";
+import { SaduPattern } from "@/components/brand";
+import { CleaningDiagram } from "@/components/cleaning-diagram";
+import { CountUp } from "@/components/count-up";
+import { Reveal } from "@/components/reveal";
+import { Accent, SectionHeading } from "@/components/themes/light/section-heading";
+import { ChamferCard, Reticle } from "@/components/ui/chamfer-card";
+import { alt, flip } from "@/components/ui/cms-image";
 
 /** Second navy accent band: the flagship N-MER robot. */
 export function TankCleaning({ c, locale }: SectionProps<"tankCleaning">) {

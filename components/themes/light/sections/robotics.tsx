@@ -1,10 +1,10 @@
 import Image from "next/image";
 import type { SectionProps } from "@/lib/content";
 import { tr } from "@/lib/i18n";
-import { Chips, ImageCard } from "../image-card";
-import { Accent, SectionHeading } from "../section-heading";
-import { ChamferCard } from "../ui/chamfer-card";
-import { alt } from "../ui/cms-image";
+import { Chips, ImageCard } from "@/components/themes/light/image-card";
+import { Accent, SectionHeading } from "@/components/themes/light/section-heading";
+import { ChamferCard } from "@/components/ui/chamfer-card";
+import { alt } from "@/components/ui/cms-image";
 import { productBackdrop } from "./services-overview";
 
 export function Robotics({ c, locale }: SectionProps<"robotics">) {

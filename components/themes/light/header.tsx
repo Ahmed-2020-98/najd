@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { href as localize, switchLocalePath, type Locale } from "@/lib/i18n";
-import { NajdLogo } from "./brand";
+import { NajdLogo } from "@/components/brand";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export type NavItem = { href: string; label: string };
 
@@ -77,6 +78,7 @@ export function Header({
           ))}
         </nav>
         <div className="flex items-center gap-3">
+          <ThemeToggle locale={locale} className="border border-line text-ink hover:border-indigo hover:text-indigo" />
           {langSwitch("hidden sm:inline-flex")}
           <Link
             href={localize("/contact", locale)}

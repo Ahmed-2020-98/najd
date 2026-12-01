@@ -1,4 +1,4 @@
-import { Reveal } from "./reveal";
+import { Reveal } from "@/components/reveal";
 
 /**
  * Section title with a coded eyebrow ("01 — Vision & Mission"), like a technical manual.

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ChamferCard } from "./ui/chamfer-card";
+import { ChamferCard } from "@/components/ui/chamfer-card";
 
 export function ImageCard({
   img,

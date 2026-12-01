@@ -12,7 +12,7 @@ export type Content = {
   source: "cms" | "fallback";
 };
 
-export type ImageField = { src: string; alt?: { en: string; ar?: string }; flip?: boolean; width?: number; height?: number };
+export type ImageField = { src: string; srcDark?: string; alt?: { en: string; ar?: string }; flip?: boolean; width?: number; height?: number };
 
 const API = process.env.CMS_API_URL?.replace(/\/$/, "");
 
@@ -57,7 +57,7 @@ function withMediaHost<T>(node: T): T {
   if (node && typeof node === "object") {
     const out: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(node)) {
-      out[k] = k === "src" && typeof v === "string" && v.startsWith("/storage/") ? `${API}${v}` : withMediaHost(v);
+      out[k] = (k === "src" || k === "srcDark") && typeof v === "string" && v.startsWith("/storage/") ? `${API}${v}` : withMediaHost(v);
     }
     return out as T;
   }

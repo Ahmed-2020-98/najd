@@ -95,6 +95,7 @@ const FIELDS: Record<string, string> = {
   flip: "اقلبها في النسخة العربية (Flip in Arabic)",
   alt: "وصف الصورة لقارئات الشاشة (Alt text)",
   src: "مسار الصورة (Source)",
+  srcDark: "صورة الوضع الداكن (Dark mode image)",
 };
 
 export function fieldLabel(key: string | number): string {

@@ -2,13 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import type { SectionProps } from "@/lib/content";
 import { href, tr, type Locale } from "@/lib/i18n";
-import { Reveal } from "../reveal";
-import { Accent, SectionHeading } from "../section-heading";
-import { Arrow } from "../ui/arrow";
-import { BrandEmblem } from "../ui/brand-emblem";
-import { PrimaryButton, TextLink } from "../ui/buttons";
-import { ChamferFrame, DataHead, Reticle, SaduStrip } from "../ui/chamfer-card";
-import { flip } from "../ui/cms-image";
+import { Reveal } from "@/components/reveal";
+import { Accent, SectionHeading } from "@/components/themes/light/section-heading";
+import { Arrow } from "@/components/ui/arrow";
+import { BrandEmblem } from "@/components/ui/brand-emblem";
+import { PrimaryButton, TextLink } from "@/components/ui/buttons";
+import { ChamferFrame, DataHead, Reticle, SaduStrip } from "@/components/ui/chamfer-card";
+import { flip } from "@/components/ui/cms-image";
 
 /** Light backdrop for cut-out product photos. */
 export const productBackdrop = "bg-[radial-gradient(ellipse_at_50%_75%,#ffffff_0%,#eef0f8_55%,#e3e6ef_100%)]";

@@ -1,10 +1,10 @@
 import Image from "next/image";
 import type { SectionProps } from "@/lib/content";
 import { href, tr } from "@/lib/i18n";
-import { SaduPattern } from "../brand";
-import { PrimaryButton, TextLink } from "../ui/buttons";
-import { Reticle } from "../ui/chamfer-card";
-import { alt, flip } from "../ui/cms-image";
+import { SaduPattern } from "@/components/brand";
+import { PrimaryButton, TextLink } from "@/components/ui/buttons";
+import { Reticle } from "@/components/ui/chamfer-card";
+import { alt, flip } from "@/components/ui/cms-image";
 
 /** Navy accent band: headline on one side, the illustration in a chamfered frame on the other. */
 export function Hero({ c, locale }: SectionProps<"hero">) {

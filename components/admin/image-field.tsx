@@ -10,13 +10,14 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { BilingualField } from "./json-form";
 
-type Img = { src: string; alt?: { en: string; ar?: string }; flip?: boolean; width?: number; height?: number; [k: string]: unknown };
+type Img = { src: string; srcDark?: string; alt?: { en: string; ar?: string }; flip?: boolean; width?: number; height?: number; [k: string]: unknown };
 
 /** Preview a stored src: site assets are relative to Next.js, uploads live on the API host. */
 export const previewSrc = (src: string, mediaBase: string) => (src.startsWith("/storage/") ? `${mediaBase}${src}` : src);
 
 export function ImageField({ label, value, mediaBase, onChange }: { label: string; value: Img; mediaBase: string; onChange: (v: Img) => void }) {
   const [open, setOpen] = useState(false);
+  const [openDark, setOpenDark] = useState(false);
   return (
     <fieldset className="space-y-3 rounded-lg border p-3 sm:p-4">
       <legend className="px-1 text-sm font-semibold">{label}</legend>
@@ -38,6 +39,35 @@ export function ImageField({ label, value, mediaBase, onChange }: { label: strin
           )}
         </div>
       </div>
+      {"srcDark" in value && (
+        <div className="flex flex-wrap items-start gap-4 border-t pt-3">
+          {/* eslint-disable-next-line @next/next/no-img-element -- admin preview */}
+          <img src={previewSrc(value.srcDark || value.src, mediaBase)} alt="" className="h-28 w-44 rounded-md border bg-neutral-900 object-contain" />
+          <div className="space-y-2">
+            <p className="text-sm font-medium">صورة الوضع الداكن (Dark mode image)</p>
+            <p className="max-w-xs text-xs text-muted-foreground">تظهر في التصميم الداكن بدلاً من الصورة الأساسية. اتركها فارغة لاستخدام نفس الصورة.</p>
+            <div className="flex gap-2">
+              <Button type="button" variant="outline" size="sm" onClick={() => setOpenDark(true)}>
+                <ImagePlus className="h-4 w-4" /> تغيير صورة الداكن
+              </Button>
+              {value.srcDark && (
+                <Button type="button" variant="ghost" size="sm" onClick={() => onChange({ ...value, srcDark: "" })}>
+                  استخدم نفس الصورة
+                </Button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+      <MediaPicker
+        open={openDark}
+        onOpenChange={setOpenDark}
+        mediaBase={mediaBase}
+        onPick={(m) => {
+          onChange({ ...value, srcDark: m.src });
+          setOpenDark(false);
+        }}
+      />
       {value.alt && <BilingualField hint={false} label="وصف الصورة لقارئات الشاشة (Alt text)" value={value.alt} onChange={(alt) => onChange({ ...value, alt })} />}
       <MediaPicker
         open={open}
