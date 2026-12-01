@@ -124,6 +124,79 @@ body {
   font-stretch: normal;
 }
 
+/* ---------- Light design polish ---------- */
+
+/* Brand duotone for photos (see components/ui/photo.tsx): grayscale x paper (multiply)
+   then lighten with indigo, so shadows become indigo and highlights paper white. */
+.duotone {
+  background-color: #f1f3fa;
+  isolation: isolate;
+}
+.duotone img {
+  filter: grayscale(1) contrast(1.12) brightness(1.04);
+  mix-blend-mode: multiply;
+  transition: filter 0.6s ease, transform 0.7s ease;
+}
+.duotone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #34448a;
+  mix-blend-mode: lighten;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+.group:hover .duotone img,
+.group:focus-within .duotone img {
+  filter: none;
+  mix-blend-mode: normal;
+}
+.group:hover .duotone::after,
+.group:focus-within .duotone::after {
+  opacity: 0;
+}
+
+/* Engineering grid paper: fine 24px lines with a stronger 120px major grid. */
+.blueprint {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(rgb(75 94 170 / 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(75 94 170 / 0.09) 1px, transparent 1px),
+    linear-gradient(rgb(75 94 170 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(75 94 170 / 0.045) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+}
+
+/* Hero entrance: one orchestrated, staggered reveal. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes draw-in {
+  from { opacity: 0; transform: translate(14px, 14px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.draw-in {
+  animation: draw-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Interaction basics: pointer on controls, a visible brand focus ring for keyboard users. */
+button,
+[role="button"],
+summary {
+  cursor: pointer;
+}
+.theme-light :where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-indigo);
+  outline-offset: 3px;
+}
+
 /* ------------------------------------------------------------------ */
 /* Two designs, one page: dark (previous design) and light (new design). */
 /* <html data-theme> is set before paint by components/theme-script.tsx. */

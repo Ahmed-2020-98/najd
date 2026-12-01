@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Photo } from "@/components/ui/photo";
 import type { SectionProps } from "@/lib/content";
 import { tr } from "@/lib/i18n";
 import { Reveal } from "@/components/reveal";
@@ -26,9 +27,7 @@ export function TankInspection({ c, locale }: SectionProps<"tankInspection">) {
           {c.methods.map((m, i) => (
             <ChamferCard key={i} delay={(i % 3) * 90} code={`T-0${i + 1}`}>
               <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-paper">
-                <div className={`absolute inset-0 ${flip(m.image)}`}>
-                  <Image src={m.image.src} alt={alt(m.image, locale)} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
-                </div>
+                <Photo src={m.image.src} alt={alt(m.image, locale)} flip={m.image.flip} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
               </div>
               <div className="p-6">
                 <h3 className="font-display text-lg font-bold text-ink">{tr(m.title, locale)}</h3>

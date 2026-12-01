@@ -7,7 +7,8 @@ import { Accent, SectionHeading } from "@/components/themes/light/section-headin
 import { Arrow } from "@/components/ui/arrow";
 import { BrandEmblem } from "@/components/ui/brand-emblem";
 import { PrimaryButton, TextLink } from "@/components/ui/buttons";
-import { ChamferFrame, DataHead, Reticle, SaduStrip } from "@/components/ui/chamfer-card";
+import { DataHead, Reticle } from "@/components/ui/chamfer-card";
+import { Photo } from "@/components/ui/photo";
 import { flip } from "@/components/ui/cms-image";
 
 /** Light backdrop for cut-out product photos. */
@@ -34,9 +35,7 @@ export function ServicesOverview({ c, locale, learnMore }: SectionProps<"service
                     {it.product ? (
                       <Image src={it.image.src} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-contain p-8 transition duration-700 group-hover:scale-105" />
                     ) : (
-                      <span className={`absolute inset-0 ${flip(it.image)}`}>
-                        <Image src={it.image.src} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
-                      </span>
+                      <Photo src={it.image.src} alt="" flip={it.image.flip} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
                     )}
                   </span>
                   <span className="flex flex-1 flex-col p-6">
@@ -84,26 +83,30 @@ export function AboutTeaser({ c, locale }: SectionProps<"aboutTeaser">) {
   );
 }
 
-/** Closing call to action for the home page. */
+/** Closing call to action for the home page: a navy band, the one dark moment before the footer. */
 export function ContactCta({ c, locale, background }: SectionProps<"contactCta"> & { background: { src: string; flip?: boolean } }) {
   return (
-    <section className="relative bg-white py-24">
-      <SaduStrip className="absolute inset-x-0 top-0" />
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.2fr_1fr]">
-        <Reveal>
-          <h2 className="font-display text-3xl font-bold leading-tight text-ink sm:text-5xl rtl:leading-[1.3]">
-            <Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />
-          </h2>
-          <div className="mt-10">
-            <PrimaryButton href={href("/contact", locale)}>{tr(c.cta, locale)}</PrimaryButton>
-          </div>
-        </Reveal>
-        <Reveal delay={120}>
-          <ChamferFrame size="chamfer-lg" className="aspect-[16/9]">
-            <div className={`absolute inset-0 ${flip(background)}`}>
-              <Image src={background.src} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+    <section className="relative overflow-hidden bg-white py-20 sm:py-24">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <Reveal className="chamfer chamfer-lg relative isolate overflow-hidden bg-ink">
+          <div className="absolute inset-0 -z-10 opacity-40 [background-image:linear-gradient(rgb(107_124_196/0.18)_1px,transparent_1px),linear-gradient(90deg,rgb(107_124_196/0.18)_1px,transparent_1px)] [background-size:32px_32px]" />
+          <div className="grid items-stretch lg:grid-cols-[1.25fr_1fr]">
+            <div className="p-8 sm:p-12 lg:p-16">
+              <span className="mb-8 block h-1 w-14 bg-cyan" aria-hidden="true" />
+              <h2 className="font-display text-3xl font-bold leading-tight text-white sm:text-5xl rtl:leading-[1.3]">
+                {tr(c.title, locale)} <span className="text-cyan">{tr(c.titleAccent, locale)}</span>
+              </h2>
+              <div className="mt-10 flex flex-wrap items-center gap-6">
+                <PrimaryButton href={href("/contact", locale)} tone="dark">{tr(c.cta, locale)}</PrimaryButton>
+              </div>
             </div>
-          </ChamferFrame>
+            <div className="relative min-h-64 lg:min-h-full">
+              <div className={`absolute inset-0 ${flip(background)}`}>
+                <Image src={background.src} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover opacity-80 mix-blend-luminosity" />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/40 to-transparent rtl:bg-gradient-to-l" />
+            </div>
+          </div>
         </Reveal>
       </div>
     </section>

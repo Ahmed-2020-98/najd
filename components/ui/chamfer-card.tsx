@@ -43,8 +43,8 @@ export function DataHead({ code, label, tone = "light" }: { code: string; label?
   const dark = tone === "dark";
   return (
     <div className={`flex items-center justify-between gap-3 border-b px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] ${dark ? "border-white/10 text-steel" : "border-line text-muted"}`}>
-      <span className={`tabular ${dark ? "text-cyan" : "text-indigo"}`}>{code}</span>
-      {label ? <span className="truncate">{label}</span> : <DiamondDot dark={dark} />}
+      <span className={`tabular shrink-0 whitespace-nowrap ${dark ? "text-cyan" : "text-indigo"}`}>{code}</span>
+      {label ? <span className="min-w-0 truncate">{label}</span> : <DiamondDot dark={dark} />}
     </div>
   );
 }

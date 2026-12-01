@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Photo } from "@/components/ui/photo";
 import { ChamferCard } from "@/components/ui/chamfer-card";
 
 export function ImageCard({
@@ -29,15 +29,7 @@ export function ImageCard({
   return (
     <ChamferCard code={code} delay={delay} className={className}>
       <div className={`relative overflow-hidden border-b border-line bg-paper ${aspect}`}>
-        <div className={`absolute inset-0 ${flipRtl ? "rtl:-scale-x-100" : ""}`}>
-          <Image
-            src={img}
-            alt={alt}
-            fill
-            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition duration-700 group-hover:scale-[1.03]"
-          />
-        </div>
+        <Photo src={img} alt={alt} flip={flipRtl} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" />
       </div>
       <div className="flex flex-1 flex-col p-6">
         <h3 className="font-display text-xl font-bold text-ink">{title}</h3>
