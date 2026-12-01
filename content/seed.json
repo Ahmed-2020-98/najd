@@ -1,0 +1,1924 @@
+{
+  "pages": {
+    "home": {
+      "title": {
+        "en": "Najd Robotics | Robotic Inspection, Cleaning & Surveying in Saudi Arabia",
+        "ar": "نجد للروبوتات | الفحص والتنظيف والمسح الروبوتي في المملكة العربية السعودية"
+      },
+      "description": {
+        "en": "Saudi-based robotics company delivering safer, smarter and more precise industrial inspection, ATEX Zone 0 tank cleaning, pipeline diagnostics and drone surveying.",
+        "ar": "شركة روبوتات سعودية تقدّم فحصاً صناعياً أكثر أماناً وذكاءً ودقة، وتنظيف الخزانات في بيئات ATEX Zone 0، وتشخيص خطوط الأنابيب، والمسح بالطائرات المسيّرة."
+      }
+    },
+    "about": {
+      "title": {
+        "en": "About Us",
+        "ar": "من نحن"
+      },
+      "description": {
+        "en": "Najd Robotics vision, mission and core values, and why industry partners with a Saudi-based robotics company.",
+        "ar": "رؤية نجد للروبوتات ورسالتها وقيمها، ولماذا تختار الصناعة شريكاً سعودياً في مجال الروبوتات."
+      }
+    },
+    "services": {
+      "title": {
+        "en": "Industrial & Drone Inspection",
+        "ar": "الفحص الصناعي وبالطائرات المسيّرة"
+      },
+      "description": {
+        "en": "Robotic NDT, asset integrity, shutdown support, confined-space drone inspection, gas and radiation detection and OGI.",
+        "ar": "الاختبارات غير الإتلافية بالروبوتات، وسلامة الأصول، ودعم فترات الإيقاف، وفحص الأماكن المغلقة بالطائرات المسيّرة، وكشف الغاز والإشعاع، والتصوير البصري للغاز (OGI)."
+      }
+    },
+    "tank-inspection": {
+      "title": {
+        "en": "Online Tank Bottom Inspection",
+        "ar": "فحص قاع الخزانات أثناء التشغيل"
+      },
+      "description": {
+        "en": "In-service robotic tank floor inspection with multi-sensor UT, PAUT and PECT, with zero shutdown and no confined-space entry.",
+        "ar": "فحص روبوتي لأرضيات الخزانات أثناء التشغيل بتقنيات UT وPAUT وPECT متعددة الحساسات، دون إيقاف التشغيل ودون دخول الأماكن المغلقة."
+      }
+    },
+    "pipeline": {
+      "title": {
+        "en": "Pipeline Inspection & Trenchless Rehabilitation",
+        "ar": "فحص خطوط الأنابيب وإعادة تأهيلها دون حفر"
+      },
+      "description": {
+        "en": "HD CCTV pipeline diagnostics, deep-well borescopes and UV-light CIPP trenchless rehabilitation.",
+        "ar": "تشخيص خطوط الأنابيب بكاميرات CCTV عالية الدقة، ومناظير الآبار العميقة، وإعادة التأهيل دون حفر بتقنية CIPP بالأشعة فوق البنفسجية."
+      }
+    },
+    "tank-cleaning": {
+      "title": {
+        "en": "ATEX Zone 0 Tank Cleaning",
+        "ar": "تنظيف الخزانات في بيئات ATEX Zone 0"
+      },
+      "description": {
+        "en": "N-MER, Asia’s first EU ATEX Zone 0 certified robot, cleans hazardous storage tanks with zero entry and zero risk.",
+        "ar": "روبوت N-MER، أول روبوت في آسيا معتمد وفق معيار EU ATEX Zone 0، ينظّف خزانات التخزين الخطرة دون دخول بشري ودون مخاطر."
+      }
+    },
+    "equipment": {
+      "title": {
+        "en": "Equipment & Technologies",
+        "ar": "المعدات والتقنيات"
+      },
+      "description": {
+        "en": "Flyability Elios 3, DJI Matrice 400, Deep Trekker Revolution ROV and the EKOSCAN VENOM crawler.",
+        "ar": "Flyability Elios 3، وDJI Matrice 400، والمركبة المائية Deep Trekker Revolution، والزاحف EKOSCAN VENOM."
+      }
+    },
+    "surveying": {
+      "title": {
+        "en": "Surveying & Mapping",
+        "ar": "المسح ورسم الخرائط"
+      },
+      "description": {
+        "en": "Aerial topographic surveys, high-density LiDAR mapping, indoor 3D mapping and digital twin generation.",
+        "ar": "المسح الطبوغرافي الجوي، ورسم الخرائط بتقنية LiDAR عالية الكثافة، والمسح ثلاثي الأبعاد للأماكن الداخلية، وإنشاء التوائم الرقمية."
+      }
+    },
+    "contact": {
+      "title": {
+        "en": "Contact Us",
+        "ar": "تواصل معنا"
+      },
+      "description": {
+        "en": "Call, WhatsApp or email Najd Robotics to plan your next inspection, cleaning or survey.",
+        "ar": "اتصل بنا أو راسلنا عبر واتساب أو البريد الإلكتروني لتخطيط عملية الفحص أو التنظيف أو المسح القادمة."
+      }
+    }
+  },
+  "sections": {
+    "site": {
+      "tagline": {
+        "en": "SAFER. SMARTER. PRECISE.",
+        "ar": "أكثر أماناً. أكثر ذكاءً. أكثر دقة."
+      },
+      "rights": {
+        "en": "© Najd Robotics. All rights reserved.",
+        "ar": "© نجد للروبوتات. جميع الحقوق محفوظة."
+      },
+      "requestCta": {
+        "en": "Request an inspection",
+        "ar": "اطلب فحصاً"
+      },
+      "learnMore": {
+        "en": "Learn more",
+        "ar": "اعرف المزيد"
+      },
+      "nav": [
+        {
+          "href": "/about",
+          "label": {
+            "en": "About",
+            "ar": "من نحن"
+          }
+        },
+        {
+          "href": "/services",
+          "label": {
+            "en": "Inspection",
+            "ar": "الفحص"
+          }
+        },
+        {
+          "href": "/tank-inspection",
+          "label": {
+            "en": "Tank Inspection",
+            "ar": "فحص الخزانات"
+          }
+        },
+        {
+          "href": "/tank-cleaning",
+          "label": {
+            "en": "Tank Cleaning",
+            "ar": "تنظيف الخزانات"
+          }
+        },
+        {
+          "href": "/pipeline",
+          "label": {
+            "en": "Pipelines",
+            "ar": "خطوط الأنابيب"
+          }
+        },
+        {
+          "href": "/equipment",
+          "label": {
+            "en": "Equipment",
+            "ar": "المعدات"
+          }
+        },
+        {
+          "href": "/surveying",
+          "label": {
+            "en": "Surveying",
+            "ar": "المسح"
+          }
+        }
+      ],
+      "homeLabel": {
+        "en": "Home",
+        "ar": "الرئيسية"
+      },
+      "contactLabel": {
+        "en": "Contact",
+        "ar": "تواصل معنا"
+      },
+      "channels": [
+        {
+          "label": {
+            "en": "Phone",
+            "ar": "الهاتف"
+          },
+          "value": {
+            "en": "+966 55 283 3338",
+            "ar": "+966 55 283 3338"
+          },
+          "href": "tel:+966552833338"
+        },
+        {
+          "label": {
+            "en": "WhatsApp",
+            "ar": "واتساب"
+          },
+          "value": {
+            "en": "Chat with our team",
+            "ar": "تحدّث مع فريقنا"
+          },
+          "href": "https://wa.me/966552833338"
+        },
+        {
+          "label": {
+            "en": "Email",
+            "ar": "البريد الإلكتروني"
+          },
+          "value": {
+            "en": "info@najdrobotics.com",
+            "ar": "info@najdrobotics.com"
+          },
+          "href": "mailto:info@najdrobotics.com"
+        }
+      ]
+    },
+    "hero": {
+      "badge": {
+        "en": "Saudi industrial robotics",
+        "ar": "روبوتات صناعية سعودية"
+      },
+      "title": {
+        "en": "Safer. Smarter.",
+        "ar": "أكثر أماناً. أكثر ذكاءً."
+      },
+      "titleAccent": {
+        "en": "Precise.",
+        "ar": "أكثر دقة."
+      },
+      "body": {
+        "en": "We send robots and drones into hazardous tanks, vessels and pipelines so your people don't have to. You get inspection-grade data with zero entry and no shutdown.",
+        "ar": "نرسل الروبوتات والطائرات المسيّرة إلى داخل الخزانات والأوعية وخطوط الأنابيب الخطرة حتى لا يضطر فريقك إلى دخولها. تحصل على بيانات بجودة الفحص الاحترافي دون دخول بشري ودون إيقاف التشغيل."
+      },
+      "ctaPrimary": {
+        "en": "Request an inspection",
+        "ar": "اطلب فحصاً"
+      },
+      "ctaSecondary": {
+        "en": "Explore capabilities",
+        "ar": "استكشف قدراتنا"
+      },
+      "image": {
+        "src": "/assets/img/h2-hero.webp",
+        "alt": {
+          "en": "An inspection drone in a protective cage lighting up the steel wall inside a storage tank",
+          "ar": "طائرة فحص مسيّرة داخل قفص حماية تضيء الجدار الفولاذي داخل خزان تخزين"
+        },
+        "flip": true
+      },
+      "stats": [
+        {
+          "value": {
+            "en": "Zone 0",
+            "ar": "Zone 0"
+          },
+          "label": {
+            "en": "ATEX-certified robotics",
+            "ar": "روبوتات معتمدة وفق ATEX"
+          }
+        },
+        {
+          "value": {
+            "en": "0%",
+            "ar": "0%"
+          },
+          "label": {
+            "en": "Life threat with zero-entry cleaning",
+            "ar": "مخاطر على الأرواح مع التنظيف دون دخول بشري"
+          }
+        },
+        {
+          "value": {
+            "en": "4",
+            "ar": "4"
+          },
+          "label": {
+            "en": "Environments: air, indoor, underground, underwater",
+            "ar": "بيئات: الجو، والداخل، وتحت الأرض، وتحت الماء"
+          }
+        },
+        {
+          "value": {
+            "en": "KSA",
+            "ar": "السعودية"
+          },
+          "label": {
+            "en": "Saudi-based, rapid mobilization",
+            "ar": "مقرّنا في المملكة، وانتشار سريع"
+          }
+        }
+      ]
+    },
+    "aboutTeaser": {
+      "eyebrow": {
+        "en": "Who we are",
+        "ar": "من نحن"
+      },
+      "title": {
+        "en": "Robots go in.",
+        "ar": "الروبوتات تدخل."
+      },
+      "titleAccent": {
+        "en": "People stay safe.",
+        "ar": "والناس في أمان."
+      },
+      "body": {
+        "en": "A Saudi-based robotics company on a mission to protect people, optimize assets, and unlock new possibilities through cutting-edge robotics and data-driven solutions.",
+        "ar": "شركة روبوتات سعودية تعمل على حماية الأرواح، وتحسين أداء الأصول، وفتح آفاق جديدة من خلال أحدث تقنيات الروبوتات والحلول المبنية على البيانات."
+      },
+      "cta": {
+        "en": "Our vision, mission & values",
+        "ar": "رؤيتنا ورسالتنا وقيمنا"
+      }
+    },
+    "servicesOverview": {
+      "eyebrow": {
+        "en": "What we do",
+        "ar": "ماذا نقدّم"
+      },
+      "title": {
+        "en": "One partner for",
+        "ar": "شريك واحد"
+      },
+      "titleAccent": {
+        "en": "every hazardous asset",
+        "ar": "لكل أصل عالي الخطورة"
+      },
+      "intro": {
+        "en": "Inspection, cleaning and surveying, delivered by robots and drones built for the spaces people shouldn't enter.",
+        "ar": "فحص وتنظيف ومسح تنفّذها روبوتات وطائرات مسيّرة صُممت للأماكن التي لا ينبغي أن يدخلها الإنسان."
+      },
+      "items": [
+        {
+          "href": "/services",
+          "title": {
+            "en": "Industrial & Drone Inspection",
+            "ar": "الفحص الصناعي وبالطائرات المسيّرة"
+          },
+          "body": {
+            "en": "Robotic NDT, asset integrity, shutdown support and confined-space drone inspection with zero entry.",
+            "ar": "اختبارات غير إتلافية بالروبوتات، وسلامة الأصول، ودعم فترات الإيقاف، وفحص الأماكن المغلقة بالطائرات المسيّرة دون دخول بشري."
+          },
+          "image": {
+            "src": "/assets/img/r1-confined-space.webp",
+            "alt": {
+              "en": "",
+              "ar": ""
+            },
+            "flip": true
+          },
+          "product": false
+        },
+        {
+          "href": "/tank-inspection",
+          "title": {
+            "en": "Online Tank Bottom Inspection",
+            "ar": "فحص قاع الخزانات أثناء التشغيل"
+          },
+          "body": {
+            "en": "In-service tank floor mapping with multi-sensor UT, PAUT and PECT, with no shutdown.",
+            "ar": "رسم خرائط أرضيات الخزانات أثناء التشغيل بتقنيات UT وPAUT وPECT متعددة الحساسات، دون إيقاف."
+          },
+          "image": {
+            "src": "/assets/img/t1-tank-cutaway.webp",
+            "alt": {
+              "en": "",
+              "ar": ""
+            },
+            "flip": true
+          },
+          "product": false
+        },
+        {
+          "href": "/tank-cleaning",
+          "title": {
+            "en": "ATEX Zone 0 Tank Cleaning",
+            "ar": "تنظيف الخزانات في بيئات ATEX Zone 0"
+          },
+          "body": {
+            "en": "N-MER robots clean hazardous storage tanks without sending a single person inside.",
+            "ar": "روبوتات N-MER تنظّف خزانات التخزين الخطرة دون إرسال شخص واحد إلى داخلها."
+          },
+          "image": {
+            "src": "/assets/img/c2-sludge-tank.webp",
+            "alt": {
+              "en": "",
+              "ar": ""
+            },
+            "flip": true
+          },
+          "product": false
+        },
+        {
+          "href": "/pipeline",
+          "title": {
+            "en": "Pipeline Inspection & Rehabilitation",
+            "ar": "فحص خطوط الأنابيب وإعادة تأهيلها"
+          },
+          "body": {
+            "en": "HD CCTV crawlers, push cameras, 500 m borescopes and trenchless UV-CIPP repair.",
+            "ar": "زواحف CCTV عالية الدقة، وكاميرات الدفع، ومناظير بعمق 500 م، وإصلاح دون حفر بتقنية UV-CIPP."
+          },
+          "image": {
+            "src": "/assets/img/p1-pipe-hero.webp",
+            "alt": {
+              "en": "",
+              "ar": ""
+            },
+            "flip": true
+          },
+          "product": false
+        },
+        {
+          "href": "/equipment",
+          "title": {
+            "en": "Equipment & Technologies",
+            "ar": "المعدات والتقنيات"
+          },
+          "body": {
+            "en": "Elios 3, DJI Matrice 400, Deep Trekker ROV and the EKOSCAN VENOM crawler.",
+            "ar": "Elios 3، وDJI Matrice 400، ومركبة Deep Trekker المائية، والزاحف EKOSCAN VENOM."
+          },
+          "image": {
+            "src": "/assets/products/matrice400.webp",
+            "alt": {
+              "en": "",
+              "ar": ""
+            },
+            "flip": false
+          },
+          "product": true
+        },
+        {
+          "href": "/surveying",
+          "title": {
+            "en": "Surveying & Mapping",
+            "ar": "المسح ورسم الخرائط"
+          },
+          "body": {
+            "en": "Topographic surveys, LiDAR mapping, indoor 3D scans and digital twins.",
+            "ar": "المسح الطبوغرافي، ورسم الخرائط بتقنية LiDAR، والمسح ثلاثي الأبعاد للأماكن الداخلية، والتوائم الرقمية."
+          },
+          "image": {
+            "src": "/assets/img/m3-lidar-powerline.webp",
+            "alt": {
+              "en": "",
+              "ar": ""
+            },
+            "flip": true
+          },
+          "product": false
+        }
+      ]
+    },
+    "clients": {
+      "eyebrow": {
+        "en": "Trusted By",
+        "ar": "يثق بنا"
+      },
+      "title": {
+        "en": "Leaders across energy, industry and infrastructure",
+        "ar": "روّاد في قطاعات الطاقة والصناعة والبنية التحتية"
+      },
+      "logos": [
+        {
+          "name": {
+            "en": "Aramco",
+            "ar": "أرامكو"
+          },
+          "image": {
+            "src": "/assets/logos/aramco.webp",
+            "width": 570,
+            "height": 190,
+            "flip": false
+          }
+        },
+        {
+          "name": {
+            "en": "Zamil Shipyards",
+            "ar": "أحواض الزامل لبناء السفن"
+          },
+          "image": {
+            "src": "/assets/logos/zamil.webp",
+            "width": 460,
+            "height": 195,
+            "flip": false
+          }
+        },
+        {
+          "name": {
+            "en": "SOGEC — Specialized Oil & Gas Engineering Co.",
+            "ar": "سوجك — الشركة المتخصصة لهندسة النفط والغاز"
+          },
+          "image": {
+            "src": "/assets/logos/sogec.webp",
+            "width": 340,
+            "height": 160,
+            "flip": false
+          }
+        },
+        {
+          "name": {
+            "en": "RTCC",
+            "ar": "RTCC"
+          },
+          "image": {
+            "src": "/assets/logos/rtcc.webp",
+            "width": 565,
+            "height": 265,
+            "flip": false
+          }
+        },
+        {
+          "name": {
+            "en": "Diriyah Company",
+            "ar": "شركة الدرعية"
+          },
+          "image": {
+            "src": "/assets/logos/diriyah.webp",
+            "width": 340,
+            "height": 335,
+            "flip": false
+          }
+        },
+        {
+          "name": {
+            "en": "Jacobs",
+            "ar": "جاكوبس"
+          },
+          "image": {
+            "src": "/assets/logos/jacobs.webp",
+            "width": 530,
+            "height": 145,
+            "flip": false
+          }
+        }
+      ]
+    },
+    "contactCta": {
+      "title": {
+        "en": "Have a tank, vessel or pipeline",
+        "ar": "لديك خزان أو وعاء أو خط أنابيب"
+      },
+      "titleAccent": {
+        "en": "nobody should enter?",
+        "ar": "لا ينبغي لأحد أن يدخله؟"
+      },
+      "cta": {
+        "en": "Talk to our team",
+        "ar": "تحدّث مع فريقنا"
+      }
+    },
+    "about": {
+      "eyebrow": {
+        "en": "Vision & Mission",
+        "ar": "الرؤية والرسالة"
+      },
+      "title": {
+        "en": "Robots go in.",
+        "ar": "الروبوتات تدخل."
+      },
+      "titleAccent": {
+        "en": "People stay safe.",
+        "ar": "والناس في أمان."
+      },
+      "intro": {
+        "en": "Najd Robotics is a Saudi-based robotics company. We deliver industrial inspection, tank cleaning and geospatial surveying with autonomous systems built for confined, hazardous and hard-to-reach spaces.",
+        "ar": "نجد للروبوتات شركة سعودية متخصصة في الروبوتات. نقدّم خدمات الفحص الصناعي وتنظيف الخزانات والمسح الجيومكاني بأنظمة ذاتية التشغيل صُممت للأماكن المغلقة والخطرة وصعبة الوصول."
+      },
+      "cards": [
+        {
+          "tag": {
+            "en": "Our Vision",
+            "ar": "رؤيتنا"
+          },
+          "title": {
+            "en": "Saudi Arabia as a global hub for robotics",
+            "ar": "المملكة العربية السعودية مركزاً عالمياً للروبوتات"
+          },
+          "image": {
+            "src": "/assets/img/a1-vision.webp",
+            "alt": {
+              "en": "A Saudi petrochemical complex at night with drones tracing light trails above it",
+              "ar": "مجمّع بتروكيماويات سعودي ليلاً تحلّق فوقه طائرات مسيّرة ترسم مسارات ضوئية"
+            },
+            "flip": true
+          },
+          "paragraphs": [
+            {
+              "en": "To position Saudi Arabia as a global hub for advanced robotics and industrial innovation, driving the future of autonomous systems, intelligent inspection, and data-driven operations across key industries.",
+              "ar": "أن نجعل المملكة العربية السعودية مركزاً عالمياً للروبوتات المتقدمة والابتكار الصناعي، ونقود مستقبل الأنظمة ذاتية التشغيل والفحص الذكي والعمليات المبنية على البيانات في القطاعات الرئيسية."
+            },
+            {
+              "en": "We envision a world where machines navigate hazardous environments, protecting human lives while delivering unmatched precision and efficiency.",
+              "ar": "نتطلّع إلى عالم تتولّى فيه الآلات العمل في البيئات الخطرة، فتحمي الأرواح وتقدّم دقة وكفاءة لا مثيل لهما."
+            }
+          ]
+        },
+        {
+          "tag": {
+            "en": "Our Mission",
+            "ar": "رسالتنا"
+          },
+          "title": {
+            "en": "Protect people. Optimize assets.",
+            "ar": "نحمي الأرواح. ونرتقي بالأصول."
+          },
+          "image": {
+            "src": "/assets/img/a2-mission.webp",
+            "alt": {
+              "en": "An engineer in a safe control cabin operating a robot inside a hazardous tank",
+              "ar": "مهندس في غرفة تحكم آمنة يشغّل روبوتاً داخل خزان خطر"
+            },
+            "flip": true
+          },
+          "paragraphs": [
+            {
+              "en": "To protect people, optimize assets, and unlock new possibilities through cutting-edge robotics and data-driven solutions.",
+              "ar": "حماية الأرواح، وتحسين أداء الأصول، وفتح آفاق جديدة من خلال أحدث تقنيات الروبوتات والحلول المبنية على البيانات."
+            },
+            {
+              "en": "Najd Robotics is committed to delivering safer, smarter, and more autonomous inspection, cleaning and surveying services, giving industries the technology and expertise they need to thrive.",
+              "ar": "تلتزم نجد للروبوتات بتقديم خدمات فحص وتنظيف ومسح أكثر أماناً وذكاءً واستقلالية، لتمنح القطاعات الصناعية التقنية والخبرة التي تحتاجها لتزدهر."
+            }
+          ]
+        }
+      ]
+    },
+    "values": {
+      "eyebrow": {
+        "en": "Core Values",
+        "ar": "قيمنا الأساسية"
+      },
+      "title": {
+        "en": "Principles behind every mission",
+        "ar": "مبادئ وراء كل مهمة"
+      },
+      "intro": {
+        "en": "These principles guide every mission, every inspection, and every partnership we build.",
+        "ar": "مبادئ توجّه كل مهمة نقوم بها، وكل فحص ننفّذه، وكل شراكة نبنيها."
+      },
+      "items": [
+        {
+          "name": {
+            "en": "Safety",
+            "ar": "السلامة"
+          },
+          "icon": {
+            "src": "/assets/icons/v1-safety.webp",
+            "flip": false
+          },
+          "body": {
+            "en": "We prioritize the protection of people, assets, and operations in every task. Eliminating risk through robotics is at the heart of what we do.",
+            "ar": "نضع حماية الأفراد والأصول والعمليات في مقدمة كل مهمة. إزالة المخاطر عبر الروبوتات هي جوهر عملنا."
+          }
+        },
+        {
+          "name": {
+            "en": "Innovation",
+            "ar": "الابتكار"
+          },
+          "icon": {
+            "src": "/assets/icons/v2-innovation.webp",
+            "flip": false
+          },
+          "body": {
+            "en": "We keep pushing industry forward with cutting-edge robotics and emerging technologies, extending what autonomous systems can achieve.",
+            "ar": "ندفع الصناعة إلى الأمام باستمرار عبر أحدث الروبوتات والتقنيات الناشئة، ونوسّع حدود ما يمكن للأنظمة ذاتية التشغيل تحقيقه."
+          }
+        },
+        {
+          "name": {
+            "en": "Excellence",
+            "ar": "التميّز"
+          },
+          "icon": {
+            "src": "/assets/icons/v3-excellence.webp",
+            "flip": false
+          },
+          "body": {
+            "en": "We uphold the highest standards of quality and reliability, so clients receive precise, dependable, and actionable results.",
+            "ar": "نلتزم بأعلى معايير الجودة والموثوقية، ليحصل عملاؤنا على نتائج دقيقة وموثوقة وقابلة للتنفيذ."
+          }
+        },
+        {
+          "name": {
+            "en": "Integrity",
+            "ar": "النزاهة"
+          },
+          "icon": {
+            "src": "/assets/icons/v4-integrity.webp",
+            "flip": false
+          },
+          "body": {
+            "en": "We operate with honesty, professionalism, and trust with clients, partners, and the communities we serve across Saudi Arabia and beyond.",
+            "ar": "نعمل بأمانة واحترافية وثقة مع عملائنا وشركائنا والمجتمعات التي نخدمها في المملكة العربية السعودية وخارجها."
+          }
+        }
+      ]
+    },
+    "why": {
+      "eyebrow": {
+        "en": "Why Najd Robotics",
+        "ar": "لماذا نجد للروبوتات"
+      },
+      "title": {
+        "en": "A Saudi partner,",
+        "ar": "شريك سعودي"
+      },
+      "titleAccent": {
+        "en": "ready to deploy",
+        "ar": "جاهز للانتشار"
+      },
+      "intro": {
+        "en": "Partner with a Saudi-based robotics company delivering safer, smarter and more efficient industrial inspection and surveying.",
+        "ar": "اشترك مع شركة روبوتات سعودية تقدّم خدمات فحص ومسح صناعي أكثر أماناً وذكاءً وكفاءة."
+      },
+      "reasons": [
+        {
+          "title": {
+            "en": "Safer & Smarter Operations",
+            "ar": "عمليات أكثر أماناً وذكاءً"
+          },
+          "body": {
+            "en": "We replace manual inspections with autonomous robotic systems to cut exposure to high-risk environments. Accurate, data-driven insights support better maintenance planning and asset integrity decisions.",
+            "ar": "نستبدل الفحص اليدوي بأنظمة روبوتية ذاتية التشغيل لنقلّل التعرّض للبيئات عالية الخطورة. وتدعم الرؤى الدقيقة المبنية على البيانات تخطيطاً أفضل للصيانة وقرارات سلامة الأصول."
+          }
+        },
+        {
+          "title": {
+            "en": "Lower Costs & Greater Coverage",
+            "ar": "تكاليف أقل وتغطية أوسع"
+          },
+          "body": {
+            "en": "No costly scaffolding, rope access, extended shutdowns or large crews. Our systems cover air, indoor, underground and underwater environments at a fraction of traditional cost.",
+            "ar": "لا سقالات مكلفة، ولا عمل بالحبال، ولا فترات إيقاف طويلة، ولا فرق عمل كبيرة. تغطي أنظمتنا البيئات الجوية والداخلية وتحت الأرض وتحت الماء بجزء بسيط من التكلفة التقليدية."
+          }
+        },
+        {
+          "title": {
+            "en": "Local Presence & Rapid Mobilization",
+            "ar": "حضور محلي وانتشار سريع"
+          },
+          "body": {
+            "en": "As a Saudi-based company we offer rapid mobilization, on-the-ground support and a deep understanding of local industry needs, delivering reliable results across the Kingdom and the region.",
+            "ar": "بصفتنا شركة سعودية، نوفّر انتشاراً سريعاً ودعماً ميدانياً وفهماً عميقاً لاحتياجات الصناعة المحلية، ونقدّم نتائج موثوقة في أنحاء المملكة والمنطقة."
+          }
+        }
+      ],
+      "coverageImage": {
+        "src": "/assets/img/w2-coverage.webp",
+        "alt": {
+          "en": "Robots covering four environments: a drone in the air, a caged drone indoors, a crawler underground and an ROV underwater",
+          "ar": "روبوتات تغطي أربع بيئات: طائرة مسيّرة في الجو، وطائرة داخل قفص في مكان مغلق، وزاحف تحت الأرض، ومركبة مائية تحت الماء"
+        },
+        "flip": false
+      },
+      "environments": [
+        {
+          "en": "Air",
+          "ar": "الجو"
+        },
+        {
+          "en": "Indoor",
+          "ar": "الأماكن الداخلية"
+        },
+        {
+          "en": "Underground",
+          "ar": "تحت الأرض"
+        },
+        {
+          "en": "Underwater",
+          "ar": "تحت الماء"
+        }
+      ]
+    },
+    "services": {
+      "eyebrow": {
+        "en": "Industrial Inspection Services",
+        "ar": "خدمات الفحص الصناعي"
+      },
+      "title": {
+        "en": "Asset integrity,",
+        "ar": "سلامة الأصول"
+      },
+      "titleAccent": {
+        "en": "inside and out",
+        "ar": "من الداخل والخارج"
+      },
+      "intro": {
+        "en": "Comprehensive inspection and asset integrity solutions across oil & gas, petrochemical, utility, marine and infrastructure industries.",
+        "ar": "حلول متكاملة للفحص وسلامة الأصول في قطاعات النفط والغاز والبتروكيماويات والمرافق والقطاع البحري والبنية التحتية."
+      },
+      "banner": {
+        "src": "/assets/img/s1-banner.webp",
+        "alt": {
+          "en": "Open pressure-vessel manway with a heavy bolted steel flange",
+          "ar": "فتحة وعاء ضغط مفتوحة بشفة فولاذية مثبّتة بمسامير ثقيلة"
+        },
+        "flip": true
+      },
+      "cards": [
+        {
+          "title": {
+            "en": "Robotic NDT & Testing",
+            "ar": "الاختبارات غير الإتلافية بالروبوتات"
+          },
+          "body": {
+            "en": "Precise, reliable defect detection across all asset types using advanced robotic NDT methods.",
+            "ar": "كشف دقيق وموثوق للعيوب في جميع أنواع الأصول باستخدام أساليب متقدمة للاختبارات غير الإتلافية (NDT) بالروبوتات."
+          },
+          "image": {
+            "src": "/assets/img/s2-ndt.webp",
+            "alt": {
+              "en": "Ultrasonic probe on a weld seam with a holographic A-scan waveform",
+              "ar": "مسبار موجات فوق صوتية على خط لحام مع منحنى A-scan ثلاثي الأبعاد"
+            },
+            "flip": true
+          },
+          "chips": [
+            {
+              "en": "VT",
+              "ar": "VT"
+            },
+            {
+              "en": "UT",
+              "ar": "UT"
+            },
+            {
+              "en": "PAUT",
+              "ar": "PAUT"
+            },
+            {
+              "en": "TOFD",
+              "ar": "TOFD"
+            },
+            {
+              "en": "ET",
+              "ar": "ET"
+            },
+            {
+              "en": "ECA",
+              "ar": "ECA"
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Asset Integrity",
+            "ar": "سلامة الأصول"
+          },
+          "body": {
+            "en": "Corrosion monitoring, tank & vessel inspection and piping integrity for long-term operational reliability. Our engineers assess structural health and recommend proactive maintenance to minimize risk and downtime.",
+            "ar": "مراقبة التآكل، وفحص الخزانات والأوعية، وسلامة الأنابيب لضمان موثوقية التشغيل على المدى الطويل. يقيّم مهندسونا السلامة الإنشائية ويوصون بصيانة استباقية تقلّل المخاطر وفترات التوقف."
+          },
+          "image": {
+            "src": "/assets/img/s3-asset-integrity.webp",
+            "alt": {
+              "en": "Corroded tank wall with a thickness heat map overlay",
+              "ar": "جدار خزان متآكل تعلوه خريطة حرارية لسماكة المعدن"
+            },
+            "flip": true
+          },
+          "chips": []
+        },
+        {
+          "title": {
+            "en": "Shutdown & Turnaround",
+            "ar": "الإيقاف والصيانة الدورية"
+          },
+          "body": {
+            "en": "Rapid-response inspection teams for planned maintenance windows. We maximize efficiency, reduce outage duration and keep you fully compliant with safety and quality standards.",
+            "ar": "فرق فحص سريعة الاستجابة لفترات الصيانة المخططة. نرفع الكفاءة، ونقلّص مدة التوقف، ونضمن امتثالك الكامل لمعايير السلامة والجودة."
+          },
+          "image": {
+            "src": "/assets/img/s4-shutdown.webp",
+            "alt": {
+              "en": "Inspection team walking into a refinery unit during a maintenance shutdown",
+              "ar": "فريق فحص يتجه إلى وحدة في مصفاة أثناء إيقاف للصيانة"
+            },
+            "flip": true
+          },
+          "chips": []
+        }
+      ]
+    },
+    "robotics": {
+      "eyebrow": {
+        "en": "Robotic & Drone Inspection",
+        "ar": "الفحص بالروبوتات والطائرات المسيّرة"
+      },
+      "title": {
+        "en": "Into the spaces",
+        "ar": "إلى الأماكن"
+      },
+      "titleAccent": {
+        "en": "people shouldn't enter",
+        "ar": "التي لا ينبغي أن يدخلها الإنسان"
+      },
+      "intro": {
+        "en": "Advanced robotic and drone systems deliver safe, precise inspections in confined, hazardous and hard-to-reach environments across industrial sectors.",
+        "ar": "أنظمة متقدمة من الروبوتات والطائرات المسيّرة تنفّذ فحوصات آمنة ودقيقة في البيئات المغلقة والخطرة وصعبة الوصول في مختلف القطاعات الصناعية."
+      },
+      "cards": [
+        {
+          "title": {
+            "en": "Confined Space Drone Inspection",
+            "ar": "فحص الأماكن المغلقة بالطائرات المسيّرة"
+          },
+          "body": {
+            "en": "Cage-protected drones fly inside tanks, vessels, boilers and other confined spaces to perform Visual Testing and UT thickness measurements, with no scaffolding, rope access or personnel entry.",
+            "ar": "طائرات مسيّرة محمية بأقفاص تحلّق داخل الخزانات والأوعية والغلايات وغيرها من الأماكن المغلقة لإجراء الفحص البصري (VT) وقياس السماكة بالموجات فوق الصوتية (UT)، دون سقالات أو عمل بالحبال أو دخول بشري."
+          },
+          "image": {
+            "src": "/assets/img/r1-confined-space.webp",
+            "alt": {
+              "en": "Caged drone lighting a rusted boiler wall",
+              "ar": "طائرة مسيّرة داخل قفص تضيء جدار غلاية صدئ"
+            },
+            "flip": true
+          },
+          "chips": [
+            {
+              "en": "VT",
+              "ar": "VT"
+            },
+            {
+              "en": "UT thickness",
+              "ar": "قياس السماكة UT"
+            },
+            {
+              "en": "No scaffolding",
+              "ar": "دون سقالات"
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Confined Space Gas & Radiation Detection",
+            "ar": "كشف الغاز والإشعاع في الأماكن المغلقة"
+          },
+          "body": {
+            "en": "Drones equipped with flammable and toxic gas sensors and radiation detectors monitor hazardous, inaccessible environments, reducing personnel exposure and enabling safer inspections.",
+            "ar": "طائرات مسيّرة مزوّدة بحساسات للغازات القابلة للاشتعال والسامة وكواشف للإشعاع تراقب البيئات الخطرة التي يصعب الوصول إليها، فتقلّل تعرّض الأفراد وتتيح فحوصات أكثر أماناً."
+          },
+          "image": {
+            "src": "/assets/img/r2-gas-radiation.webp",
+            "alt": {
+              "en": "Drone surrounded by a visualized gas plume in an industrial corridor",
+              "ar": "طائرة مسيّرة تحيط بها سحابة غاز مرئية في ممر صناعي"
+            },
+            "flip": true
+          },
+          "chips": [
+            {
+              "en": "Flammable gas",
+              "ar": "غاز قابل للاشتعال"
+            },
+            {
+              "en": "Toxic gas",
+              "ar": "غاز سام"
+            },
+            {
+              "en": "Radiation",
+              "ar": "إشعاع"
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Hydrocarbon Gas Detection & OGI",
+            "ar": "كشف الغازات الهيدروكربونية والتصوير البصري للغاز (OGI)"
+          },
+          "body": {
+            "en": "Optical Gas Imaging cameras and Sniffer4D multi-gas payloads on aerial drones and ground robots visualize and quantify invisible leaks in real time. We map gas distribution, track emissions and monitor air quality across tanks, pipelines and facilities, with zero operational downtime.",
+            "ar": "كاميرات التصوير البصري للغاز (OGI) وحمولات Sniffer4D متعددة الغازات على الطائرات المسيّرة والروبوتات الأرضية تكشف التسرّبات غير المرئية وتقيسها لحظياً. نرسم خرائط انتشار الغاز، ونتتبّع الانبعاثات، ونراقب جودة الهواء في الخزانات وخطوط الأنابيب والمنشآت، دون أي توقف للتشغيل."
+          },
+          "image": {
+            "src": "/assets/img/r3-ogi.webp",
+            "alt": {
+              "en": "Optical gas imaging view of a tank farm revealing a vapor leak",
+              "ar": "مشهد بالتصوير البصري للغاز لمزرعة خزانات يكشف تسرّب بخار"
+            },
+            "flip": true
+          },
+          "chips": [
+            {
+              "en": "OGI",
+              "ar": "OGI"
+            },
+            {
+              "en": "Sniffer4D",
+              "ar": "Sniffer4D"
+            },
+            {
+              "en": "Emission mapping",
+              "ar": "رسم خرائط الانبعاثات"
+            }
+          ]
+        }
+      ],
+      "venom": {
+        "title": {
+          "en": "Online Pipeline, Tank & Vessel Inspection with EKOSCAN VENOM",
+          "ar": "فحص خطوط الأنابيب والخزانات والأوعية أثناء التشغيل بالزاحف EKOSCAN VENOM"
+        },
+        "body": {
+          "en": "A steerable 3-axis magnetic crawler for in-service NDT of live pipelines (all sizes), tanks and pressure vessels. Heavy-duty magnetic wheels and multi-probe arms run automated corrosion mapping and weld inspection. It replaces manual scanning, rope access and scaffolding, with zero shutdown.",
+          "ar": "زاحف مغناطيسي قابل للتوجيه بثلاثة محاور لإجراء الاختبارات غير الإتلافية أثناء التشغيل على خطوط الأنابيب الحيّة (بجميع الأقطار) والخزانات وأوعية الضغط. عجلاته المغناطيسية القوية وأذرعه متعددة المجسّات تنفّذ رسم خرائط التآكل وفحص اللحامات آلياً، وتغني عن المسح اليدوي والعمل بالحبال والسقالات، دون أي إيقاف."
+        },
+        "image": {
+          "src": "/assets/products/venom.webp",
+          "alt": {
+            "en": "EKOSCAN VENOM 3-axis magnetic crawler with multi-probe arm",
+            "ar": "الزاحف المغناطيسي EKOSCAN VENOM ثلاثي المحاور بذراع متعدد المجسّات"
+          },
+          "flip": false
+        },
+        "chips": [
+          {
+            "en": "UT",
+            "ar": "UT"
+          },
+          {
+            "en": "PAUT",
+            "ar": "PAUT"
+          },
+          {
+            "en": "ET / ECA",
+            "ar": "ET / ECA"
+          },
+          {
+            "en": "Live assets",
+            "ar": "أصول عاملة"
+          }
+        ]
+      }
+    },
+    "tankInspection": {
+      "eyebrow": {
+        "en": "Online Tank Bottom Inspection",
+        "ar": "فحص قاع الخزانات أثناء التشغيل"
+      },
+      "title": {
+        "en": "Tank floors,",
+        "ar": "أرضيات الخزانات"
+      },
+      "titleAccent": {
+        "en": "mapped in service",
+        "ar": "تُفحص أثناء التشغيل"
+      },
+      "intro": {
+        "en": "In-service robotic tank floor inspection that combines multi-sensor UT, PAUT and PECT, with zero shutdown and no confined-space entry.",
+        "ar": "فحص روبوتي لأرضيات الخزانات أثناء التشغيل يجمع تقنيات UT وPAUT وPECT متعددة الحساسات، دون إيقاف التشغيل ودون دخول الأماكن المغلقة."
+      },
+      "heroImage": {
+        "src": "/assets/img/t1-tank-cutaway.webp",
+        "alt": {
+          "en": "Cutaway of a storage tank with an inspection crawler scanning the floor",
+          "ar": "مقطع لخزان تخزين يظهر فيه زاحف فحص يمسح الأرضية"
+        },
+        "flip": true
+      },
+      "methods": [
+        {
+          "title": {
+            "en": "Water Tank Inspection",
+            "ar": "فحص خزانات المياه"
+          },
+          "image": {
+            "src": "/assets/products/water-tank.webp",
+            "alt": {
+              "en": "Submersible crawler inspecting a water tank floor",
+              "ar": "زاحف غاطس يفحص أرضية خزان مياه"
+            },
+            "flip": false
+          },
+          "body": {
+            "en": "A submersible crawler enters through a standard 450 mm manway to inspect potable and process water tank floors. Tanks stay in service, supply isn't interrupted, and nobody has to enter.",
+            "ar": "يدخل زاحف غاطس عبر فتحة قياسية بقطر 450 مم لفحص أرضيات خزانات مياه الشرب ومياه العمليات. تبقى الخزانات في الخدمة، ولا ينقطع الإمداد، ولا يحتاج أحد إلى الدخول."
+          }
+        },
+        {
+          "title": {
+            "en": "Zone 0 Hydrocarbon & Petrochemical Tanks",
+            "ar": "خزانات الهيدروكربونات والبتروكيماويات في Zone 0"
+          },
+          "image": {
+            "src": "/assets/products/reports.webp",
+            "alt": {
+              "en": "Technician preparing the ATEX-certified tank floor inspection robot",
+              "ar": "فنّي يجهّز روبوت فحص أرضيات الخزانات المعتمد وفق ATEX"
+            },
+            "flip": false
+          },
+          "body": {
+            "en": "We inspect floors of live hydrocarbon and petrochemical tanks with an ATEX and IECEx certified robot approved for Zones 0, 1 and 2. Safety interlocks and an operator station outside the hazardous area mean no exposure and no shutdown.",
+            "ar": "نفحص أرضيات خزانات الهيدروكربونات والبتروكيماويات العاملة بروبوت معتمد وفق ATEX وIECEx ومجاز للعمل في Zones 0 و1 و2. وبفضل أقفال السلامة ومحطة التشغيل الواقعة خارج المنطقة الخطرة، لا تعرّض ولا إيقاف."
+          }
+        },
+        {
+          "title": {
+            "en": "UT Thickness Mapping",
+            "ar": "رسم خرائط السماكة بالموجات فوق الصوتية (UT)"
+          },
+          "image": {
+            "src": "/assets/products/ut-crawler.webp",
+            "alt": {
+              "en": "Crawler fitted with multiple ultrasonic sensors",
+              "ar": "زاحف مزوّد بعدة حساسات للموجات فوق الصوتية"
+            },
+            "flip": false
+          },
+          "body": {
+            "en": "Multiple UT sensors measure remaining floor thickness, and every reading is mapped to its exact location, giving a clear picture of wall loss and corrosion without taking the tank out of operation.",
+            "ar": "تقيس حساسات UT متعددة السماكة المتبقية للأرضية، وتُربط كل قراءة بموقعها الدقيق، فتحصل على صورة واضحة لفقد المعدن والتآكل دون إخراج الخزان من الخدمة."
+          }
+        },
+        {
+          "title": {
+            "en": "Phased Array (PAUT)",
+            "ar": "المصفوفة المرحلية (PAUT)"
+          },
+          "image": {
+            "src": "/assets/products/paut.webp",
+            "alt": {
+              "en": "Tank inspection crawler with phased array probes",
+              "ar": "زاحف فحص خزانات مزوّد بمجسّات المصفوفة المرحلية"
+            },
+            "flip": false
+          },
+          "body": {
+            "en": "For higher-resolution results, phased array UT detects and sizes corrosion and flaws across floor plates, giving you more detail for fitness-for-service decisions.",
+            "ar": "للحصول على نتائج أعلى دقة، تكشف تقنية المصفوفة المرحلية التآكل والعيوب في ألواح الأرضية وتحدّد أبعادها، لتمنحك تفاصيل أكثر لقرارات الصلاحية للخدمة."
+          }
+        },
+        {
+          "title": {
+            "en": "Pulsed Eddy Current (PECT)",
+            "ar": "التيارات الدوامية النبضية (PECT)"
+          },
+          "image": {
+            "src": "/assets/products/pect.webp",
+            "alt": {
+              "en": "PECT-equipped crawler in the workshop",
+              "ar": "زاحف مزوّد بتقنية PECT في الورشة"
+            },
+            "flip": false
+          },
+          "body": {
+            "en": "Fast PEC screening of the tank floor identifies areas of concern before deciding where detailed inspection is needed. We select the method that fits your tank.",
+            "ar": "مسح سريع لأرضية الخزان بتقنية PEC يحدّد المناطق المثيرة للقلق قبل تقرير مواضع الفحص التفصيلي. ونختار الأسلوب الأنسب لخزانك."
+          }
+        }
+      ],
+      "reports": {
+        "title": {
+          "en": "Reports You Can Act On",
+          "ar": "تقارير قابلة للتنفيذ"
+        },
+        "body": {
+          "en": "Live video, logged data and a full floor map, delivered as a clear report. Results support assessment to **API 653** (and **AWWA D100 / M42** for water tanks), so you can plan repairs and your next inspection interval with confidence.",
+          "ar": "فيديو مباشر، وبيانات مسجّلة، وخريطة كاملة للأرضية في تقرير واضح. تدعم النتائج التقييم وفق **API 653** (و**AWWA D100 / M42** لخزانات المياه)، لتخطّط للإصلاحات وموعد الفحص القادم بثقة."
+        },
+        "image": {
+          "src": "/assets/img/t2-floor-map.webp",
+          "alt": {
+            "en": "Tank floor thickness heat map with corrosion hot spots",
+            "ar": "خريطة حرارية لسماكة أرضية الخزان تُظهر بؤر التآكل"
+          },
+          "flip": false
+        }
+      }
+    },
+    "pipeline": {
+      "eyebrow": {
+        "en": "Internal Pipeline Inspection & Trenchless Rehabilitation",
+        "ar": "الفحص الداخلي لخطوط الأنابيب وإعادة تأهيلها دون حفر"
+      },
+      "title": {
+        "en": "See inside every line.",
+        "ar": "شاهد داخل كل خط."
+      },
+      "titleAccent": {
+        "en": "Repair without digging.",
+        "ar": "وأصلحه دون حفر."
+      },
+      "intro": {
+        "en": "High-definition CCTV diagnostics and trenchless rehabilitation for 4–72 inch laterals, mainlines and boreholes up to 500 m deep, using push cameras, robotic crawlers, deep-well borescopes and UV-light curing.",
+        "ar": "تشخيص بكاميرات CCTV عالية الدقة وإعادة تأهيل دون حفر للخطوط الفرعية والرئيسية بأقطار من 4 إلى 72 بوصة والآبار حتى عمق 500 م، باستخدام كاميرات الدفع والزواحف الروبوتية ومناظير الآبار العميقة والمعالجة بالأشعة فوق البنفسجية."
+      },
+      "banner": {
+        "src": "/assets/img/p1-pipe-hero.webp",
+        "alt": {
+          "en": "View down a steel pipe lit by crawler LEDs with a cyan laser ring",
+          "ar": "منظر داخل أنبوب فولاذي تضيئه مصابيح الزاحف مع حلقة ليزر زرقاء"
+        },
+        "flip": true
+      },
+      "before": {
+        "src": "/assets/img/p2a-pipe-before.webp",
+        "alt": {
+          "en": "Corroded pipe interior with roots and deposits",
+          "ar": "داخل أنبوب متآكل تملؤه الجذور والترسبات"
+        },
+        "flip": false
+      },
+      "after": {
+        "src": "/assets/img/p2b-pipe-after.webp",
+        "alt": {
+          "en": "The same pipe after a smooth cured-in-place liner was installed",
+          "ar": "الأنبوب نفسه بعد تركيب بطانة ناعمة معالجة في الموقع"
+        },
+        "flip": false
+      },
+      "beforeLabel": {
+        "en": "Before",
+        "ar": "قبل"
+      },
+      "afterLabel": {
+        "en": "After CIPP",
+        "ar": "بعد CIPP"
+      },
+      "rehabTitle": {
+        "en": "Structural repair, zero excavation",
+        "ar": "إصلاح إنشائي دون أي حفر"
+      },
+      "rehabBody": {
+        "en": "Our UV-light CIPP system cures a new structural liner inside the existing pipe. Roads, landscaping and operations above ground stay untouched, and integrated sensors monitor air and liner temperature throughout the cure.",
+        "ar": "يعالج نظام CIPP بالأشعة فوق البنفسجية بطانة إنشائية جديدة داخل الأنبوب القائم. تبقى الطرق والمسطحات الخضراء والعمليات فوق الأرض كما هي، وتراقب حساسات مدمجة درجة حرارة الهواء والبطانة طوال فترة المعالجة."
+      },
+      "sliderHint": {
+        "en": "Drag the slider to compare.",
+        "ar": "اسحب المؤشر للمقارنة."
+      },
+      "systems": [
+        {
+          "title": {
+            "en": "PAN TILT Push Camera",
+            "ar": "كاميرا الدفع PAN TILT"
+          },
+          "sub": {
+            "en": "Pipeline endoscope",
+            "ar": "منظار خطوط الأنابيب"
+          },
+          "image": {
+            "src": "/assets/products/push-camera.webp",
+            "alt": {
+              "en": "PAN TILT push camera system",
+              "ar": "نظام كاميرا الدفع PAN TILT"
+            },
+            "flip": false
+          },
+          "specs": [
+            {
+              "label": {
+                "en": "Pipe range",
+                "ar": "نطاق الأنابيب"
+              },
+              "value": {
+                "en": "DN100 – 600 mm",
+                "ar": "DN100 – 600 مم"
+              }
+            },
+            {
+              "label": {
+                "en": "Push cable",
+                "ar": "كابل الدفع"
+              },
+              "value": {
+                "en": "150 m fiberglass rod",
+                "ar": "قضيب ألياف زجاجية 150 م"
+              }
+            },
+            {
+              "label": {
+                "en": "Camera",
+                "ar": "الكاميرا"
+              },
+              "value": {
+                "en": "360° rotating HD + 6 LEDs",
+                "ar": "HD دوّارة 360° + 6 مصابيح LED"
+              }
+            },
+            {
+              "label": {
+                "en": "Protection",
+                "ar": "الحماية"
+              },
+              "value": {
+                "en": "IP68 + 13\" controller",
+                "ar": "IP68 + وحدة تحكم 13 بوصة"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Laser Diameter & CCTV Crawler",
+            "ar": "زاحف CCTV وقياس القطر بالليزر"
+          },
+          "sub": {
+            "en": "6-wheel drive HD PTZ",
+            "ar": "دفع سداسي وكاميرا HD PTZ"
+          },
+          "image": {
+            "src": "/assets/products/laser-crawler.webp",
+            "alt": {
+              "en": "Laser diameter and CCTV crawler",
+              "ar": "زاحف CCTV وقياس القطر بالليزر"
+            },
+            "flip": false
+          },
+          "specs": [
+            {
+              "label": {
+                "en": "Pipe range",
+                "ar": "نطاق الأنابيب"
+              },
+              "value": {
+                "en": "DN200 – endless",
+                "ar": "DN200 – دون حد"
+              }
+            },
+            {
+              "label": {
+                "en": "Tether",
+                "ar": "الكابل"
+              },
+              "value": {
+                "en": "300 m+ motorized reel",
+                "ar": "بكرة آلية 300 م+"
+              }
+            },
+            {
+              "label": {
+                "en": "Optics",
+                "ar": "البصريات"
+              },
+              "value": {
+                "en": "360° pan / 270° tilt, 10× zoom",
+                "ar": "دوران 360° / إمالة 270°، تكبير 10×"
+              }
+            },
+            {
+              "label": {
+                "en": "Chassis",
+                "ar": "الهيكل"
+              },
+              "value": {
+                "en": "6WD + motorized lift",
+                "ar": "دفع سداسي + رافعة آلية"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "500 m Underwater Borescope",
+            "ar": "منظار تحت الماء بعمق 500 م"
+          },
+          "sub": {
+            "en": "Deep wells & shafts",
+            "ar": "الآبار والممرات العميقة"
+          },
+          "image": {
+            "src": "/assets/products/borescope-500.webp",
+            "alt": {
+              "en": "500 m underwater borescope",
+              "ar": "منظار تحت الماء بعمق 500 م"
+            },
+            "flip": false
+          },
+          "specs": [
+            {
+              "label": {
+                "en": "Depth",
+                "ar": "العمق"
+              },
+              "value": {
+                "en": "500 m, Ø8 mm cable",
+                "ar": "500 م، كابل بقطر 8 مم"
+              }
+            },
+            {
+              "label": {
+                "en": "Optics",
+                "ar": "البصريات"
+              },
+              "value": {
+                "en": "360° dual-view HD",
+                "ar": "HD برؤية مزدوجة 360°"
+              }
+            },
+            {
+              "label": {
+                "en": "Rating",
+                "ar": "التصنيف"
+              },
+              "value": {
+                "en": "50 bar waterproof",
+                "ar": "مقاوم للماء حتى 50 بار"
+              }
+            },
+            {
+              "label": {
+                "en": "Control",
+                "ar": "التحكم"
+              },
+              "value": {
+                "en": "13\" IPS DVR",
+                "ar": "مسجّل DVR بشاشة IPS 13 بوصة"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "UV-Light CIPP Rehabilitation",
+            "ar": "إعادة التأهيل بتقنية CIPP بالأشعة فوق البنفسجية"
+          },
+          "sub": {
+            "en": "Trenchless, no excavation",
+            "ar": "دون حفر أو تنقيب"
+          },
+          "image": {
+            "src": "/assets/img/p4-uv-cipp.webp",
+            "alt": {
+              "en": "UV curing lamps glowing inside a lined pipe underground",
+              "ar": "مصابيح معالجة بالأشعة فوق البنفسجية تتوهج داخل أنبوب مبطّن تحت الأرض"
+            },
+            "flip": true
+          },
+          "specs": [
+            {
+              "label": {
+                "en": "Method",
+                "ar": "الطريقة"
+              },
+              "value": {
+                "en": "Cured-in-place pipe",
+                "ar": "أنبوب معالج في الموقع"
+              }
+            },
+            {
+              "label": {
+                "en": "Curing",
+                "ar": "المعالجة"
+              },
+              "value": {
+                "en": "Switchable-power UV chain",
+                "ar": "سلسلة UV متغيرة القدرة"
+              }
+            },
+            {
+              "label": {
+                "en": "Monitoring",
+                "ar": "المراقبة"
+              },
+              "value": {
+                "en": "Air & liner temperature",
+                "ar": "حرارة الهواء والبطانة"
+              }
+            },
+            {
+              "label": {
+                "en": "Use",
+                "ar": "الاستخدام"
+              },
+              "value": {
+                "en": "Structural pipe repair",
+                "ar": "إصلاح إنشائي للأنابيب"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "tankCleaning": {
+      "eyebrow": {
+        "en": "ATEX Zone 0 Tank Cleaning Robot",
+        "ar": "روبوت تنظيف الخزانات ATEX Zone 0"
+      },
+      "title": {
+        "en": "Zero entry.",
+        "ar": "دون دخول."
+      },
+      "titleAccent": {
+        "en": "Zero risk.",
+        "ar": "دون مخاطر."
+      },
+      "intro": {
+        "en": "N-MER, Asia's first EU ATEX Zone 0 certified robot, cleans hazardous storage tanks without sending a single person inside.",
+        "ar": "روبوت N-MER، أول روبوت في آسيا معتمد وفق معيار EU ATEX Zone 0، ينظّف خزانات التخزين الخطرة دون إرسال شخص واحد إلى داخلها."
+      },
+      "background": {
+        "src": "/assets/img/c2-sludge-tank.webp",
+        "alt": {
+          "en": "",
+          "ar": ""
+        },
+        "flip": true
+      },
+      "stats": [
+        {
+          "value": 45,
+          "suffix": "%",
+          "label": {
+            "en": "OPEX reduction",
+            "ar": "خفض النفقات التشغيلية"
+          }
+        },
+        {
+          "value": 40,
+          "suffix": "%",
+          "label": {
+            "en": "Downtime reduction",
+            "ar": "خفض فترات التوقف"
+          }
+        },
+        {
+          "value": 0,
+          "suffix": "%",
+          "label": {
+            "en": "Life threat",
+            "ar": "مخاطر على الأرواح"
+          }
+        }
+      ],
+      "productImage": {
+        "src": "/assets/products/nmer-sunset.webp",
+        "alt": {
+          "en": "The N-MER ATEX Zone 0 tank cleaning robot with its golden sludge cutter",
+          "ar": "روبوت تنظيف الخزانات N-MER المعتمد وفق ATEX Zone 0 بقاطع الحمأة الذهبي"
+        },
+        "flip": false
+      },
+      "certification": {
+        "en": "ISO 9001, 14001 & 45001 certified",
+        "ar": "حاصل على شهادات ISO 9001 و14001 و45001"
+      },
+      "features": [
+        {
+          "title": {
+            "en": "No-Man Entry Cleaning",
+            "ar": "تنظيف دون دخول بشري"
+          },
+          "body": {
+            "en": "A 400 kg ATEX Zone 0 robot enters through a 600 mm manhole to cut, pump and clean sludge from crude, slop and white oil tanks. The operator stays safe in the control cabin. No scaffolding, rescue team or tank entry.",
+            "ar": "روبوت بوزن 400 كجم معتمد وفق ATEX Zone 0 يدخل عبر فتحة بقطر 600 مم لتقطيع الحمأة وضخّها وتنظيفها من خزانات النفط الخام والنفايات النفطية والزيوت البيضاء. يبقى المشغّل آمناً في غرفة التحكم، دون سقالات أو فرق إنقاذ أو دخول إلى الخزان."
+          }
+        },
+        {
+          "title": {
+            "en": "Built for Explosive Atmospheres",
+            "ar": "مصمم للأجواء القابلة للانفجار"
+          },
+          "body": {
+            "en": "Robot and cameras are EU ATEX Zone 0 certified (IIC, Category 1G). Three pan-tilt cameras with self-cleaning lenses give 360° visibility, even fully submerged in sludge.",
+            "ar": "الروبوت وكاميراته معتمدة وفق EU ATEX Zone 0 (IIC، الفئة 1G). ثلاث كاميرات قابلة للدوران والإمالة بعدسات ذاتية التنظيف توفّر رؤية بزاوية 360°، حتى وهو مغمور بالكامل في الحمأة."
+          }
+        },
+        {
+          "title": {
+            "en": "Cuts, Pumps and Cleans, Autonomously",
+            "ar": "يقطّع ويضخّ وينظّف تلقائياً"
+          },
+          "body": {
+            "en": "A front cutter breaks down hard, compacted sludge. A two-line hydraulic design avoids the hose tangles of 10–16 line systems, and the onboard pump moves 10–12 m³/hr so several robots can work in parallel.",
+            "ar": "قاطع أمامي يفتّت الحمأة الصلبة المتراكمة. وتصميم هيدروليكي بخطّين يتجنّب تشابك الخراطيم في الأنظمة ذات 10 إلى 16 خطاً، ومضخة مدمجة تنقل 10–12 م³/ساعة لتعمل عدة روبوتات بالتوازي."
+          }
+        },
+        {
+          "title": {
+            "en": "Fail-Safe Retrieval",
+            "ar": "استرجاع آمن عند الأعطال"
+          },
+          "body": {
+            "en": "An automated fail-safe system retrieves the robot within minutes if it breaks down, so a stalled robot never becomes a rescue operation.",
+            "ar": "نظام آلي آمن يسترجع الروبوت خلال دقائق إذا تعطّل، فلا يتحوّل الروبوت المتوقف أبداً إلى عملية إنقاذ."
+          }
+        }
+      ],
+      "diagramTitle": {
+        "en": "Multiple robots, one turnaround",
+        "ar": "عدة روبوتات، فترة صيانة واحدة"
+      },
+      "diagramBody": {
+        "en": "Onboard-pump technology lets several robots clean at the same time, cutting turnaround time drastically.",
+        "ar": "تتيح تقنية المضخة المدمجة لعدة روبوتات التنظيف في الوقت نفسه، مما يقلّص زمن الصيانة بشكل كبير."
+      }
+    },
+    "equipment": {
+      "eyebrow": {
+        "en": "Equipment & Technologies",
+        "ar": "المعدات والتقنيات"
+      },
+      "title": {
+        "en": "The fleet behind",
+        "ar": "الأسطول الذي يقف وراء"
+      },
+      "titleAccent": {
+        "en": "every inspection",
+        "ar": "كل عملية فحص"
+      },
+      "intro": {
+        "en": "Cutting-edge robotic systems enable safer, smarter and more precise inspections in every environment.",
+        "ar": "أنظمة روبوتية متطورة تتيح فحوصات أكثر أماناً وذكاءً ودقة في كل بيئة."
+      },
+      "items": [
+        {
+          "name": "Flyability Elios 3",
+          "image": {
+            "src": "/assets/products/elios3.webp",
+            "width": 453,
+            "height": 362,
+            "flip": false
+          },
+          "tags": [
+            {
+              "en": "LiDAR",
+              "ar": "LiDAR"
+            },
+            {
+              "en": "Thermal",
+              "ar": "حراري"
+            },
+            {
+              "en": "UT payload",
+              "ar": "حمولة UT"
+            },
+            {
+              "en": "GPS-denied",
+              "ar": "دون GPS"
+            }
+          ],
+          "body": {
+            "en": "Collision-tolerant indoor drone for confined-space visual inspection, 3D mapping and UT thickness measurement. Its UT payload takes remote ultrasonic readings with live A-scans and location-tagged data.",
+            "ar": "طائرة مسيّرة داخلية تتحمّل الاصطدام، مخصصة للفحص البصري في الأماكن المغلقة ورسم الخرائط ثلاثية الأبعاد وقياس السماكة بالموجات فوق الصوتية. تأخذ حمولة UT قراءات عن بُعد مع منحنيات A-scan مباشرة وبيانات مرتبطة بالموقع."
+          }
+        },
+        {
+          "name": "DJI Matrice 400 & Matrice 4T",
+          "image": {
+            "src": "/assets/products/matrice400.webp",
+            "width": 1000,
+            "height": 666,
+            "flip": false
+          },
+          "tags": [
+            {
+              "en": "Zenmuse L3 LiDAR",
+              "ar": "Zenmuse L3 LiDAR"
+            },
+            {
+              "en": "H30T",
+              "ar": "H30T"
+            },
+            {
+              "en": "Sniffer4D",
+              "ar": "Sniffer4D"
+            }
+          ],
+          "body": {
+            "en": "Industrial UAV platform for thermal and visual inspection, LiDAR mapping, 3D modeling, gas detection and surveying, with high-precision data for facilities, utilities, energy and construction.",
+            "ar": "منصة طائرات مسيّرة صناعية للفحص الحراري والبصري ورسم الخرائط بتقنية LiDAR والنمذجة ثلاثية الأبعاد وكشف الغاز والمسح، ببيانات عالية الدقة للمنشآت والمرافق وقطاعي الطاقة والإنشاءات."
+          }
+        },
+        {
+          "name": "Deep Trekker Revolution NAV ROV",
+          "image": {
+            "src": "/assets/products/rov.webp",
+            "width": 775,
+            "height": 484,
+            "flip": false
+          },
+          "tags": [
+            {
+              "en": "4K",
+              "ar": "4K"
+            },
+            {
+              "en": "260° camera head",
+              "ar": "رأس كاميرا 260°"
+            },
+            {
+              "en": "Laser scaler",
+              "ar": "مقياس ليزري"
+            },
+            {
+              "en": "Sonar",
+              "ar": "سونار"
+            }
+          ],
+          "body": {
+            "en": "Underwater ROV for subsea inspection, surveying and asset monitoring. Real-time positioning, station keeping, auto-altitude and sensor fusion keep inspections precise in challenging water.",
+            "ar": "مركبة تحت الماء تُشغَّل عن بُعد (ROV) للفحص والمسح ومراقبة الأصول المغمورة. التموضع اللحظي، والثبات في الموقع، والارتفاع التلقائي، ودمج الحساسات تحافظ على دقة الفحص في المياه الصعبة."
+          }
+        },
+        {
+          "name": "EKOSCAN VENOM Crawler",
+          "image": {
+            "src": "/assets/products/venom.webp",
+            "width": 1000,
+            "height": 973,
+            "flip": false
+          },
+          "tags": [
+            {
+              "en": "UT",
+              "ar": "UT"
+            },
+            {
+              "en": "PAUT",
+              "ar": "PAUT"
+            },
+            {
+              "en": "ET / ECA",
+              "ar": "ET / ECA"
+            },
+            {
+              "en": "VT",
+              "ar": "VT"
+            },
+            {
+              "en": "Laser",
+              "ar": "ليزر"
+            }
+          ],
+          "body": {
+            "en": "3-axis robotic crawler for automated UT thickness measurement and corrosion mapping. High-density, encoded scanning for wall-thickness, corrosion and weld inspection on tanks, pipelines and pressure vessels.",
+            "ar": "زاحف روبوتي بثلاثة محاور لقياس السماكة بالموجات فوق الصوتية ورسم خرائط التآكل آلياً. مسح مُرمَّز عالي الكثافة لفحص سماكة الجدران والتآكل واللحامات في الخزانات وخطوط الأنابيب وأوعية الضغط."
+          }
+        }
+      ]
+    },
+    "surveying": {
+      "eyebrow": {
+        "en": "Surveying & Mapping",
+        "ar": "المسح ورسم الخرائط"
+      },
+      "title": {
+        "en": "Centimeter-level accuracy,",
+        "ar": "دقة على مستوى السنتيمتر"
+      },
+      "titleAccent": {
+        "en": "from sky to tank floor",
+        "ar": "من السماء إلى أرضية الخزان"
+      },
+      "intro": {
+        "en": "High-precision aerial and indoor mapping powered by drones and LiDAR. We turn raw sensor data into detailed maps, 3D models and digital twins for oil & gas, construction, utilities and civil infrastructure.",
+        "ar": "رسم خرائط جوية وداخلية عالي الدقة بالطائرات المسيّرة وتقنية LiDAR. نحوّل بيانات الحساسات الخام إلى خرائط تفصيلية ونماذج ثلاثية الأبعاد وتوائم رقمية لقطاعات النفط والغاز والإنشاءات والمرافق والبنية التحتية المدنية."
+      },
+      "tags": [
+        {
+          "en": "Topographic surveys",
+          "ar": "المسح الطبوغرافي"
+        },
+        {
+          "en": "Orthomosaic mapping",
+          "ar": "الخرائط الفسيفسائية المصحّحة"
+        },
+        {
+          "en": "Hydrographic surveys",
+          "ar": "المسح الهيدروغرافي"
+        },
+        {
+          "en": "3D models",
+          "ar": "النماذج ثلاثية الأبعاد"
+        },
+        {
+          "en": "Digital twins",
+          "ar": "التوائم الرقمية"
+        }
+      ],
+      "cards": [
+        {
+          "title": {
+            "en": "Aerial Topographic Surveys",
+            "ar": "المسح الطبوغرافي الجوي"
+          },
+          "body": {
+            "en": "RTK/PPK-enabled drones and GNSS ground control generate high-precision terrain models, contours and surface elevations for site planning, earthwork volumes and civil design, with minimal field downtime.",
+            "ar": "طائرات مسيّرة مزوّدة بتقنيات RTK/PPK ونقاط تحكم أرضية GNSS تنتج نماذج تضاريس وخطوط كنتور ومناسيب أسطح عالية الدقة لتخطيط المواقع وحساب كميات الحفر والردم والتصميم المدني، بأقل وقت ميداني."
+          },
+          "image": {
+            "src": "/assets/img/m2-topographic.webp",
+            "alt": {
+              "en": "Aerial desert terrain with glowing contour lines",
+              "ar": "تضاريس صحراوية من الجو تعلوها خطوط كنتور مضيئة"
+            },
+            "flip": true
+          },
+          "chips": [
+            {
+              "en": "RTK / PPK",
+              "ar": "RTK / PPK"
+            },
+            {
+              "en": "Contours",
+              "ar": "خطوط الكنتور"
+            },
+            {
+              "en": "Volumes",
+              "ar": "حساب الأحجام"
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "High-Density LiDAR Mapping",
+            "ar": "رسم الخرائط بتقنية LiDAR عالية الكثافة"
+          },
+          "body": {
+            "en": "Airborne LiDAR payloads such as the Zenmuse L3 penetrate dense vegetation and capture complex structures as millimeter-accurate point clouds. Ideal for powerline sag analysis, asset baselines and stockpile volumes.",
+            "ar": "حمولات LiDAR جوية مثل Zenmuse L3 تخترق الغطاء النباتي الكثيف وتلتقط المنشآت المعقدة على هيئة سحب نقطية بدقة المليمتر. مثالية لتحليل ترهّل خطوط الكهرباء، وتوثيق الحالة المرجعية للأصول، وحساب أحجام المخزونات."
+          },
+          "image": {
+            "src": "/assets/img/m3-lidar-powerline.webp",
+            "alt": {
+              "en": "LiDAR point cloud of a power-line corridor",
+              "ar": "سحابة نقطية بتقنية LiDAR لممر خطوط كهرباء"
+            },
+            "flip": true
+          },
+          "chips": [
+            {
+              "en": "Zenmuse L3",
+              "ar": "Zenmuse L3"
+            },
+            {
+              "en": "Point clouds",
+              "ar": "سحب نقطية"
+            },
+            {
+              "en": "Powerline sag",
+              "ar": "ترهّل خطوط الكهرباء"
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Confined Space & Indoor 3D Mapping",
+            "ar": "المسح ثلاثي الأبعاد للأماكن المغلقة والداخلية"
+          },
+          "body": {
+            "en": "The collision-tolerant Elios 3 LiDAR drone maps GPS-denied spaces in real time, capturing dense 3D models inside storage tanks, boiler tubes, mines and pipe racks with no scaffolds, rope access or entry.",
+            "ar": "ترسم طائرة Elios 3 المزوّدة بتقنية LiDAR والمتحمّلة للاصطدام خرائط الأماكن التي لا يصلها GPS لحظياً، وتلتقط نماذج ثلاثية الأبعاد كثيفة داخل خزانات التخزين وأنابيب الغلايات والمناجم وحوامل الأنابيب، دون سقالات أو عمل بالحبال أو دخول بشري."
+          },
+          "image": {
+            "src": "/assets/img/m4-indoor-3d.webp",
+            "alt": {
+              "en": "Colored point-cloud scan of a tank interior",
+              "ar": "مسح بالسحابة النقطية الملوّنة لداخل خزان"
+            },
+            "flip": true
+          },
+          "chips": [
+            {
+              "en": "Elios 3",
+              "ar": "Elios 3"
+            },
+            {
+              "en": "GPS-denied",
+              "ar": "دون GPS"
+            },
+            {
+              "en": "Real-time SLAM",
+              "ar": "SLAM لحظي"
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Digital Twin Generation",
+            "ar": "إنشاء التوائم الرقمية"
+          },
+          "body": {
+            "en": "Photogrammetry and LiDAR point clouds become georeferenced 3D digital twins: a continuous, high-fidelity replica of your assets for predictive maintenance, facility modification and long-term integrity management.",
+            "ar": "تتحوّل بيانات المسح التصويري والسحب النقطية إلى توائم رقمية ثلاثية الأبعاد مرجعية جغرافياً: نسخة طبق الأصل عالية الدقة ومستمرة لأصولك، للصيانة التنبؤية وتعديل المنشآت وإدارة السلامة على المدى الطويل."
+          },
+          "image": {
+            "src": "/assets/img/m5-digital-twin.webp",
+            "alt": {
+              "en": "Industrial facility blending into its wireframe digital twin",
+              "ar": "منشأة صناعية تندمج مع توأمها الرقمي الشبكي"
+            },
+            "flip": true
+          },
+          "chips": [
+            {
+              "en": "Georeferenced",
+              "ar": "مرجعية جغرافياً"
+            },
+            {
+              "en": "Photogrammetry",
+              "ar": "المسح التصويري"
+            },
+            {
+              "en": "Integrity",
+              "ar": "سلامة الأصول"
+            }
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "eyebrow": {
+        "en": "Contact Us",
+        "ar": "تواصل معنا"
+      },
+      "title": {
+        "en": "Have a tank, vessel or pipeline",
+        "ar": "لديك خزان أو وعاء أو خط أنابيب"
+      },
+      "titleAccent": {
+        "en": "nobody should enter?",
+        "ar": "لا ينبغي لأحد أن يدخله؟"
+      },
+      "body": {
+        "en": "Tell us about the asset and the access constraints. We'll recommend the right robot, method and schedule.",
+        "ar": "أخبرنا عن الأصل وقيود الوصول إليه، وسنوصي بالروبوت والأسلوب والجدول الزمني المناسب."
+      },
+      "background": {
+        "src": "/assets/img/l2-contact-skyline.webp",
+        "alt": {
+          "en": "",
+          "ar": ""
+        },
+        "flip": true
+      }
+    }
+  }
+}

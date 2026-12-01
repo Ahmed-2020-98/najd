@@ -21,7 +21,7 @@ export function SectionHeading({
       <span
         aria-hidden="true"
         className={`pointer-events-none absolute -top-14 font-display text-[7rem] font-bold leading-none tracking-tighter sm:-top-20 sm:text-[9rem] ${
-          align === "center" ? "left-1/2 -translate-x-1/2" : "-left-2"
+          align === "center" ? "left-1/2 -translate-x-1/2" : "-start-2"
         } ${light ? "text-indigo/[0.07]" : "text-white/[0.04]"}`}
       >
         {index}
@@ -37,5 +37,14 @@ export function SectionHeading({
         <p className={`relative mt-6 text-lg leading-relaxed ${light ? "text-slate-600" : "text-steel"}`}>{intro}</p>
       ) : null}
     </Reveal>
+  );
+}
+
+/** "Plain part <accent part>" headline used across sections. */
+export function Accent({ title, accent }: { title: string; accent?: string }) {
+  return (
+    <>
+      {title} {accent ? <span className="text-gradient">{accent}</span> : null}
+    </>
   );
 }

@@ -1,12 +1,27 @@
+import type { Locale } from "@/lib/i18n";
 import { SAUDI_HUBS, SAUDI_PATH, SAUDI_VIEWBOX } from "@/lib/saudi-map";
+
+// City labels are part of the drawing, so they are translated here (not in the CMS).
+const CITY_AR: Record<string, string> = { Riyadh: "الرياض", Jubail: "الجبيل", Dammam: "الدمام", Jeddah: "جدة", Yanbu: "ينبع", Jazan: "جازان", "Ras Tanura": "رأس تنورة" };
 
 const labelled = new Set(["Riyadh", "Jubail", "Dammam", "Jeddah", "Yanbu", "Jazan"]);
 
 /** Saudi Arabia outline (Natural Earth data) with industrial hubs we can mobilize to. */
-export function SaudiMap({ className = "" }: { className?: string }) {
+export function SaudiMap({ className = "", locale = "en" }: { className?: string; locale?: Locale }) {
+  const label = (n: string) => (locale === "ar" ? CITY_AR[n] ?? n : n);
   const riyadh = SAUDI_HUBS.find((h) => h.name === "Riyadh")!;
   return (
-    <svg viewBox={SAUDI_VIEWBOX} className={className} role="img" aria-label="Map of Saudi Arabia showing coverage across major industrial hubs: Riyadh, Jubail, Dammam, Jeddah, Yanbu and Jazan">
+    <svg
+      viewBox={SAUDI_VIEWBOX}
+      direction="ltr"
+      className={className}
+      role="img"
+      aria-label={
+        locale === "ar"
+          ? "خريطة المملكة العربية السعودية تُظهر التغطية في المراكز الصناعية الرئيسية: الرياض والجبيل والدمام وجدة وينبع وجازان"
+          : "Map of Saudi Arabia showing coverage across major industrial hubs: Riyadh, Jubail, Dammam, Jeddah, Yanbu and Jazan"
+      }
+    >
       <defs>
         <radialGradient id="ksa-fill" cx="0.6" cy="0.45">
           <stop offset="0" stopColor="#2b3a85" />
@@ -47,7 +62,7 @@ export function SaudiMap({ className = "" }: { className?: string }) {
               fontSize="14"
               fontWeight="600"
             >
-              {h.name}
+              {label(h.name)}
             </text>
           )}
         </g>

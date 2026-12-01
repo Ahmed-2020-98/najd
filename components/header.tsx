@@ -1,18 +1,27 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { href as localize, switchLocalePath, type Locale } from "@/lib/i18n";
 import { NajdLogo } from "./brand";
 
-const links = [
-  { href: "#about", label: "About" },
-  { href: "#services", label: "Inspection" },
-  { href: "#tank-cleaning", label: "Tank Cleaning" },
-  { href: "#pipeline", label: "Pipelines" },
-  { href: "#equipment", label: "Equipment" },
-  { href: "#surveying", label: "Surveying" },
-];
+export type NavItem = { href: string; label: string };
 
-export function Header() {
+export function Header({
+  locale,
+  nav,
+  homeLabel,
+  contactLabel,
+  ctaLabel,
+}: {
+  locale: Locale;
+  nav: NavItem[];
+  homeLabel: string;
+  contactLabel: string;
+  ctaLabel: string;
+}) {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -27,6 +36,22 @@ export function Header() {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
 
+  const links = nav.map((l) => ({ ...l, href: localize(l.href, locale) }));
+  const isActive = (h: string) => pathname === h;
+  const other: Locale = locale === "en" ? "ar" : "en";
+  const switchHref = switchLocalePath(pathname, other);
+
+  const langSwitch = (className = "") => (
+    <a
+      href={switchHref}
+      hrefLang={other}
+      lang={other}
+      className={`rounded-full border border-white/15 px-3.5 py-2 text-sm font-semibold text-white transition hover:border-cyan hover:text-cyan ${className}`}
+    >
+      {other === "ar" ? "عربي" : "EN"}
+    </a>
+  );
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
@@ -34,33 +59,37 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <a href="#top" aria-label="Najd Robotics home" onClick={() => setOpen(false)}>
-          <NajdLogo />
-        </a>
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <Link href={localize("/", locale)} aria-label={homeLabel} onClick={() => setOpen(false)}>
+          <NajdLogo locale={locale} />
+        </Link>
+        <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
           {links.map((l) => (
-            <a
+            <Link
               key={l.href}
               href={l.href}
-              className="rounded-full px-4 py-2 text-sm font-medium text-white/75 transition hover:bg-white/5 hover:text-white"
+              aria-current={isActive(l.href) ? "page" : undefined}
+              className={`rounded-full px-3.5 py-2 text-sm font-medium transition hover:bg-white/5 hover:text-white ${
+                isActive(l.href) ? "bg-white/10 text-cyan" : "text-white/75"
+              }`}
             >
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="flex items-center gap-3">
-          <a
-            href="#contact"
+          {langSwitch("hidden sm:inline-flex")}
+          <Link
+            href={localize("/contact", locale)}
             className="hidden rounded-full bg-cyan px-5 py-2.5 text-sm font-semibold text-ink shadow-[0_0_30px_-6px_rgba(41,200,255,0.7)] transition hover:bg-white sm:inline-flex"
           >
-            Request an inspection
-          </a>
+            {ctaLabel}
+          </Link>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? (locale === "ar" ? "إغلاق القائمة" : "Close menu") : locale === "ar" ? "فتح القائمة" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
@@ -72,20 +101,24 @@ export function Header() {
       <nav
         id="mobile-nav"
         aria-label="Mobile"
-        className={`overflow-hidden transition-[max-height] duration-500 lg:hidden ${open ? "max-h-[80vh]" : "max-h-0"}`}
+        className={`overflow-hidden transition-[max-height] duration-500 xl:hidden ${open ? "max-h-[85vh]" : "max-h-0"}`}
       >
         <ul className="flex flex-col gap-1 px-5 pb-6 pt-2">
-          {[...links, { href: "#contact", label: "Contact" }].map((l) => (
+          {[{ href: localize("/", locale), label: homeLabel }, ...links, { href: localize("/contact", locale), label: contactLabel }].map((l) => (
             <li key={l.href}>
-              <a
+              <Link
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-xl px-4 py-3 font-display text-lg text-white/85 hover:bg-white/5"
+                aria-current={isActive(l.href) ? "page" : undefined}
+                className={`block rounded-xl px-4 py-3 font-display text-lg hover:bg-white/5 ${isActive(l.href) ? "text-cyan" : "text-white/85"}`}
               >
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
+          <li className="px-4 pt-2 sm:hidden">
+            {langSwitch()}
+          </li>
         </ul>
       </nav>
     </header>

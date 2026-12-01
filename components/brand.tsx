@@ -29,15 +29,23 @@ export function NajdMark({ className, mono }: MarkProps) {
   );
 }
 
-export function NajdLogo({ className = "" }: { className?: string }) {
+export function NajdLogo({ className = "", locale = "en" }: { className?: string; locale?: "en" | "ar" }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <NajdMark className="h-9 w-9 shrink-0 [&_path:first-child]:fill-[#6b7cc4] [&_g:first-of-type]:stroke-[#6b7cc4]" />
-      <span className="font-display text-[0.95rem] font-bold uppercase leading-[0.95] tracking-[0.08em] text-white">
-        Najd
-        <br />
-        Robotics
-      </span>
+      {locale === "ar" ? (
+        <span className="font-display text-base font-bold leading-tight text-white">
+          نجد
+          <br />
+          للروبوتات
+        </span>
+      ) : (
+        <span className="font-display text-[0.95rem] font-bold uppercase leading-[0.95] tracking-[0.08em] text-white">
+          Najd
+          <br />
+          Robotics
+        </span>
+      )}
     </span>
   );
 }

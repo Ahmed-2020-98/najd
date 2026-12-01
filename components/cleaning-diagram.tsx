@@ -1,9 +1,42 @@
+import type { Locale } from "@/lib/i18n";
+
+// Diagram labels are part of the drawing, so they are translated here rather than in the CMS.
+const L = {
+  en: {
+    title: "Zero-entry tank cleaning setup",
+    desc: "Two N-MER robots with onboard pumps work inside the Zone 0 tank. Each pumps 10 to 12 kilolitres per hour to a collection pit and transfer pump in Zone 1, which send sludge to the recovery unit at 20 to 24 kilolitres per hour. Operators stay in container control units outside the tank.",
+    zone1: "ZONE 1",
+    zone0: "ZONE 0 · EXPLOSIVE ATMOSPHERE",
+    robots: "N-MER robots with onboard pumps",
+    rate: "10–12 kL/hr",
+    pit1: "Collection pit 1",
+    pit2: "Collection pit 2",
+    unit1: "Control unit 1",
+    unit2: "Control unit 2",
+    recovery: "To recovery · 20–24 kL/hr",
+  },
+  ar: {
+    title: "منظومة تنظيف الخزانات دون دخول بشري",
+    desc: "روبوتان من طراز N-MER بمضخات مدمجة يعملان داخل خزان في المنطقة Zone 0. يضخ كل منهما من 10 إلى 12 كيلولتراً في الساعة إلى حفرة تجميع ومضخة نقل في المنطقة Zone 1، ومنها تُنقل الحمأة إلى وحدة الاستخلاص بمعدل 20 إلى 24 كيلولتراً في الساعة. ويبقى المشغّلون في وحدات تحكم خارج الخزان.",
+    zone1: "المنطقة 1",
+    zone0: "المنطقة 0 · أجواء قابلة للانفجار",
+    robots: "روبوتات N-MER بمضخات مدمجة",
+    rate: "10–12 كلتر/ساعة",
+    pit1: "حفرة التجميع 1",
+    pit2: "حفرة التجميع 2",
+    unit1: "وحدة التحكم 1",
+    unit2: "وحدة التحكم 2",
+    recovery: "إلى الاستخلاص · 20–24 كلتر/ساعة",
+  },
+};
+
 /** Simplified, code-built view of the multi-robot Zone 0 tank-cleaning setup. */
-export function CleaningDiagram() {
+export function CleaningDiagram({ locale = "en" }: { locale?: Locale }) {
+  const t = L[locale];
   return (
-    <svg viewBox="0 0 800 430" className="h-auto w-full" role="img" aria-labelledby="cd-title cd-desc">
-      <title id="cd-title">Zero-entry tank cleaning setup</title>
-      <desc id="cd-desc">Two N-MER robots with onboard pumps work inside the Zone 0 tank. Each pumps 10 to 12 kilolitres per hour to a collection pit and transfer pump in Zone 1, which send sludge to the recovery unit at 20 to 24 kilolitres per hour. Operators stay in container control units outside the tank.</desc>
+    <svg viewBox="0 0 800 430" direction="ltr" className="h-auto w-full" role="img" aria-labelledby="cd-title cd-desc">
+      <title id="cd-title">{t.title}</title>
+      <desc id="cd-desc">{t.desc}</desc>
       <defs>
         <linearGradient id="cd-wall" x1="0" x2="1">
           <stop offset="0" stopColor="#1b2660" />
@@ -20,12 +53,12 @@ export function CleaningDiagram() {
       </defs>
       {/* Zone 1 ring */}
       <ellipse cx="400" cy="300" rx="380" ry="118" fill="none" stroke="#ffb547" strokeOpacity="0.35" strokeDasharray="6 8" />
-      <text x="70" y="390" fill="#ffb547" fontSize="13" fontWeight="600" letterSpacing="2">ZONE 1</text>
+      <text x="24" y="424" fill="#ffb547" fontSize="13" fontWeight="600" letterSpacing="2">{t.zone1}</text>
       {/* tank */}
       <path d="M150 120 V290 A250 82 0 0 0 650 290 V120" fill="url(#cd-wall)" stroke="#4b5eaa" />
       <ellipse cx="400" cy="290" rx="250" ry="82" fill="url(#cd-floor)" stroke="#6b7cc4" />
       <ellipse cx="400" cy="120" rx="250" ry="40" fill="#0b1230" stroke="#6b7cc4" />
-      <text x="400" y="128" textAnchor="middle" fill="#ffb547" fontSize="14" fontWeight="700" letterSpacing="3">ZONE 0 · EXPLOSIVE ATMOSPHERE</text>
+      <text x="400" y="128" textAnchor="middle" fill="#ffb547" fontSize="14" fontWeight="700" letterSpacing="3">{t.zone0}</text>
       {/* robots */}
       {[{ x: 320, y: 300 }, { x: 470, y: 282 }].map((r, i) => (
         <g key={i} transform={`translate(${r.x} ${r.y})`}>
@@ -34,21 +67,21 @@ export function CleaningDiagram() {
           <circle r="34" fill="none" stroke="#29c8ff" strokeOpacity="0.35" />
         </g>
       ))}
-      <text x="395" y="345" textAnchor="middle" fill="#e8ecf8" fontSize="13">N-MER robots with onboard pumps</text>
+      <text x="395" y="345" textAnchor="middle" fill="#e8ecf8" fontSize="13">{t.robots}</text>
       {/* hoses to pits */}
       <path d="M290 300 C220 320 170 330 120 330" fill="none" stroke="#29c8ff" strokeWidth="2.5" markerEnd="url(#cd-arrow)" />
       <path d="M500 282 C590 300 640 330 690 330" fill="none" stroke="#29c8ff" strokeWidth="2.5" markerEnd="url(#cd-arrow)" />
-      <text x="210" y="312" fill="#29c8ff" fontSize="12">10–12 kL/hr</text>
-      <text x="545" y="300" fill="#29c8ff" fontSize="12">10–12 kL/hr</text>
+      <text x="110" y="302" textAnchor="middle" fill="#29c8ff" fontSize="12">{t.rate}</text>
+      <text x="700" y="302" textAnchor="middle" fill="#29c8ff" fontSize="12">{t.rate}</text>
       {/* pits */}
-      {[{ x: 95, label: "Collection pit 1" }, { x: 705, label: "Collection pit 2" }].map((p) => (
+      {[{ x: 95, label: t.pit1 }, { x: 705, label: t.pit2 }].map((p) => (
         <g key={p.x}>
           <circle cx={p.x} cy="335" r="20" fill="#0b1230" stroke="#ffb547" strokeWidth="2" />
           <text x={p.x} y="374" textAnchor="middle" fill="#9aa6c9" fontSize="12">{p.label}</text>
         </g>
       ))}
       {/* container control units */}
-      {[{ x: 30, label: "Control unit 1" }, { x: 680, label: "Control unit 2" }].map((c) => (
+      {[{ x: 30, label: t.unit1 }, { x: 680, label: t.unit2 }].map((c) => (
         <g key={c.x}>
           <rect x={c.x} y="190" width="90" height="48" rx="6" fill="#4b5eaa" />
           <rect x={c.x + 10} y="200" width="30" height="16" rx="2" fill="#29c8ff" fillOpacity="0.8" />
@@ -57,8 +90,8 @@ export function CleaningDiagram() {
       ))}
       {/* to recovery */}
       <path d="M705 360 C705 400 560 410 470 412" fill="none" stroke="#29c8ff" strokeWidth="2.5" strokeDasharray="5 6" markerEnd="url(#cd-arrow)" />
-      <rect x="300" y="396" width="165" height="30" rx="15" fill="#ffb547" />
-      <text x="382" y="416" textAnchor="middle" fill="#060a1c" fontSize="12" fontWeight="700">To recovery · 20–24 kL/hr</text>
+      <rect x="275" y="396" width="215" height="30" rx="15" fill="#ffb547" />
+      <text x="382" y="416" textAnchor="middle" fill="#060a1c" fontSize="12" fontWeight="700">{t.recovery}</text>
     </svg>
   );
 }
