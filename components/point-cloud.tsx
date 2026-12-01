@@ -36,7 +36,7 @@ export function PointCloud({ className = "" }: { className?: string }) {
         const sy = h * 0.2 + p.z * h * 0.75 - p.y * 60 * depth;
         const lit = p.x < scan;
         const near = Math.max(0, 1 - Math.abs(p.x - scan) * 14);
-        ctx.fillStyle = near > 0 ? `rgba(255,255,255,${0.5 + near * 0.5})` : lit ? `rgba(41,200,255,${0.45 + p.z * 0.55})` : `rgba(107,124,196,${0.22 + p.z * 0.35})`;
+        ctx.fillStyle = near > 0 ? `rgba(15,21,48,${0.4 + near * 0.5})` : lit ? `rgba(10,143,194,${0.35 + p.z * 0.5})` : `rgba(75,94,170,${0.12 + p.z * 0.25})`;
         const s = (lit ? 2.2 : 1.7) * depth + near * 1.4;
         ctx.fillRect(sx, sy, s, s);
       }

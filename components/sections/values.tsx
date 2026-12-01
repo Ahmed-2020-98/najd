@@ -1,28 +1,25 @@
-import Image from "next/image";
 import type { SectionProps } from "@/lib/content";
 import { tr } from "@/lib/i18n";
 import { SaduPattern } from "../brand";
-import { Reveal } from "../reveal";
 import { SectionHeading } from "../section-heading";
+import { ChamferCard } from "../ui/chamfer-card";
+import { ValueIcon } from "../ui/value-icons";
 
 export function Values({ c, locale }: SectionProps<"values">) {
   return (
-    <section id="values" className="relative overflow-hidden bg-mist py-28 sm:py-36">
-      <SaduPattern id="sadu-values" opacity={0.12} />
+    <section id="values" className="relative overflow-hidden border-y border-line bg-paper py-24 sm:py-32">
+      <SaduPattern id="sadu-values" opacity={0.08} />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading tone="light" index="02" eyebrow={tr(c.eyebrow, locale)} title={tr(c.title, locale)} intro={tr(c.intro, locale)} />
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <SectionHeading index="02" eyebrow={tr(c.eyebrow, locale)} title={tr(c.title, locale)} intro={tr(c.intro, locale)} />
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {c.items.map((v, i) => (
-            <Reveal
-              key={i}
-              delay={i * 100}
-              className="group relative overflow-hidden rounded-3xl bg-ink p-8 shadow-[0_30px_60px_-30px_rgba(6,10,28,0.6)] transition duration-500 hover:-translate-y-2"
-            >
-              <div className="absolute -end-10 -top-10 h-40 w-40 rounded-full bg-indigo/40 blur-3xl transition group-hover:bg-cyan/30" />
-              <Image src={v.icon.src} alt="" width={384} height={384} className="relative -ms-3 h-28 w-28 transition duration-500 group-hover:scale-110" />
-              <h3 className="relative mt-4 font-display text-2xl font-bold text-white">{tr(v.name, locale)}</h3>
-              <p className="relative mt-3 text-[0.95rem] leading-relaxed text-steel">{tr(v.body, locale)}</p>
-            </Reveal>
+            <ChamferCard key={i} delay={i * 90} code={`V-0${i + 1}`}>
+              <div className="flex flex-1 flex-col p-7">
+                <ValueIcon index={i} className="h-12 w-12 text-indigo" />
+                <h3 className="mt-6 font-display text-xl font-bold text-ink">{tr(v.name, locale)}</h3>
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{tr(v.body, locale)}</p>
+              </div>
+            </ChamferCard>
           ))}
         </div>
       </div>

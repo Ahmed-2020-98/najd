@@ -230,10 +230,10 @@
         "ar": "استكشف قدراتنا"
       },
       "image": {
-        "src": "/assets/img/h2-hero.webp",
+        "src": "/assets/illustrations/hero.webp",
         "alt": {
-          "en": "An inspection drone in a protective cage lighting up the steel wall inside a storage tank",
-          "ar": "طائرة فحص مسيّرة داخل قفص حماية تضيء الجدار الفولاذي داخل خزان تخزين"
+          "en": "Illustration: an inspector with a tablet watches a caged drone fly into the manway of a storage tank at a refinery",
+          "ar": "رسم توضيحي: مفتش يحمل جهازاً لوحياً يراقب طائرة مسيّرة داخل قفص حماية وهي تدخل فتحة خزان في مصفاة"
         },
         "flip": true
       },
@@ -331,10 +331,10 @@
             "ar": "اختبارات غير إتلافية بالروبوتات، وسلامة الأصول، ودعم فترات الإيقاف، وفحص الأماكن المغلقة بالطائرات المسيّرة دون دخول بشري."
           },
           "image": {
-            "src": "/assets/img/r1-confined-space.webp",
+            "src": "/assets/illustrations/confined-drone.webp",
             "alt": {
-              "en": "",
-              "ar": ""
+              "en": "Illustration: a caged drone inspects rust inside a tank while the operator controls it safely from outside",
+              "ar": "رسم توضيحي: طائرة مسيّرة داخل قفص تفحص الصدأ داخل خزان بينما يتحكم بها المشغّل بأمان من الخارج"
             },
             "flip": true
           },
@@ -902,10 +902,10 @@
             "ar": "طائرات مسيّرة محمية بأقفاص تحلّق داخل الخزانات والأوعية والغلايات وغيرها من الأماكن المغلقة لإجراء الفحص البصري (VT) وقياس السماكة بالموجات فوق الصوتية (UT)، دون سقالات أو عمل بالحبال أو دخول بشري."
           },
           "image": {
-            "src": "/assets/img/r1-confined-space.webp",
+            "src": "/assets/illustrations/confined-drone.webp",
             "alt": {
-              "en": "Caged drone lighting a rusted boiler wall",
-              "ar": "طائرة مسيّرة داخل قفص تضيء جدار غلاية صدئ"
+              "en": "Illustration: a caged drone inspects rust inside a tank while the operator controls it safely from outside",
+              "ar": "رسم توضيحي: طائرة مسيّرة داخل قفص تفحص الصدأ داخل خزان بينما يتحكم بها المشغّل بأمان من الخارج"
             },
             "flip": true
           },

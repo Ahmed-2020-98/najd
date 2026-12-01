@@ -1,36 +1,38 @@
 @import "tailwindcss";
 
+/*
+ * Najd Robotics design system: light, built on the logo colours.
+ * White is the primary surface; indigo is the brand colour; cyan is a small accent.
+ * Navy is used for text and for the two dark accent bands (hero, tank cleaning).
+ */
 @theme {
-  --color-ink: #060a1c;
-  --color-ink-2: #0b1230;
-  --color-ink-3: #121a3f;
+  --color-white: #ffffff;
+  --color-paper: #f5f6fa;
+  --color-line: #e3e6ef;
+  --color-ink: #0f1530;
+  --color-ink-2: #172042;
+  --color-ink-3: #1f2a55;
+  --color-muted: #5b6479;
   --color-indigo: #4b5eaa;
+  --color-indigo-deep: #3a4a8c;
   --color-indigo-soft: #6b7cc4;
+  --color-indigo-wash: #eef0f8;
   --color-cyan: #29c8ff;
-  --color-cyan-deep: #0aa6dd;
-  --color-mist: #eef1fa;
+  --color-cyan-deep: #0a8fc2;
+  --color-sand: #e9d8b4;
   --color-steel: #9aa6c9;
+  --color-mist: #eef1fa;
   --color-amber: #ffb547;
 
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui;
 
   --animate-float: float 7s ease-in-out infinite;
-  --animate-scan: scan 3.2s linear infinite;
-  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-14px) rotate(1.5deg); }
-}
-@keyframes scan {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100%); }
-}
-@keyframes pulse-ring {
-  0% { transform: scale(0.6); opacity: 0.9; }
-  100% { transform: scale(2.6); opacity: 0; }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
 html {
@@ -38,21 +40,29 @@ html {
   scroll-padding-top: 5rem;
 }
 body {
-  background: var(--color-ink);
-  color: #e8ecf8;
+  background: var(--color-white);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 ::selection {
-  background: var(--color-cyan);
-  color: var(--color-ink);
+  background: var(--color-indigo);
+  color: #fff;
+}
+
+/* Headings use Archivo's extra-wide cut (engineering datasheet feel). */
+.font-display {
+  font-stretch: 118%;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Reveal-on-scroll (toggled by components/reveal.tsx) */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .reveal.is-visible {
@@ -60,44 +70,54 @@ body {
   transform: none;
 }
 
-.text-gradient {
-  background: linear-gradient(100deg, #ffffff 10%, var(--color-cyan) 60%, var(--color-indigo-soft));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/*
+ * Chamfered shapes echo the cut corners of the logo's diamond brackets:
+ * top-start and bottom-end corners are cut. Mirrored in Arabic.
+ */
+.chamfer {
+  --c: 18px;
+  clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+}
+.chamfer-sm {
+  --c: 9px;
+}
+.chamfer-lg {
+  --c: 28px;
+}
+[dir="rtl"] .chamfer {
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c)));
 }
 
-.glass {
-  background: rgba(14, 22, 56, 0.55);
-  border: 1px solid rgba(120, 140, 220, 0.18);
-  backdrop-filter: blur(14px);
+/* Hard, indigo-tinted offset shadow (follows the chamfered outline). */
+.lift {
+  transition: filter 0.35s ease, transform 0.35s ease;
 }
-
-.grid-lines {
-  background-image:
-    linear-gradient(rgba(75, 94, 170, 0.14) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(75, 94, 170, 0.14) 1px, transparent 1px);
-  background-size: 64px 64px;
+.lift:hover {
+  filter: drop-shadow(8px 8px 0 rgb(75 94 170 / 0.16));
+  transform: translate(-2px, -2px);
+}
+[dir="rtl"] .lift:hover {
+  filter: drop-shadow(-8px 8px 0 rgb(75 94 170 / 0.16));
+  transform: translate(2px, -2px);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .lift:hover { transform: none; }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
   }
 }
 
-/* Arabic: use IBM Plex Sans Arabic for body and display text, and drop letter-spacing,
-   which breaks the joins between Arabic letters. */
+/* Arabic: Alexandria for everything; letter-spacing breaks the joins between Arabic letters. */
 .lang-ar {
-  --font-inter: var(--font-plex-arabic);
-  --font-space-grotesk: var(--font-plex-arabic);
+  --font-archivo: var(--font-alexandria);
 }
 [dir="rtl"] * {
   letter-spacing: normal !important;
 }
-[dir="rtl"] .text-gradient {
-  background-image: linear-gradient(260deg, #ffffff 10%, var(--color-cyan) 60%, var(--color-indigo-soft));
+[dir="rtl"] .font-display {
+  font-stretch: normal;
 }

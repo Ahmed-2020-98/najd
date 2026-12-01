@@ -24,22 +24,22 @@ export function SaudiMap({ className = "", locale = "en" }: { className?: string
     >
       <defs>
         <radialGradient id="ksa-fill" cx="0.6" cy="0.45">
-          <stop offset="0" stopColor="#2b3a85" />
-          <stop offset="1" stopColor="#121a3f" />
+          <stop offset="0" stopColor="#eef0f8" />
+          <stop offset="1" stopColor="#f5f6fa" />
         </radialGradient>
         <pattern id="ksa-dots" width="9" height="9" patternUnits="userSpaceOnUse">
-          <circle cx="1.5" cy="1.5" r="1.1" fill="#6b7cc4" fillOpacity="0.45" />
+          <circle cx="1.5" cy="1.5" r="1.1" fill="#4b5eaa" fillOpacity="0.22" />
         </pattern>
       </defs>
-      <path d={SAUDI_PATH} fill="url(#ksa-fill)" stroke="#6b7cc4" strokeWidth="1.5" />
+      <path d={SAUDI_PATH} fill="url(#ksa-fill)" stroke="#4b5eaa" strokeWidth="1.5" />
       <path d={SAUDI_PATH} fill="url(#ksa-dots)" />
       {SAUDI_HUBS.filter((h) => h.name !== "Riyadh").map((h) => (
         <path
           key={`r-${h.name}`}
           d={`M${riyadh.x} ${riyadh.y} Q ${(riyadh.x + h.x) / 2} ${Math.min(riyadh.y, h.y) - 40} ${h.x} ${h.y}`}
           fill="none"
-          stroke="#29c8ff"
-          strokeOpacity="0.55"
+          stroke="#0a8fc2"
+          strokeOpacity="0.7"
           strokeWidth="1.5"
           strokeDasharray="4 6"
         >
@@ -48,17 +48,17 @@ export function SaudiMap({ className = "", locale = "en" }: { className?: string
       ))}
       {SAUDI_HUBS.map((h) => (
         <g key={h.name} transform={`translate(${h.x} ${h.y})`}>
-          <circle r="14" fill="#29c8ff" fillOpacity="0.15">
+          <circle r="14" fill="#0a8fc2" fillOpacity="0.15">
             <animate attributeName="r" values="5;18;5" dur="3s" repeatCount="indefinite" />
             <animate attributeName="fill-opacity" values="0.35;0;0.35" dur="3s" repeatCount="indefinite" />
           </circle>
-          <circle r={h.name === "Riyadh" ? 6 : 4.5} fill={h.name === "Riyadh" ? "#ffffff" : "#29c8ff"} />
+          <circle r={h.name === "Riyadh" ? 6 : 4.5} fill={h.name === "Riyadh" ? "#0f1530" : "#4b5eaa"} />
           {labelled.has(h.name) && (
             <text
               x={h.name === "Jeddah" || h.name === "Yanbu" ? -10 : 10}
               y={h.name === "Dammam" ? 16 : h.name === "Jubail" ? -8 : 4}
               textAnchor={h.name === "Jeddah" || h.name === "Yanbu" ? "end" : "start"}
-              fill="#e8ecf8"
+              fill="#0f1530"
               fontSize="14"
               fontWeight="600"
             >

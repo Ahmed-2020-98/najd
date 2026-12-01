@@ -5,11 +5,17 @@ import { href, tr, type Locale } from "@/lib/i18n";
 import { Reveal } from "../reveal";
 import { Accent, SectionHeading } from "../section-heading";
 import { Arrow } from "../ui/arrow";
+import { BrandEmblem } from "../ui/brand-emblem";
+import { PrimaryButton, TextLink } from "../ui/buttons";
+import { ChamferFrame, DataHead, Reticle, SaduStrip } from "../ui/chamfer-card";
 import { flip } from "../ui/cms-image";
+
+/** Light backdrop for cut-out product photos. */
+export const productBackdrop = "bg-[radial-gradient(ellipse_at_50%_75%,#ffffff_0%,#eef0f8_55%,#e3e6ef_100%)]";
 
 export function ServicesOverview({ c, locale, learnMore }: SectionProps<"servicesOverview"> & { learnMore: string }) {
   return (
-    <section className="relative bg-ink-2 py-28 sm:py-32">
+    <section className="relative bg-white py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
           index="02"
@@ -17,34 +23,31 @@ export function ServicesOverview({ c, locale, learnMore }: SectionProps<"service
           title={<Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />}
           intro={tr(c.intro, locale)}
         />
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {c.items.map((it, i) => (
-            <Reveal key={i} delay={(i % 3) * 90}>
-              <Link
-                href={href(it.href, locale)}
-                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink transition duration-500 hover:-translate-y-1 hover:border-cyan/40"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  {it.product ? (
-                    <>
-                      <Image src="/assets/img/e5-studio.webp" alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-cover object-bottom" />
-                      <Image src={it.image.src} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-contain p-8 drop-shadow-[0_20px_25px_rgba(0,0,0,0.5)] transition duration-700 group-hover:scale-105" />
-                    </>
-                  ) : (
-                    <div className={`absolute inset-0 ${flip(it.image)}`}>
-                      <Image src={it.image.src} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-cover transition duration-1000 group-hover:scale-105" />
-                    </div>
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent" />
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-display text-xl font-bold text-white">{tr(it.title, locale)}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-steel">{tr(it.body, locale)}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cyan">
-                    {learnMore}
-                    <Arrow className="h-4 w-4" />
+            <Reveal key={i} delay={(i % 3) * 90} className="lift group relative">
+              <Reticle />
+              <Link href={href(it.href, locale)} className="chamfer block h-full bg-line p-px">
+                <span className="chamfer flex h-full flex-col bg-white">
+                  <DataHead code={`0${i + 1}`} />
+                  <span className={`relative block aspect-[16/10] overflow-hidden border-b border-line ${it.product ? productBackdrop : "bg-paper"}`}>
+                    {it.product ? (
+                      <Image src={it.image.src} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-contain p-8 transition duration-700 group-hover:scale-105" />
+                    ) : (
+                      <span className={`absolute inset-0 ${flip(it.image)}`}>
+                        <Image src={it.image.src} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
+                      </span>
+                    )}
                   </span>
-                </div>
+                  <span className="flex flex-1 flex-col p-6">
+                    <span className="font-display text-xl font-bold text-ink">{tr(it.title, locale)}</span>
+                    <span className="mt-2 flex-1 text-sm leading-relaxed text-muted">{tr(it.body, locale)}</span>
+                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-indigo">
+                      {learnMore}
+                      <Arrow className="h-4 w-4" />
+                    </span>
+                  </span>
+                </span>
               </Link>
             </Reveal>
           ))}
@@ -57,23 +60,24 @@ export function ServicesOverview({ c, locale, learnMore }: SectionProps<"service
 /** Slim brand-story strip for the home page, linking to the full About page. */
 export function AboutTeaser({ c, locale }: SectionProps<"aboutTeaser">) {
   return (
-    <section className="relative overflow-hidden bg-ink py-24">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.4fr_1fr]">
+    <section className="relative border-b border-line bg-paper py-20">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.6fr_1fr]">
         <Reveal>
-          <p className="mb-4 inline-flex items-center gap-3 font-display text-xs font-semibold uppercase tracking-[0.3em] text-cyan">
-            <span className="h-px w-8 bg-cyan" /> {tr(c.eyebrow, locale)}
+          <p className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em]">
+            <span className="tabular text-indigo">01</span>
+            <span className="h-px w-8 bg-indigo/40" />
+            <span className="text-muted">{tr(c.eyebrow, locale)}</span>
           </p>
-          <h2 className="font-display text-3xl font-bold leading-tight text-white sm:text-5xl">
+          <h2 className="font-display text-3xl font-bold leading-tight text-ink sm:text-5xl rtl:leading-[1.3]">
             <Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />
           </h2>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-steel">{tr(c.body, locale)}</p>
-          <Link href={href("/about", locale)} className="mt-8 inline-flex rounded-full border border-white/20 px-6 py-3 font-semibold text-white transition hover:border-cyan hover:text-cyan">
-            {tr(c.cta, locale)}
-          </Link>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{tr(c.body, locale)}</p>
+          <div className="mt-8">
+            <TextLink href={href("/about", locale)}>{tr(c.cta, locale)}</TextLink>
+          </div>
         </Reveal>
-        <Reveal delay={150} className="relative mx-auto w-52 sm:w-64">
-          <div className="absolute inset-8 rounded-full bg-cyan/25 blur-3xl" />
-          <Image src="/assets/img/h3-emblem.webp" alt={locale === "ar" ? "شعار نجد للروبوتات" : "Najd Robotics emblem"} width={1000} height={1000} sizes="256px" className="relative animate-float" />
+        <Reveal delay={150} className="mx-auto w-48 sm:w-60">
+          <BrandEmblem />
         </Reveal>
       </div>
     </section>
@@ -83,19 +87,25 @@ export function AboutTeaser({ c, locale }: SectionProps<"aboutTeaser">) {
 /** Closing call to action for the home page. */
 export function ContactCta({ c, locale, background }: SectionProps<"contactCta"> & { background: { src: string; flip?: boolean } }) {
   return (
-    <section className="relative isolate overflow-hidden bg-ink py-24">
-      <div className={`absolute inset-0 -z-20 ${flip(background)}`}>
-        <Image src={background.src} alt="" fill sizes="100vw" className="object-cover object-bottom opacity-70" />
+    <section className="relative bg-white py-24">
+      <SaduStrip className="absolute inset-x-0 top-0" />
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.2fr_1fr]">
+        <Reveal>
+          <h2 className="font-display text-3xl font-bold leading-tight text-ink sm:text-5xl rtl:leading-[1.3]">
+            <Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />
+          </h2>
+          <div className="mt-10">
+            <PrimaryButton href={href("/contact", locale)}>{tr(c.cta, locale)}</PrimaryButton>
+          </div>
+        </Reveal>
+        <Reveal delay={120}>
+          <ChamferFrame size="chamfer-lg" className="aspect-[16/9]">
+            <div className={`absolute inset-0 ${flip(background)}`}>
+              <Image src={background.src} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            </div>
+          </ChamferFrame>
+        </Reveal>
       </div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/80 to-ink/30 rtl:bg-gradient-to-l" />
-      <Reveal className="mx-auto flex max-w-7xl flex-col items-start gap-8 px-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
-        <h2 className="max-w-2xl font-display text-3xl font-bold leading-tight text-white sm:text-5xl">
-          <Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />
-        </h2>
-        <Link href={href("/contact", locale)} className="rounded-full bg-cyan px-8 py-4 font-semibold text-ink shadow-[0_0_40px_-8px_rgba(41,200,255,0.8)] transition hover:bg-white">
-          {tr(c.cta, locale)}
-        </Link>
-      </Reveal>
     </section>
   );
 }

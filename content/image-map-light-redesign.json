@@ -1,0 +1,16 @@
+{
+  "/assets/img/h2-hero.webp": {
+    "src": "/assets/illustrations/hero.webp",
+    "alt": {
+      "en": "Illustration: an inspector with a tablet watches a caged drone fly into the manway of a storage tank at a refinery",
+      "ar": "رسم توضيحي: مفتش يحمل جهازاً لوحياً يراقب طائرة مسيّرة داخل قفص حماية وهي تدخل فتحة خزان في مصفاة"
+    }
+  },
+  "/assets/img/r1-confined-space.webp": {
+    "src": "/assets/illustrations/confined-drone.webp",
+    "alt": {
+      "en": "Illustration: a caged drone inspects rust inside a tank while the operator controls it safely from outside",
+      "ar": "رسم توضيحي: طائرة مسيّرة داخل قفص تفحص الصدأ داخل خزان بينما يتحكم بها المشغّل بأمان من الخارج"
+    }
+  }
+}

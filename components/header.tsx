@@ -46,7 +46,7 @@ export function Header({
       href={switchHref}
       hrefLang={other}
       lang={other}
-      className={`rounded-full border border-white/15 px-3.5 py-2 text-sm font-semibold text-white transition hover:border-cyan hover:text-cyan ${className}`}
+      className={`border border-line px-3 py-2 text-sm font-semibold text-ink transition hover:border-indigo hover:text-indigo ${className}`}
     >
       {other === "ar" ? "عربي" : "EN"}
     </a>
@@ -54,8 +54,8 @@ export function Header({
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled || open ? "border-b border-white/10 bg-ink/80 backdrop-blur-xl" : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-white transition-shadow duration-300 ${
+        scrolled || open ? "border-line shadow-[0_1px_0_rgb(15_21_48/0.04)]" : "border-transparent"
       }`}
     >
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8">
@@ -68,8 +68,8 @@ export function Header({
               key={l.href}
               href={l.href}
               aria-current={isActive(l.href) ? "page" : undefined}
-              className={`rounded-full px-3.5 py-2 text-sm font-medium transition hover:bg-white/5 hover:text-white ${
-                isActive(l.href) ? "bg-white/10 text-cyan" : "text-white/75"
+              className={`relative px-3 py-2 text-sm font-medium transition hover:text-indigo ${
+                isActive(l.href) ? "text-indigo after:absolute after:inset-x-3 after:-bottom-[19px] after:h-0.5 after:bg-indigo" : "text-ink/75"
               }`}
             >
               {l.label}
@@ -80,13 +80,13 @@ export function Header({
           {langSwitch("hidden sm:inline-flex")}
           <Link
             href={localize("/contact", locale)}
-            className="hidden rounded-full bg-cyan px-5 py-2.5 text-sm font-semibold text-ink shadow-[0_0_30px_-6px_rgba(41,200,255,0.7)] transition hover:bg-white sm:inline-flex"
+            className="chamfer chamfer-sm hidden bg-indigo px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-deep sm:inline-flex"
           >
             {ctaLabel}
           </Link>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white xl:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center border border-line text-ink xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? (locale === "ar" ? "إغلاق القائمة" : "Close menu") : locale === "ar" ? "فتح القائمة" : "Open menu"}
@@ -110,7 +110,7 @@ export function Header({
                 href={l.href}
                 onClick={() => setOpen(false)}
                 aria-current={isActive(l.href) ? "page" : undefined}
-                className={`block rounded-xl px-4 py-3 font-display text-lg hover:bg-white/5 ${isActive(l.href) ? "text-cyan" : "text-white/85"}`}
+                className={`block border-s-2 px-4 py-3 font-display text-lg hover:bg-paper ${isActive(l.href) ? "border-indigo text-indigo" : "border-transparent text-ink"}`}
               >
                 {l.label}
               </Link>

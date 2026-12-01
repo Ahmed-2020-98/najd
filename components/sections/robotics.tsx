@@ -2,25 +2,21 @@ import Image from "next/image";
 import type { SectionProps } from "@/lib/content";
 import { tr } from "@/lib/i18n";
 import { Chips, ImageCard } from "../image-card";
-import { Reveal } from "../reveal";
 import { Accent, SectionHeading } from "../section-heading";
+import { ChamferCard } from "../ui/chamfer-card";
 import { alt } from "../ui/cms-image";
+import { productBackdrop } from "./services-overview";
 
 export function Robotics({ c, locale }: SectionProps<"robotics">) {
   return (
-    <section id="robotics" className="relative overflow-hidden bg-ink-2 py-28 sm:py-36">
-      <div className="grid-lines absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
+    <section id="robotics" className="relative border-t border-line bg-paper py-24 sm:py-32">
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading
-          index="04"
-          eyebrow={tr(c.eyebrow, locale)}
-          title={<Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />}
-          intro={tr(c.intro, locale)}
-        />
-        <div className="mt-16 grid gap-6 lg:grid-cols-2">
+        <SectionHeading index="04" eyebrow={tr(c.eyebrow, locale)} title={<Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />} intro={tr(c.intro, locale)} />
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
           {c.cards.map((card, i) => (
             <ImageCard
               key={i}
+              code={`R-0${i + 1}`}
               delay={(i % 2) * 100}
               aspect="aspect-[16/10]"
               img={card.image.src}
@@ -31,23 +27,16 @@ export function Robotics({ c, locale }: SectionProps<"robotics">) {
               chips={card.chips.map((x) => tr(x, locale))}
             />
           ))}
-          <Reveal delay={100} className="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink-2 transition duration-500 hover:border-cyan/40">
-            <div className="relative aspect-[16/10] overflow-hidden">
-              <Image src="/assets/img/e5-studio.webp" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-bottom" />
-              <Image
-                src={c.venom.image.src}
-                alt={alt(c.venom.image, locale)}
-                fill
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-contain p-8 drop-shadow-[0_25px_35px_rgba(0,0,0,0.6)] transition duration-1000 group-hover:scale-105"
-              />
+          <ChamferCard delay={100} code={`R-0${c.cards.length + 1}`} label="EKOSCAN VENOM">
+            <div className={`relative aspect-[16/10] overflow-hidden border-b border-line ${productBackdrop}`}>
+              <Image src={c.venom.image.src} alt={alt(c.venom.image, locale)} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-contain p-8 transition duration-700 group-hover:scale-105" />
             </div>
-            <div className="p-7">
-              <h3 className="font-display text-xl font-bold text-white sm:text-2xl">{tr(c.venom.title, locale)}</h3>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-steel">{tr(c.venom.body, locale)}</p>
+            <div className="p-6">
+              <h3 className="font-display text-xl font-bold text-ink">{tr(c.venom.title, locale)}</h3>
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{tr(c.venom.body, locale)}</p>
               <Chips items={c.venom.chips.map((x) => tr(x, locale))} />
             </div>
-          </Reveal>
+          </ChamferCard>
         </div>
       </div>
     </section>

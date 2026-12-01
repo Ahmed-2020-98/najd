@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Alexandria, Archivo } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import "./admin.css";
 
-const plexArabic = IBM_Plex_Sans_Arabic({
-  variable: "--font-plex-arabic",
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
-});
+const alexandria = Alexandria({ variable: "--font-alexandria", subsets: ["arabic", "latin"] });
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: "لوحة التحكم | نجد للروبوتات", template: "%s | لوحة التحكم" },
@@ -16,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className={`${plexArabic.variable} antialiased`}>
+    <html lang="ar" dir="rtl" className={`${alexandria.variable} ${archivo.variable} antialiased`}>
       <body className="min-h-screen bg-muted/40">
         {children}
         <Toaster position="top-center" richColors />

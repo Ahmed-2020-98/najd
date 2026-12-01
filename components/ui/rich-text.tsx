@@ -5,7 +5,7 @@ export function RichText({ text }: { text: string }) {
     <>
       {parts.map((p, i) =>
         p.startsWith("**") && p.endsWith("**") ? (
-          <strong key={i} className="text-cyan">
+          <strong key={i} className="font-semibold">
             {p.slice(2, -2)}
           </strong>
         ) : (

@@ -1,13 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Alexandria } from "next/font/google";
 import "../globals.css";
 import { SiteChrome } from "@/components/site-chrome";
 
-const plexArabic = IBM_Plex_Sans_Arabic({
-  variable: "--font-plex-arabic",
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
-});
+// Alexandria: geometric Arabic that echoes the logo's diamond shapes.
+const alexandria = Alexandria({ variable: "--font-alexandria", subsets: ["arabic", "latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.najdrobotics.com"),
@@ -19,11 +16,11 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#060a1c" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function ArabicLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className={`${plexArabic.variable} lang-ar antialiased`}>
+    <html lang="ar" dir="rtl" className={`${alexandria.variable} lang-ar antialiased`}>
       <body className="min-h-screen overflow-x-hidden">
         <SiteChrome locale="ar">{children}</SiteChrome>
       </body>

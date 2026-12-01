@@ -1,48 +1,43 @@
 import Image from "next/image";
 import type { SectionProps } from "@/lib/content";
 import { tr, type Locale } from "@/lib/i18n";
-import { NajdLogo } from "../brand";
+import { NajdLogo, SaduPattern } from "../brand";
 import { Reveal } from "../reveal";
-import { Accent } from "../section-heading";
+import { Accent, SectionHeading } from "../section-heading";
 import { Arrow } from "../ui/arrow";
+import { ChamferCard, ChamferFrame } from "../ui/chamfer-card";
 import { flip } from "../ui/cms-image";
 
 type Channels = SectionProps<"site">["c"]["channels"];
 
 export function Contact({ c, locale, channels }: SectionProps<"contact"> & { channels: Channels }) {
   return (
-    <section id="contact" className="relative isolate overflow-hidden bg-ink">
-      <div className={`absolute inset-0 -z-20 ${flip(c.background)}`}>
-        <Image src={c.background.src} alt="" fill sizes="100vw" className="object-cover object-bottom" />
-      </div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink via-ink/70 to-ink/20" />
-      <div className="mx-auto max-w-7xl px-5 pb-48 pt-28 sm:px-8 sm:pb-64 sm:pt-36">
-        <Reveal className="max-w-3xl">
-          <p className="mb-4 inline-flex items-center gap-3 font-display text-xs font-semibold uppercase tracking-[0.3em] text-cyan">
-            <span className="h-px w-8 bg-cyan" /> {tr(c.eyebrow, locale)}
-          </p>
-          <h2 className="font-display text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl rtl:leading-[1.25]">
-            <Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />
-          </h2>
-          <p className="mt-6 max-w-xl text-lg text-white/75">{tr(c.body, locale)}</p>
-        </Reveal>
-        <div className="mt-12 grid gap-4 sm:grid-cols-3">
-          {channels.map((ch, i) => (
-            <Reveal key={i} delay={i * 100}>
-              <a
-                href={ch.href}
-                {...(ch.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="glass group block rounded-2xl p-6 transition hover:border-cyan/50"
-              >
-                <span className="text-xs font-semibold uppercase tracking-[0.25em] text-cyan">{tr(ch.label, locale)}</span>
-                <span className="mt-2 flex items-center justify-between gap-3 font-display text-lg font-semibold text-white sm:text-xl">
+    <section id="contact" className="relative bg-white py-24 sm:py-32">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1.1fr_1fr]">
+        <div>
+          <SectionHeading index="11" eyebrow={tr(c.eyebrow, locale)} title={<Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />} intro={tr(c.body, locale)} />
+          <div className="mt-10 space-y-4">
+            {channels.map((ch, i) => (
+              <ChamferCard key={i} delay={i * 90} code={`0${i + 1}`} label={tr(ch.label, locale)}>
+                <a
+                  href={ch.href}
+                  {...(ch.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="flex items-center justify-between gap-3 p-5 font-display text-lg font-semibold text-ink transition hover:text-indigo sm:text-xl"
+                >
                   <span dir={ch.href.startsWith("tel:") || ch.href.startsWith("mailto:") ? "ltr" : undefined}>{tr(ch.value, locale)}</span>
                   <Arrow />
-                </span>
-              </a>
-            </Reveal>
-          ))}
+                </a>
+              </ChamferCard>
+            ))}
+          </div>
         </div>
+        <Reveal delay={150} className="self-end">
+          <ChamferFrame size="chamfer-lg" className="aspect-[4/3] lg:aspect-[4/5]">
+            <div className={`absolute inset-0 ${flip(c.background)}`}>
+              <Image src={c.background.src} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-bottom" />
+            </div>
+          </ChamferFrame>
+        </Reveal>
       </div>
     </section>
   );
@@ -50,11 +45,12 @@ export function Contact({ c, locale, channels }: SectionProps<"contact"> & { cha
 
 export function Footer({ site, locale }: { site: SectionProps<"site">["c"]; locale: Locale }) {
   return (
-    <footer className="border-t border-white/10 bg-ink">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <NajdLogo locale={locale} />
-        <p className="font-display text-sm tracking-[0.35em] text-steel">{tr(site.tagline, locale)}</p>
-        <p className="text-sm text-white/40">{tr(site.rights, locale)}</p>
+    <footer className="relative overflow-hidden bg-ink">
+      <SaduPattern id="sadu-footer" color="#6b7cc4" opacity={0.06} />
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-6 px-5 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <NajdLogo locale={locale} tone="dark" />
+        <p className="font-display text-sm tracking-[0.3em] text-steel">{tr(site.tagline, locale)}</p>
+        <p className="text-sm text-white/45">{tr(site.rights, locale)}</p>
       </div>
     </footer>
   );
