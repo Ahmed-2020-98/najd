@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl" className={`${alexandria.variable} ${archivo.variable} antialiased`}>
-      <body className="min-h-screen bg-muted/40">
+      <body className="min-h-screen bg-background">
         {children}
         <Toaster position="top-center" richColors />
       </body>

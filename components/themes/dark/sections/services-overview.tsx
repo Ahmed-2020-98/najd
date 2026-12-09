@@ -5,7 +5,7 @@ import { href, tr, type Locale } from "@/lib/i18n";
 import { Reveal } from "@/components/reveal";
 import { Accent, SectionHeading } from "@/components/themes/dark/section-heading";
 import { Arrow } from "@/components/ui/arrow";
-import { darkSrc, flip } from "@/components/ui/cms-image";
+import { alt, customImage, darkSrc, flip } from "@/components/ui/cms-image";
 
 export function ServicesOverview({ c, locale, learnMore }: SectionProps<"servicesOverview"> & { learnMore: string }) {
   return (
@@ -71,10 +71,19 @@ export function AboutTeaser({ c, locale }: SectionProps<"aboutTeaser">) {
             {tr(c.cta, locale)}
           </Link>
         </Reveal>
-        <Reveal delay={150} className="relative mx-auto w-52 sm:w-64">
-          <div className="absolute inset-8 rounded-full bg-cyan/25 blur-3xl" />
-          <Image src="/assets/img/h3-emblem.webp" alt={locale === "ar" ? "شعار نجد للروبوتات" : "Najd Robotics emblem"} width={1000} height={1000} sizes="256px" className="relative animate-float" />
-        </Reveal>
+        {customImage(c.image) ? (
+          <Reveal delay={150} className="relative mx-auto w-full max-w-sm">
+            <div className="absolute -inset-4 rounded-[2rem] bg-cyan/15 blur-3xl" />
+            <div className={`group relative aspect-[4/5] overflow-hidden rounded-3xl border border-white/10 bg-ink-2 ${flip(c.image)}`}>
+              <Image src={darkSrc(c.image)} alt={alt(c.image, locale)} fill sizes="(min-width: 1024px) 24rem, 90vw" className="object-cover transition duration-1000 group-hover:scale-105" />
+            </div>
+          </Reveal>
+        ) : (
+          <Reveal delay={150} className="relative mx-auto w-52 sm:w-64">
+            <div className="absolute inset-8 rounded-full bg-cyan/25 blur-3xl" />
+            <Image src="/assets/img/h3-emblem.webp" alt={locale === "ar" ? "شعار نجد للروبوتات" : "Najd Robotics emblem"} width={1000} height={1000} sizes="256px" className="relative animate-float" />
+          </Reveal>
+        )}
       </div>
     </section>
   );

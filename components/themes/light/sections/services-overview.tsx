@@ -9,7 +9,7 @@ import { BrandEmblem } from "@/components/ui/brand-emblem";
 import { PrimaryButton, TextLink } from "@/components/ui/buttons";
 import { DataHead, Reticle } from "@/components/ui/chamfer-card";
 import { Photo } from "@/components/ui/photo";
-import { flip } from "@/components/ui/cms-image";
+import { alt, customImage, flip } from "@/components/ui/cms-image";
 
 /** Light backdrop for cut-out product photos. */
 export const productBackdrop = "bg-[radial-gradient(ellipse_at_50%_75%,#ffffff_0%,#eef0f8_55%,#e3e6ef_100%)]";
@@ -75,9 +75,20 @@ export function AboutTeaser({ c, locale }: SectionProps<"aboutTeaser">) {
             <TextLink href={href("/about", locale)}>{tr(c.cta, locale)}</TextLink>
           </div>
         </Reveal>
-        <Reveal delay={150} className="mx-auto w-48 sm:w-60">
-          <BrandEmblem />
-        </Reveal>
+        {customImage(c.image) ? (
+          <Reveal delay={150} className="mx-auto w-full max-w-sm">
+            <div className="group lift relative">
+              <div className="chamfer chamfer-lg relative aspect-[4/5] overflow-hidden border border-line bg-paper-2">
+                <Photo src={c.image.src} alt={alt(c.image, locale)} flip={c.image.flip} sizes="(min-width: 1024px) 24rem, 90vw" />
+              </div>
+              <Reticle />
+            </div>
+          </Reveal>
+        ) : (
+          <Reveal delay={150} className="mx-auto w-48 sm:w-60">
+            <BrandEmblem />
+          </Reveal>
+        )}
       </div>
     </section>
   );

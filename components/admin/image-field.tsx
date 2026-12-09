@@ -19,11 +19,16 @@ export function ImageField({ label, value, mediaBase, onChange }: { label: strin
   const [open, setOpen] = useState(false);
   const [openDark, setOpenDark] = useState(false);
   return (
-    <fieldset className="space-y-3 rounded-lg border p-3 sm:p-4">
+    <fieldset className="space-y-3 rounded-xl border bg-secondary/40 p-3 sm:p-4">
       <legend className="px-1 text-sm font-semibold">{label}</legend>
       <div className="flex flex-wrap items-start gap-4">
-        {/* eslint-disable-next-line @next/next/no-img-element -- admin preview of arbitrary uploads */}
-        <img src={previewSrc(value.src, mediaBase)} alt="" className="h-28 w-44 rounded-md border bg-muted object-contain" />
+        <button type="button" onClick={() => setOpen(true)} className="group relative aspect-video w-full max-w-xs overflow-hidden rounded-lg border bg-[#0b1437]/5 sm:w-64">
+          {/* eslint-disable-next-line @next/next/no-img-element -- admin preview of arbitrary uploads */}
+          <img src={previewSrc(value.src, mediaBase)} alt="" className="h-full w-full object-contain transition duration-300 group-hover:scale-105" />
+          <span className="absolute inset-0 flex items-center justify-center gap-1.5 bg-[#0b1437]/60 text-sm font-semibold text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
+            <ImagePlus className="h-4 w-4" /> تغيير الصورة
+          </span>
+        </button>
         <div className="space-y-2">
           <p dir="ltr" className="max-w-xs truncate text-xs text-muted-foreground">{value.src}</p>
           <Button type="button" variant="outline" size="sm" onClick={() => setOpen(true)}>
@@ -42,7 +47,7 @@ export function ImageField({ label, value, mediaBase, onChange }: { label: strin
       {"srcDark" in value && (
         <div className="flex flex-wrap items-start gap-4 border-t pt-3">
           {/* eslint-disable-next-line @next/next/no-img-element -- admin preview */}
-          <img src={previewSrc(value.srcDark || value.src, mediaBase)} alt="" className="h-28 w-44 rounded-md border bg-neutral-900 object-contain" />
+          <img src={previewSrc(value.srcDark || value.src, mediaBase)} alt="" className="aspect-video w-full max-w-xs rounded-lg border bg-neutral-900 object-contain sm:w-64" />
           <div className="space-y-2">
             <p className="text-sm font-medium">صورة الوضع الداكن (Dark mode image)</p>
             <p className="max-w-xs text-xs text-muted-foreground">تظهر في التصميم الداكن بدلاً من الصورة الأساسية. اتركها فارغة لاستخدام نفس الصورة.</p>

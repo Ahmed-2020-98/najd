@@ -60,24 +60,25 @@ export function SectionEditor({
 
   return (
     <div className="space-y-6 pb-28">
-      <div className="space-y-2">
-        <Link href="/admin" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+      <div className="space-y-3">
+        <Link href="/admin" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary">
           <ArrowRight className="h-4 w-4" /> كل الأقسام
         </Link>
+        <div className="rounded-2xl border bg-card p-5 shadow-xs sm:p-6">
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-2xl font-bold">{name}</h1>
           {hasDraft && <Badge variant="secondary">مسودة غير منشورة</Badge>}
           {!visible && <Badge variant="destructive">مخفي من الموقع</Badge>}
         </div>
-        <div className="flex flex-wrap items-center gap-4 text-sm">
-          <a href={`/ar${sitePath === "/" ? "" : sitePath}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">
+        <div className="mt-4 flex flex-wrap items-center gap-2 border-t pt-4 text-sm">
+          <a href={`/ar${sitePath === "/" ? "" : sitePath}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-secondary px-3 py-1.5 text-secondary-foreground transition hover:bg-primary hover:text-primary-foreground">
             <ExternalLink className="h-4 w-4" /> عرض الصفحة بالعربية
           </a>
-          <a href={sitePath} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">
+          <a href={sitePath} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-secondary px-3 py-1.5 text-secondary-foreground transition hover:bg-primary hover:text-primary-foreground">
             <ExternalLink className="h-4 w-4" /> View in English
           </a>
           {isAdmin && sectionKey !== "site" && (
-            <label className="inline-flex items-center gap-2">
+            <label className="ms-auto inline-flex items-center gap-2 rounded-lg border px-3 py-1.5">
               <Switch
                 checked={visible}
                 disabled={pending}
@@ -86,6 +87,7 @@ export function SectionEditor({
               {visible ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />} ظاهر على الموقع
             </label>
           )}
+        </div>
         </div>
       </div>
 
@@ -97,11 +99,14 @@ export function SectionEditor({
         </Alert>
       )}
 
+      <div className="rounded-2xl border bg-card p-4 shadow-xs sm:p-6">
       <JsonField value={doc} path={[]} mediaBase={mediaBase} onChange={(path, value) => setDoc((d) => setIn(d, path, value))} />
+      </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-3">
-          <span className="me-auto text-sm text-muted-foreground">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-card/95 shadow-[0_-8px_24px_-12px_rgb(11_20_55/0.25)] backdrop-blur lg:start-64">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-3 sm:px-6">
+          <span className="me-auto inline-flex items-center gap-2 text-sm text-muted-foreground">
+            <span className={`h-2 w-2 rounded-full ${dirty ? "bg-amber-500" : hasDraft ? "bg-[#29c8ff]" : "bg-emerald-500"}`} />
             {dirty ? "لديك تغييرات غير محفوظة" : hasDraft ? "المسودة محفوظة ولم تُنشر بعد" : "لا توجد تغييرات"}
           </span>
           {hasDraft && (

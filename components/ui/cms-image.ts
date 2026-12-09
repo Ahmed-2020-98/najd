@@ -11,3 +11,9 @@ export const alt = (img: ImageField | undefined, locale: Locale) => (img?.alt ? 
 
 /** The dark design's image: uses `srcDark` when an editor set one (e.g. a photo where the light design uses an illustration). */
 export const darkSrc = (img: { src: string; srcDark?: string }) => img.srcDark || img.src;
+
+/** The brand emblem a section shows until an editor picks its own picture. */
+export const DEFAULT_EMBLEM = "/assets/img/h3-emblem.webp";
+
+/** True when an editor replaced a section's default emblem with their own picture. */
+export const customImage = <T extends { src: string }>(img: T | null | undefined): img is T & ImageField => !!img?.src && img.src !== DEFAULT_EMBLEM;

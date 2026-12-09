@@ -282,6 +282,13 @@
       ]
     },
     "aboutTeaser": {
+      "image": {
+        "src": "/assets/img/h3-emblem.webp",
+        "alt": {
+          "en": "Najd Robotics emblem",
+          "ar": "شعار نجد للروبوتات"
+        }
+      },
       "eyebrow": {
         "en": "Who we are",
         "ar": "من نحن"
