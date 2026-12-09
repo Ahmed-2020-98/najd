@@ -74,7 +74,7 @@ export function AboutTeaser({ c, locale }: SectionProps<"aboutTeaser">) {
         {customImage(c.image) ? (
           <Reveal delay={150} className="relative mx-auto w-full max-w-sm">
             <div className="absolute -inset-4 rounded-[2rem] bg-cyan/15 blur-3xl" />
-            <div className={`group relative aspect-[4/5] overflow-hidden rounded-3xl border border-white/10 bg-ink-2 ${flip(c.image)}`}>
+            <div className={`group relative aspect-square overflow-hidden rounded-3xl border border-white/10 bg-ink-2 ${flip(c.image)}`}>
               <Image src={darkSrc(c.image)} alt={alt(c.image, locale)} fill sizes="(min-width: 1024px) 24rem, 90vw" className="object-cover transition duration-1000 group-hover:scale-105" />
             </div>
           </Reveal>

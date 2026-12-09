@@ -78,7 +78,7 @@ export function AboutTeaser({ c, locale }: SectionProps<"aboutTeaser">) {
         {customImage(c.image) ? (
           <Reveal delay={150} className="mx-auto w-full max-w-sm">
             <div className="group lift relative">
-              <div className="chamfer chamfer-lg relative aspect-[4/5] overflow-hidden border border-line bg-paper-2">
+              <div className="chamfer chamfer-lg relative aspect-square overflow-hidden border border-line bg-paper-2">
                 <Photo src={c.image.src} alt={alt(c.image, locale)} flip={c.image.flip} sizes="(min-width: 1024px) 24rem, 90vw" />
               </div>
               <Reticle />
