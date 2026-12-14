@@ -5,6 +5,7 @@ import { Chips, ImageCard } from "@/components/themes/dark/image-card";
 import { Reveal } from "@/components/reveal";
 import { Accent, SectionHeading } from "@/components/themes/dark/section-heading";
 import { alt, darkSrc } from "@/components/ui/cms-image";
+import { FieldGallery } from "@/components/themes/dark/field-gallery";
 
 export function Robotics({ c, locale }: SectionProps<"robotics">) {
   return (
@@ -49,6 +50,9 @@ export function Robotics({ c, locale }: SectionProps<"robotics">) {
             </div>
           </Reveal>
         </div>
+        {c.gallery && (
+          <FieldGallery eyebrow={tr(c.fieldEyebrow, locale)} title={tr(c.fieldTitle, locale)} body={tr(c.fieldBody, locale)} images={c.gallery} locale={locale} />
+        )}
       </div>
     </section>
   );

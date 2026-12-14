@@ -5,6 +5,7 @@ import { Chips, ImageCard } from "@/components/themes/light/image-card";
 import { Accent, SectionHeading } from "@/components/themes/light/section-heading";
 import { ChamferCard } from "@/components/ui/chamfer-card";
 import { alt } from "@/components/ui/cms-image";
+import { FieldGallery } from "@/components/themes/light/field-gallery";
 import { productBackdrop } from "./services-overview";
 
 export function Robotics({ c, locale }: SectionProps<"robotics">) {
@@ -38,6 +39,9 @@ export function Robotics({ c, locale }: SectionProps<"robotics">) {
             </div>
           </ChamferCard>
         </div>
+        {c.gallery && (
+          <FieldGallery eyebrow={tr(c.fieldEyebrow, locale)} title={tr(c.fieldTitle, locale)} body={tr(c.fieldBody, locale)} images={c.gallery} locale={locale} />
+        )}
       </div>
     </section>
   );

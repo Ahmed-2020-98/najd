@@ -6,6 +6,7 @@ import { Reveal } from "@/components/reveal";
 import { Accent, SectionHeading } from "@/components/themes/light/section-heading";
 import { ChamferCard, ChamferFrame } from "@/components/ui/chamfer-card";
 import { alt, flip } from "@/components/ui/cms-image";
+import { FieldGallery } from "@/components/themes/light/field-gallery";
 
 export function Pipeline({ c, locale }: SectionProps<"pipeline">) {
   return (
@@ -37,6 +38,9 @@ export function Pipeline({ c, locale }: SectionProps<"pipeline">) {
             <p className="mt-4 text-sm text-muted/80">{tr(c.sliderHint, locale)}</p>
           </Reveal>
         </div>
+        {c.gallery && (
+          <FieldGallery eyebrow={tr(c.fieldEyebrow, locale)} title={tr(c.fieldTitle, locale)} body={tr(c.fieldBody, locale)} images={c.gallery} locale={locale} />
+        )}
         <div className="dim-siblings mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {c.systems.map((s, i) => {
             const photo = s.image.src.includes("/img/") || s.image.src.includes("/illustrations/");

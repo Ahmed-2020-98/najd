@@ -39,7 +39,14 @@ export async function getContent(): Promise<Content> {
     const sections = { ...seed.sections } as Record<string, unknown>;
     for (const key of Object.keys(seed.sections)) {
       // Missing in the CMS -> keep the seed; explicitly null -> hidden by an admin.
-      if (key in data.sections) sections[key] = data.sections[key];
+      if (!(key in data.sections)) continue;
+      const cms = data.sections[key];
+      const base = (seed.sections as Record<string, unknown>)[key];
+      // Fields added to the seed after a section was saved in the CMS still show up.
+      sections[key] =
+        cms && typeof cms === "object" && !Array.isArray(cms) && base && typeof base === "object"
+          ? { ...(base as object), ...(cms as object) }
+          : cms;
     }
     return {
       sections: withMediaHost(sections) as Content["sections"],

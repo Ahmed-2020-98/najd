@@ -1034,7 +1034,53 @@
             "ar": "أصول عاملة"
           }
         ]
-      }
+      },
+      "fieldEyebrow": {
+        "en": "From the field",
+        "ar": "من الميدان"
+      },
+      "fieldTitle": {
+        "en": "Confined space drone inspection on site",
+        "ar": "فحص الأماكن المغلقة بالطائرات المسيّرة في الموقع"
+      },
+      "fieldBody": {
+        "en": "Our pilots prepare the caged drone, fly it through the manway and inspect the vessel from the live feed on the controller, so the data is captured without anyone entering the confined space.",
+        "ar": "يجهّز طيّارونا الطائرة المسيّرة المحمية بالقفص، ويُدخلونها عبر فتحة الدخول، ويفحصون الوعاء من البث المباشر على وحدة التحكم، فتُجمع البيانات دون أن يدخل أحد إلى المكان المغلق."
+      },
+      "gallery": [
+        {
+          "src": "/assets/img/r4-drone-pilot-view.webp",
+          "alt": {
+            "en": "Pilot flying a caged inspection drone inside a vessel from the controller's live view beside the manway",
+            "ar": "طيّار يقود طائرة فحص محمية بقفص داخل وعاء من البث المباشر على وحدة التحكم بجوار فتحة الدخول"
+          },
+          "flip": false
+        },
+        {
+          "src": "/assets/img/r5-drone-manway-entry.webp",
+          "alt": {
+            "en": "Caged drone entering a vessel through an open manway while the pilot watches the live feed",
+            "ar": "طائرة مسيّرة بقفص تدخل الوعاء عبر فتحة الدخول بينما يتابع الطيّار البث المباشر"
+          },
+          "flip": false
+        },
+        {
+          "src": "/assets/img/r6-drone-confined-ops.webp",
+          "alt": {
+            "en": "Najd Robotics pilot in a hard hat and vest operating the drone at a manway with the site team",
+            "ar": "طيّار من نجد للروبوتات بالخوذة والسترة يشغّل الطائرة عند فتحة الدخول مع فريق الموقع"
+          },
+          "flip": false
+        },
+        {
+          "src": "/assets/img/r7-drone-prep.webp",
+          "alt": {
+            "en": "Technician assembling a caged inspection drone next to its open equipment case",
+            "ar": "فني يجهّز طائرة فحص محمية بقفص بجوار حقيبة معداتها المفتوحة"
+          },
+          "flip": false
+        }
+      ]
     },
     "tankInspection": {
       "eyebrow": {
@@ -1233,6 +1279,36 @@
         "en": "Drag the slider to compare.",
         "ar": "اسحب المؤشر للمقارنة."
       },
+      "fieldEyebrow": {
+        "en": "From the field",
+        "ar": "من الميدان"
+      },
+      "fieldTitle": {
+        "en": "CCTV pipeline inspection on site",
+        "ar": "فحص خطوط الأنابيب بكاميرات CCTV في الموقع"
+      },
+      "fieldBody": {
+        "en": "Our crew opens the manhole, feeds the push camera into the line and reviews the footage live on the control unit, so defects are logged on the spot without anyone entering the chamber.",
+        "ar": "يفتح فريقنا غرفة التفتيش، ويُدخل كاميرا الدفع في الخط، ويراجع التصوير مباشرة على وحدة التحكم، فتُسجَّل العيوب في الموقع دون أن يدخل أحد إلى الغرفة."
+      },
+      "gallery": [
+        {
+          "src": "/assets/img/p5-field-cctv.webp",
+          "alt": {
+            "en": "Najd Robotics technician operating a CCTV push-camera control unit beside an open manhole",
+            "ar": "فني من نجد للروبوتات يشغّل وحدة التحكم بكاميرا الدفع CCTV بجوار غرفة تفتيش مفتوحة"
+          },
+          "flip": false
+        },
+        {
+          "src": "/assets/img/p6-manhole-access.webp",
+          "alt": {
+            "en": "Najd Robotics crew in hard hats and vests opening manholes for pipeline inspection",
+            "ar": "فريق نجد للروبوتات بالخوذات والسترات يفتح غرف التفتيش لفحص خطوط الأنابيب"
+          },
+          "flip": false
+        }
+      ],
       "systems": [
         {
           "title": {

@@ -5,6 +5,7 @@ import { BeforeAfter } from "@/components/themes/dark/before-after";
 import { Reveal } from "@/components/reveal";
 import { Accent, SectionHeading } from "@/components/themes/dark/section-heading";
 import { alt, flip } from "@/components/ui/cms-image";
+import { FieldGallery } from "@/components/themes/dark/field-gallery";
 
 export function Pipeline({ c, locale }: SectionProps<"pipeline">) {
   return (
@@ -40,6 +41,9 @@ export function Pipeline({ c, locale }: SectionProps<"pipeline">) {
             <p className="mt-4 text-sm text-white/50">{tr(c.sliderHint, locale)}</p>
           </Reveal>
         </div>
+        {c.gallery && (
+          <FieldGallery eyebrow={tr(c.fieldEyebrow, locale)} title={tr(c.fieldTitle, locale)} body={tr(c.fieldBody, locale)} images={c.gallery} locale={locale} />
+        )}
         <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {c.systems.map((s, i) => {
             const photo = s.image.src.includes("/img/");
