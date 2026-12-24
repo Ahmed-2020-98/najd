@@ -12,6 +12,7 @@ export function Equipment({ c, locale }: SectionProps<"equipment">) {
       <GeodesicCage theme="dark" className="pointer-events-none absolute -end-40 top-10 h-[560px] w-[560px] opacity-50 sm:-end-24 lg:end-0" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
+          as="h1"
           index="08"
           eyebrow={tr(c.eyebrow, locale)}
           title={<Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />}
@@ -32,7 +33,7 @@ export function Equipment({ c, locale }: SectionProps<"equipment">) {
                 />
               </div>
               <div className="p-7">
-                <h3 className="font-display text-2xl font-bold text-white" dir="ltr">{k.name}</h3>
+                <h2 className="font-display text-2xl font-bold text-white" dir="ltr">{k.name}</h2>
                 <p className="mt-3 text-[0.95rem] leading-relaxed text-steel">{tr(k.body, locale)}</p>
                 <Chips items={k.tags.map((x) => tr(x, locale))} />
               </div>

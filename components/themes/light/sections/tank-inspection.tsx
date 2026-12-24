@@ -6,6 +6,7 @@ import { Reveal } from "@/components/reveal";
 import { Accent, SectionHeading } from "@/components/themes/light/section-heading";
 import { ChamferCard, ChamferFrame } from "@/components/ui/chamfer-card";
 import { alt, flip } from "@/components/ui/cms-image";
+import { LeadImage } from "@/components/ui/lead-image";
 import { RichText } from "@/components/ui/rich-text";
 
 export function TankInspection({ c, locale }: SectionProps<"tankInspection">) {
@@ -13,11 +14,11 @@ export function TankInspection({ c, locale }: SectionProps<"tankInspection">) {
     <section id="tank-inspection" className="relative bg-white py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-end gap-12 lg:grid-cols-[1fr_1.1fr]">
-          <SectionHeading index="05" eyebrow={tr(c.eyebrow, locale)} title={<Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />} intro={tr(c.intro, locale)} />
-          <Reveal delay={150}>
+          <SectionHeading as="h1" index="05" eyebrow={tr(c.eyebrow, locale)} title={<Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />} intro={tr(c.intro, locale)} />
+          <Reveal eager delay={150}>
             <ChamferFrame size="chamfer-lg" className="aspect-[16/9]">
               <div className={`absolute inset-0 ${flip(c.heroImage)}`}>
-                <Image src={c.heroImage.src} alt={alt(c.heroImage, locale)} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+                <LeadImage src={c.heroImage.src} alt={alt(c.heroImage, locale)} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
               </div>
             </ChamferFrame>
           </Reveal>
@@ -30,7 +31,7 @@ export function TankInspection({ c, locale }: SectionProps<"tankInspection">) {
                 <Photo src={m.image.src} alt={alt(m.image, locale)} flip={m.image.flip} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
               </div>
               <div className="p-6">
-                <h3 className="font-display text-lg font-bold text-ink">{tr(m.title, locale)}</h3>
+                <h2 className="font-display text-lg font-bold text-ink">{tr(m.title, locale)}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{tr(m.body, locale)}</p>
               </div>
             </ChamferCard>
@@ -42,7 +43,7 @@ export function TankInspection({ c, locale }: SectionProps<"tankInspection">) {
               </div>
             </div>
             <div className="p-6">
-              <h3 className="font-display text-lg font-bold text-ink">{tr(c.reports.title, locale)}</h3>
+              <h2 className="font-display text-lg font-bold text-ink">{tr(c.reports.title, locale)}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted [&_strong]:text-indigo-deep">
                 <RichText text={tr(c.reports.body, locale)} />
               </p>

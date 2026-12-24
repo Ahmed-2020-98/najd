@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/reveal";
 
 export function SectionHeading({
+  as: Heading = "h2",
   index,
   eyebrow,
   title,
@@ -8,6 +9,8 @@ export function SectionHeading({
   align = "left",
   tone = "dark",
 }: {
+  /** "h1" for the heading that opens a page. */
+  as?: "h1" | "h2";
   index: string;
   eyebrow: string;
   title: React.ReactNode;
@@ -17,7 +20,7 @@ export function SectionHeading({
 }) {
   const light = tone === "light";
   return (
-    <Reveal className={`relative max-w-3xl ${align === "center" ? "mx-auto text-center" : ""}`}>
+    <Reveal eager={Heading === "h1"} className={`relative max-w-3xl ${align === "center" ? "mx-auto text-center" : ""}`}>
       <span
         aria-hidden="true"
         className={`pointer-events-none absolute -top-14 font-display text-[7rem] font-bold leading-none tracking-tighter sm:-top-20 sm:text-[9rem] ${
@@ -30,9 +33,9 @@ export function SectionHeading({
         <span className={`h-px w-8 ${light ? "bg-indigo" : "bg-cyan"}`} />
         {eyebrow}
       </p>
-      <h2 className={`relative font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl ${light ? "text-ink" : "text-white"}`}>
+      <Heading className={`relative font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl ${light ? "text-ink" : "text-white"}`}>
         {title}
-      </h2>
+      </Heading>
       {intro ? (
         <p className={`relative mt-6 text-lg leading-relaxed ${light ? "text-slate-600" : "text-steel"}`}>{intro}</p>
       ) : null}

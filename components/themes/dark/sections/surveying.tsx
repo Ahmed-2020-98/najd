@@ -13,6 +13,7 @@ export function Surveying({ c, locale }: SectionProps<"surveying">) {
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="pt-24 sm:pt-40">
           <SectionHeading
+            as="h1"
             index="09"
             eyebrow={tr(c.eyebrow, locale)}
             title={<Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />}
@@ -27,6 +28,7 @@ export function Surveying({ c, locale }: SectionProps<"surveying">) {
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {c.cards.map((card, i) => (
             <ImageCard
+              as="h2"
               key={i}
               delay={(i % 2) * 120}
               aspect="aspect-[16/10]"

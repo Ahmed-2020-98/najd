@@ -6,7 +6,7 @@ export const SECTION_INFO: Record<string, { name: string; page: string; path: st
   aboutTeaser: { name: "نبذة عن الشركة (About teaser)", page: "الرئيسية", path: "/" },
   servicesOverview: { name: "نظرة على الخدمات (Services overview)", page: "الرئيسية", path: "/" },
   clients: { name: "شعارات العملاء (Clients)", page: "الرئيسية", path: "/" },
-  contactCta: { name: "دعوة للتواصل (Contact CTA)", page: "الرئيسية", path: "/" },
+  contactCta: { name: "دعوة للتواصل (Contact CTA)", page: "كل الصفحات", path: "/" },
   about: { name: "الرؤية والرسالة (About)", page: "من نحن", path: "/about" },
   values: { name: "القيم (Values)", page: "من نحن", path: "/about" },
   why: { name: "لماذا نجد (Why Najd)", page: "من نحن", path: "/about" },

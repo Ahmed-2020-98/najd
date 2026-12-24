@@ -52,6 +52,12 @@ body {
   color: #fff;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
 /* Headings use Archivo's extra-wide cut (engineering datasheet feel). */
 .font-display {
   font-stretch: 118%;
@@ -70,6 +76,16 @@ body {
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+/* Top of a page: slides without fading, so it is readable before JavaScript runs. */
+@keyframes settle {
+  from { transform: translateY(18px); }
+}
+.settle {
+  animation: settle 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms) backwards;
+}
+@media (scripting: none) {
+  :is(.theme-dark, .theme-light) .reveal { opacity: 1; transform: none; }
 }
 
 /*
@@ -111,6 +127,35 @@ body {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* Stand-ins for the Arabic web fonts while they load: Arial resized to the same width, so
+   lines break in the same places and nothing jumps when the real fonts arrive. Letters and
+   spaces are sized apart because the web fonts keep them in separate files. The sizes were
+   measured on the Arabic home page at phone widths; Next.js only measures Latin letters. */
+@font-face {
+  font-family: "Alexandria Sized"; font-weight: 400 599; src: local("Arial");
+  size-adjust: 140%; ascent-override: 69.1%; descent-override: 17.9%; line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Alexandria Sized"; font-weight: 600 900; src: local("Arial Bold");
+  size-adjust: 142%; ascent-override: 68.2%; descent-override: 17.7%; line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Plex Arabic Sized"; font-weight: 400 599; src: local("Arial");
+  size-adjust: 112%; ascent-override: 96.9%; descent-override: 37.1%; line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Plex Arabic Sized"; font-weight: 600 900; src: local("Arial Bold");
+  size-adjust: 116%; ascent-override: 93.5%; descent-override: 35.8%; line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Arabic Spaces"; font-weight: 400 900; src: local("Arial");
+  size-adjust: 88%; ascent-override: 110.0%; descent-override: 28.5%; line-gap-override: 0%;
 }
 
 /* Arabic: Alexandria for everything; letter-spacing breaks the joins between Arabic letters. */
@@ -174,8 +219,8 @@ body {
   to { opacity: 1; transform: none; }
 }
 @keyframes draw-in {
-  from { opacity: 0; transform: translate(14px, 14px) scale(0.98); }
-  to { opacity: 1; transform: none; }
+  from { transform: translate(14px, 14px) scale(0.98); }
+  to { transform: none; }
 }
 .rise {
   animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Reveal } from "@/components/reveal";
 
 export function ImageCard({
+  as: Heading = "h3",
   img,
   alt,
   flipRtl = false,
@@ -14,6 +15,7 @@ export function ImageCard({
   className = "",
   children,
 }: {
+  as?: "h2" | "h3";
   img: string;
   alt: string;
   flipRtl?: boolean;
@@ -44,7 +46,7 @@ export function ImageCard({
         {!contain && <div className="absolute inset-0 bg-gradient-to-t from-ink-2/80 via-transparent to-transparent" />}
       </div>
       <div className="flex flex-1 flex-col p-7">
-        <h3 className="font-display text-xl font-bold text-white sm:text-2xl">{title}</h3>
+        <Heading className="font-display text-xl font-bold text-white sm:text-2xl">{title}</Heading>
         {body ? <div className="mt-3 text-[0.95rem] leading-relaxed text-steel">{body}</div> : null}
         {chips?.length ? <Chips items={chips} /> : null}
         {children}

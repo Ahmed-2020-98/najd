@@ -4,6 +4,7 @@ import { tr } from "@/lib/i18n";
 import { Reveal } from "@/components/reveal";
 import { Accent, SectionHeading } from "@/components/themes/dark/section-heading";
 import { alt, flip } from "@/components/ui/cms-image";
+import { LeadImage } from "@/components/ui/lead-image";
 import { RichText } from "@/components/ui/rich-text";
 
 export function TankInspection({ c, locale }: SectionProps<"tankInspection">) {
@@ -12,14 +13,15 @@ export function TankInspection({ c, locale }: SectionProps<"tankInspection">) {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-end gap-12 lg:grid-cols-[1fr_1.1fr]">
           <SectionHeading
+            as="h1"
             index="05"
             eyebrow={tr(c.eyebrow, locale)}
             title={<Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />}
             intro={tr(c.intro, locale)}
           />
-          <Reveal delay={150} className="relative overflow-hidden rounded-3xl border border-white/10">
+          <Reveal eager delay={150} className="relative overflow-hidden rounded-3xl border border-white/10">
             <div className={flip(c.heroImage)}>
-              <Image src={c.heroImage.src} alt={alt(c.heroImage, locale)} width={2000} height={1131} sizes="(min-width: 1024px) 50vw, 100vw" className="h-auto w-full" />
+              <LeadImage src={c.heroImage.src} alt={alt(c.heroImage, locale)} width={2000} height={1131} sizes="(min-width: 1024px) 50vw, 100vw" className="h-auto w-full" />
             </div>
           </Reveal>
         </div>
@@ -33,7 +35,7 @@ export function TankInspection({ c, locale }: SectionProps<"tankInspection">) {
                 </div>
               </div>
               <div>
-                <h3 className="font-display text-lg font-bold text-white sm:text-xl">{tr(m.title, locale)}</h3>
+                <h2 className="font-display text-lg font-bold text-white sm:text-xl">{tr(m.title, locale)}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-steel">{tr(m.body, locale)}</p>
               </div>
             </Reveal>
@@ -44,7 +46,7 @@ export function TankInspection({ c, locale }: SectionProps<"tankInspection">) {
                 <Image src={c.reports.image.src} alt={alt(c.reports.image, locale)} fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover" />
               </div>
             </div>
-            <h3 className="mt-5 font-display text-xl font-bold text-white">{tr(c.reports.title, locale)}</h3>
+            <h2 className="mt-5 font-display text-xl font-bold text-white">{tr(c.reports.title, locale)}</h2>
             <p className="mt-2 text-sm leading-relaxed text-white/75">
               <RichText text={tr(c.reports.body, locale)} />
             </p>

@@ -89,7 +89,7 @@ export function AboutTeaser({ c, locale }: SectionProps<"aboutTeaser">) {
   );
 }
 
-/** Closing call to action for the home page. */
+/** Closing call to action on every page except Contact. */
 export function ContactCta({ c, locale, background }: SectionProps<"contactCta"> & { background: { src: string; flip?: boolean } }) {
   return (
     <section className="relative isolate overflow-hidden bg-ink py-24">

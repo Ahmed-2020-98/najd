@@ -11,12 +11,13 @@ export function About({ c, locale }: SectionProps<"about">) {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
           <SectionHeading
+            as="h1"
             index="01"
             eyebrow={tr(c.eyebrow, locale)}
             title={<Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />}
             intro={tr(c.intro, locale)}
           />
-          <Reveal delay={150} className="relative mx-auto w-56 sm:w-72 lg:w-80">
+          <Reveal eager delay={150} className="relative mx-auto w-56 sm:w-72 lg:w-80">
             <div className="absolute inset-8 rounded-full bg-cyan/25 blur-3xl" />
             <Image
               src="/assets/img/h3-emblem.webp"
@@ -47,7 +48,7 @@ export function About({ c, locale }: SectionProps<"about">) {
                 </span>
               </div>
               <div className="relative -mt-12 p-8 pt-0">
-                <h3 className="font-display text-2xl font-bold text-white sm:text-3xl">{tr(card.title, locale)}</h3>
+                <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">{tr(card.title, locale)}</h2>
                 {card.paragraphs.map((p, j) => (
                   <p key={j} className="mt-4 leading-relaxed text-steel">
                     {tr(p, locale)}

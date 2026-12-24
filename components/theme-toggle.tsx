@@ -4,18 +4,19 @@ import { useEffect, useSyncExternalStore } from "react";
 
 type Theme = "dark" | "light";
 const KEY = "najd-theme";
-const EVENT = "najd-theme";
+/** Fired on window whenever the design changes. */
+export const THEME_EVENT = "najd-theme";
 
 const read = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
 
 function subscribe(cb: () => void) {
-  window.addEventListener(EVENT, cb);
-  return () => window.removeEventListener(EVENT, cb);
+  window.addEventListener(THEME_EVENT, cb);
+  return () => window.removeEventListener(THEME_EVENT, cb);
 }
 
 function apply(next: Theme) {
   document.documentElement.dataset.theme = next;
-  window.dispatchEvent(new Event(EVENT));
+  window.dispatchEvent(new Event(THEME_EVENT));
 }
 
 /** Sun/moon switch between the dark design and the light design. Remembers the choice. */

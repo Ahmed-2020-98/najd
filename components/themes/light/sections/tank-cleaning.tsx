@@ -17,7 +17,7 @@ export function TankCleaning({ c, locale }: SectionProps<"tankCleaning">) {
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <SectionHeading tone="dark" index="07" eyebrow={tr(c.eyebrow, locale)} title={<Accent tone="dark" title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />} intro={tr(c.intro, locale)} />
+            <SectionHeading as="h1" tone="dark" index="07" eyebrow={tr(c.eyebrow, locale)} title={<Accent tone="dark" title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />} intro={tr(c.intro, locale)} />
             <Reveal delay={150} className="mt-10 grid grid-cols-3 border-y border-white/10">
               {c.stats.map((s, i) => (
                 <div key={i} className={`py-5 ${i > 0 ? "border-s border-white/10 ps-4" : ""}`}>
@@ -29,7 +29,7 @@ export function TankCleaning({ c, locale }: SectionProps<"tankCleaning">) {
               ))}
             </Reveal>
           </div>
-          <Reveal delay={100} className="group relative">
+          <Reveal eager delay={100} className="group relative">
             <Reticle tone="dark" />
             <div className="chamfer chamfer-lg bg-white/15 p-px">
               <div className={`chamfer chamfer-lg overflow-hidden ${flip(c.productImage)}`}>
@@ -47,7 +47,7 @@ export function TankCleaning({ c, locale }: SectionProps<"tankCleaning">) {
           {c.features.map((f, i) => (
             <ChamferCard key={i} delay={i * 80} tone="dark" code={`C-0${i + 1}`}>
               <div className="p-6">
-                <h3 className="font-display text-lg font-bold text-white">{tr(f.title, locale)}</h3>
+                <h2 className="font-display text-lg font-bold text-white">{tr(f.title, locale)}</h2>
                 <p className="mt-3 text-sm leading-relaxed text-steel">{tr(f.body, locale)}</p>
               </div>
             </ChamferCard>
@@ -57,7 +57,7 @@ export function TankCleaning({ c, locale }: SectionProps<"tankCleaning">) {
         <ChamferCard tone="dark" className="mt-12" code={`C-0${c.features.length + 1}`} label={tr(c.diagramTitle, locale)}>
           <div className="p-6 sm:p-10">
             <p className="mb-6 max-w-xl text-sm text-steel">{tr(c.diagramBody, locale)}</p>
-            <div className="-mx-2 overflow-x-auto px-2 pb-2">
+            <div role="region" aria-label={tr(c.diagramTitle, locale)} tabIndex={0} className="-mx-2 overflow-x-auto px-2 pb-2">
               <div className="min-w-[640px]">
                 <CleaningDiagram locale={locale} />
               </div>

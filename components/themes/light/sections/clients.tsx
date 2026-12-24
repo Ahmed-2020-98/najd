@@ -11,7 +11,7 @@ export function Clients({ c, locale }: SectionProps<"clients">) {
         <SectionHeading align="center" index="03" eyebrow={tr(c.eyebrow, locale)} title={tr(c.title, locale)} />
         <ul className="mt-14 grid grid-cols-2 border-s border-t border-line sm:grid-cols-3 lg:grid-cols-6">
           {c.logos.map((l, i) => (
-            <Reveal as="li" key={i} delay={i * 60} className="group flex aspect-[3/2] items-center justify-center border-b border-e border-line bg-white p-6 transition duration-300 hover:bg-indigo-wash hover:shadow-[inset_0_0_0_1px_var(--color-indigo)]">
+            <Reveal as="li" key={i} delay={i * 60} className="group flex aspect-[3/2] min-h-0 items-center justify-center border-b border-e border-line bg-white p-6 transition duration-300 hover:bg-indigo-wash hover:shadow-[inset_0_0_0_1px_var(--color-indigo)]">
               <Image
                 src={l.image.src}
                 alt={tr(l.name, locale)}

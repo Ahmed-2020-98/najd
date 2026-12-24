@@ -1,16 +1,16 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { SectionProps } from "@/lib/content";
 import { href, tr } from "@/lib/i18n";
 import { alt, darkSrc, flip } from "@/components/ui/cms-image";
+import { LeadImage } from "@/components/ui/lead-image";
 
 export function Hero({ c, locale }: SectionProps<"hero">) {
   return (
     <section id="top" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
       <div className={`absolute inset-0 -z-20 ${flip(c.image)}`}>
-        <Image src={darkSrc(c.image)} alt={alt(c.image, locale)} fill preload sizes="100vw" className="object-cover object-[70%_center]" />
+        <LeadImage theme="dark" src={darkSrc(c.image)} alt={alt(c.image, locale)} fill sizes="100vw" className="object-cover object-[70%_center]" />
       </div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/75 to-ink/10 rtl:bg-gradient-to-l" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/75 to-ink/60 sm:to-ink/10 rtl:bg-gradient-to-l" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-transparent to-ink/40" />
       <div className="grid-lines absolute inset-0 -z-10 opacity-40 [mask-image:linear-gradient(to_right,black,transparent_60%)] rtl:[mask-image:linear-gradient(to_left,black,transparent_60%)]" />
 
@@ -49,7 +49,7 @@ export function Hero({ c, locale }: SectionProps<"hero">) {
       <div className="relative border-t border-white/10 bg-ink/60 backdrop-blur-md">
         <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-5 sm:px-8 lg:grid-cols-4">
           {c.stats.map((s, i) => (
-            <div key={i} className="flex flex-col-reverse py-6 pe-4">
+            <div key={i} className="flex flex-col-reverse justify-end py-6 pe-4">
               <dt className="mt-1 text-sm leading-snug text-steel">{tr(s.label, locale)}</dt>
               <dd className="font-display text-2xl font-bold text-white sm:text-3xl">{tr(s.value, locale)}</dd>
             </div>

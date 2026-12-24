@@ -6,22 +6,23 @@ import { Reveal } from "@/components/reveal";
 import { Accent, SectionHeading } from "@/components/themes/light/section-heading";
 import { ChamferCard, ChamferFrame } from "@/components/ui/chamfer-card";
 import { alt, flip } from "@/components/ui/cms-image";
+import { LeadImage } from "@/components/ui/lead-image";
 import { FieldGallery } from "@/components/themes/light/field-gallery";
 
 export function Pipeline({ c, locale }: SectionProps<"pipeline">) {
   return (
     <section id="pipeline" className="relative bg-white pb-24 pt-32 sm:pb-32 sm:pt-40">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading index="06" eyebrow={tr(c.eyebrow, locale)} title={<Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />} intro={tr(c.intro, locale)} />
-        <Reveal delay={100} className="mt-12">
+        <SectionHeading as="h1" index="06" eyebrow={tr(c.eyebrow, locale)} title={<Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />} intro={tr(c.intro, locale)} />
+        <Reveal eager delay={100} className="mt-12">
           <ChamferFrame size="chamfer-lg" className="aspect-[21/8]">
             <div className={`absolute inset-0 ${flip(c.banner)}`}>
-              <Image src={c.banner.src} alt={alt(c.banner, locale)} fill sizes="(min-width: 1280px) 1216px, 100vw" className="object-cover" />
+              <LeadImage theme="light" src={c.banner.src} alt={alt(c.banner, locale)} fill sizes="(min-width: 1280px) 1216px, 100vw" className="object-cover" />
             </div>
           </ChamferFrame>
         </Reveal>
         <div className="mt-16 grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
-          <Reveal>
+          <Reveal eager>
             <BeforeAfter
               before={c.before.src}
               after={c.after.src}
@@ -33,13 +34,13 @@ export function Pipeline({ c, locale }: SectionProps<"pipeline">) {
             />
           </Reveal>
           <Reveal delay={120}>
-            <h3 className="font-display text-2xl font-bold text-ink sm:text-3xl">{tr(c.rehabTitle, locale)}</h3>
+            <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">{tr(c.rehabTitle, locale)}</h2>
             <p className="mt-4 leading-relaxed text-muted">{tr(c.rehabBody, locale)}</p>
             <p className="mt-4 text-sm text-muted/80">{tr(c.sliderHint, locale)}</p>
           </Reveal>
         </div>
         {c.gallery && (
-          <FieldGallery eyebrow={tr(c.fieldEyebrow, locale)} title={tr(c.fieldTitle, locale)} body={tr(c.fieldBody, locale)} images={c.gallery} locale={locale} />
+          <FieldGallery as="h2" eyebrow={tr(c.fieldEyebrow, locale)} title={tr(c.fieldTitle, locale)} body={tr(c.fieldBody, locale)} images={c.gallery} locale={locale} />
         )}
         <div className="dim-siblings mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {c.systems.map((s, i) => {
@@ -52,7 +53,7 @@ export function Pipeline({ c, locale }: SectionProps<"pipeline">) {
                   </div>
                 </div>
                 <div className="flex-1 p-5">
-                  <h3 className="font-display text-lg font-bold text-ink">{tr(s.title, locale)}</h3>
+                  <h2 className="font-display text-lg font-bold text-ink">{tr(s.title, locale)}</h2>
                   <dl className="mt-4 text-sm">
                     {s.specs.map((sp, j) => (
                       <div key={j} className="flex justify-between gap-3 border-t border-dashed border-line py-2">

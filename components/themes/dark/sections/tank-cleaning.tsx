@@ -18,6 +18,7 @@ export function TankCleaning({ c, locale }: SectionProps<"tankCleaning">) {
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <SectionHeading
+              as="h1"
               index="07"
               eyebrow={tr(c.eyebrow, locale)}
               title={
@@ -39,7 +40,7 @@ export function TankCleaning({ c, locale }: SectionProps<"tankCleaning">) {
               ))}
             </Reveal>
           </div>
-          <Reveal delay={100} className="relative">
+          <Reveal eager delay={100} className="relative">
             <div className="absolute -inset-6 rounded-[2rem] bg-amber/20 blur-3xl" />
             <div className="relative overflow-hidden rounded-3xl border border-amber/30">
               <div className={flip(c.productImage)}>
@@ -64,7 +65,7 @@ export function TankCleaning({ c, locale }: SectionProps<"tankCleaning">) {
           {c.features.map((f, i) => (
             <Reveal key={i} delay={i * 90} className="glass rounded-3xl p-7">
               <span className="font-display text-sm font-bold text-amber">0{i + 1}</span>
-              <h3 className="mt-3 font-display text-lg font-bold text-white">{tr(f.title, locale)}</h3>
+              <h2 className="mt-3 font-display text-lg font-bold text-white">{tr(f.title, locale)}</h2>
               <p className="mt-3 text-sm leading-relaxed text-steel">{tr(f.body, locale)}</p>
             </Reveal>
           ))}
@@ -72,10 +73,10 @@ export function TankCleaning({ c, locale }: SectionProps<"tankCleaning">) {
 
         <Reveal className="glass mt-16 rounded-3xl p-6 sm:p-10">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <h3 className="font-display text-2xl font-bold text-white">{tr(c.diagramTitle, locale)}</h3>
+            <h2 className="font-display text-2xl font-bold text-white">{tr(c.diagramTitle, locale)}</h2>
             <p className="max-w-md text-sm text-steel">{tr(c.diagramBody, locale)}</p>
           </div>
-          <div className="-mx-2 overflow-x-auto px-2 pb-2">
+          <div role="region" aria-label={tr(c.diagramTitle, locale)} tabIndex={0} className="-mx-2 overflow-x-auto px-2 pb-2">
             <div className="min-w-[640px]">
               <CleaningDiagram locale={locale} idPrefix="d-cd" />
             </div>

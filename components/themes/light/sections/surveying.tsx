@@ -12,7 +12,7 @@ export function Surveying({ c, locale }: SectionProps<"surveying">) {
       <PointCloud className="pointer-events-none absolute inset-x-0 top-0 h-[480px] w-full [mask-image:linear-gradient(to_bottom,black_45%,transparent)]" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="pt-28 sm:pt-36">
-          <SectionHeading index="09" eyebrow={tr(c.eyebrow, locale)} title={<Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />} intro={tr(c.intro, locale)} />
+          <SectionHeading as="h1" index="09" eyebrow={tr(c.eyebrow, locale)} title={<Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />} intro={tr(c.intro, locale)} />
         </div>
         <Reveal className="mt-10 flex flex-wrap gap-2">
           {c.tags.map((t, i) => (
@@ -27,6 +27,7 @@ export function Surveying({ c, locale }: SectionProps<"surveying">) {
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {c.cards.map((card, i) => (
             <ImageCard
+              as="h2"
               key={i}
               code={`M-0${i + 1}`}
               delay={(i % 2) * 110}

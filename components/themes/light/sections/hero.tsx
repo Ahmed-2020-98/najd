@@ -1,8 +1,8 @@
-import Image from "next/image";
 import type { SectionProps } from "@/lib/content";
 import { href, tr } from "@/lib/i18n";
 import { PrimaryButton, TextLink } from "@/components/ui/buttons";
 import { alt, flip } from "@/components/ui/cms-image";
+import { LeadImage } from "@/components/ui/lead-image";
 
 /**
  * Light hero: engineering grid paper, oversized headline, and the illustration
@@ -43,7 +43,7 @@ export function Hero({ c, locale }: SectionProps<"hero">) {
             <div className="chamfer chamfer-lg relative bg-ink p-px">
               <div className="chamfer chamfer-lg relative aspect-[3/2] overflow-hidden bg-white">
                 <div className={`absolute inset-0 ${flip(c.image)}`}>
-                  <Image src={c.image.src} alt={alt(c.image, locale)} fill preload sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+                  <LeadImage theme="light" src={c.image.src} alt={alt(c.image, locale)} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
                 </div>
               </div>
             </div>

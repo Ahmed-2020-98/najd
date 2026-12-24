@@ -10,6 +10,8 @@ function cmsImagePatterns() {
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // app/global-not-found.tsx: with one root layout per language there is no shared one to hold a 404 page.
+  experimental: { globalNotFound: true },
   images: {
     qualities: [75, 85],
     formats: ["image/avif", "image/webp"],

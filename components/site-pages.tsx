@@ -1,36 +1,35 @@
 import type { Metadata } from "next";
 import { getContent, type PageSlug } from "@/lib/content";
 import { href, tr, type Locale } from "@/lib/i18n";
+import { DEPLOY_URL, PAGE_PATHS } from "@/lib/site";
+import { JsonLd } from "./json-ld";
 import * as D from "./themes/dark/sections";
 import * as L from "./themes/light/sections";
 import { Themed } from "./themed";
 
-const paths: Record<PageSlug, string> = {
-  home: "/",
-  about: "/about",
-  services: "/services",
-  "tank-inspection": "/tank-inspection",
-  pipeline: "/pipeline",
-  "tank-cleaning": "/tank-cleaning",
-  equipment: "/equipment",
-  surveying: "/surveying",
-  contact: "/contact",
-};
-
-/** Title, description and hreflang alternates for a page, from the CMS. */
+/** Title, description, hreflang alternates and share card for a page, from the CMS. */
 export async function pageMetadata(slug: PageSlug, locale: Locale): Promise<Metadata> {
   const { pages } = await getContent();
   const meta = pages[slug];
-  const path = paths[slug];
+  const path = PAGE_PATHS[slug];
   const title = tr(meta.title, locale);
+  const description = tr(meta.description, locale);
   return {
     title: slug === "home" ? { absolute: title } : title,
-    description: tr(meta.description, locale),
+    description,
     alternates: {
       canonical: href(path, locale),
       languages: { en: href(path, "en"), ar: href(path, "ar"), "x-default": href(path, "en") },
     },
-    openGraph: { locale: locale === "ar" ? "ar_SA" : "en_US" },
+    openGraph: {
+      type: "website",
+      siteName: locale === "ar" ? "نجد للروبوتات" : "Najd Robotics",
+      locale: locale === "ar" ? "ar_SA" : "en_US",
+      title,
+      description,
+      images: [{ url: `${DEPLOY_URL}/${locale === "ar" ? "og-ar" : "og"}.jpg`, width: 1200, height: 630, alt: title }],
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 
@@ -46,7 +45,6 @@ const PAGES = {
       {s.aboutTeaser && <X.AboutTeaser c={s.aboutTeaser} locale={locale} />}
       {s.servicesOverview && s.site && <X.ServicesOverview c={s.servicesOverview} locale={locale} learnMore={tr(s.site.learnMore, locale)} />}
       {s.clients && <X.Clients c={s.clients} locale={locale} />}
-      {s.contactCta && <X.ContactCta c={s.contactCta} locale={locale} background={s.contact?.background ?? { src: "/assets/img/l2-contact-skyline.webp", flip: true }} />}
     </>
   ),
   about: (s: Sections, locale: Locale, X: Lib) => (
@@ -74,8 +72,21 @@ const PAGES = {
 
 async function render(slug: PageSlug, locale: Locale) {
   const { sections } = await getContent();
-  const page = PAGES[slug];
-  return <Themed dark={page(sections, locale, D)} light={page(sections, locale, L as unknown as Lib)} />;
+  const page = (X: Lib) => (
+    <>
+      {PAGES[slug](sections, locale, X)}
+      {/* Every page ends with a way to get in touch; the contact page already is one. */}
+      {slug !== "contact" && sections.contactCta && (
+        <X.ContactCta c={sections.contactCta} locale={locale} background={sections.contact?.background ?? { src: "/assets/img/l2-contact-skyline.webp", flip: true }} />
+      )}
+    </>
+  );
+  return (
+    <>
+      <JsonLd slug={slug} locale={locale} />
+      <Themed dark={page(D)} light={page(L as unknown as Lib)} />
+    </>
+  );
 }
 
 export const HomePage = ({ locale }: P) => render("home", locale);

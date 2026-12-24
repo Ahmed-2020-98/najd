@@ -2,6 +2,7 @@ import { Photo } from "@/components/ui/photo";
 import { ChamferCard } from "@/components/ui/chamfer-card";
 
 export function ImageCard({
+  as: Heading = "h3",
   img,
   alt,
   flipRtl = false,
@@ -14,6 +15,7 @@ export function ImageCard({
   className = "",
   children,
 }: {
+  as?: "h2" | "h3";
   img: string;
   alt: string;
   flipRtl?: boolean;
@@ -32,7 +34,7 @@ export function ImageCard({
         <Photo src={img} alt={alt} flip={flipRtl} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" />
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-xl font-bold text-ink">{title}</h3>
+        <Heading className="font-display text-xl font-bold text-ink">{title}</Heading>
         {body ? <div className="mt-3 text-[0.95rem] leading-relaxed text-muted">{body}</div> : null}
         {chips?.length ? <Chips items={chips} /> : null}
         {children}

@@ -13,12 +13,13 @@ export function About({ c, locale }: SectionProps<"about">) {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-[1.5fr_1fr]">
           <SectionHeading
+            as="h1"
             index="01"
             eyebrow={tr(c.eyebrow, locale)}
             title={<Accent title={tr(c.title, locale)} accent={tr(c.titleAccent, locale)} />}
             intro={tr(c.intro, locale)}
           />
-          <Reveal delay={150} className="mx-auto w-56 sm:w-72">
+          <Reveal eager delay={150} className="mx-auto w-56 sm:w-72">
             <BrandEmblem />
           </Reveal>
         </div>
@@ -29,7 +30,7 @@ export function About({ c, locale }: SectionProps<"about">) {
                 <Photo src={card.image.src} alt={alt(card.image, locale)} flip={card.image.flip} sizes="(min-width: 768px) 45vw, 100vw" />
               </div>
               <div className="p-7">
-                <h3 className="font-display text-2xl font-bold text-ink">{tr(card.title, locale)}</h3>
+                <h2 className="font-display text-2xl font-bold text-ink">{tr(card.title, locale)}</h2>
                 {card.paragraphs.map((p, j) => (
                   <p key={j} className="mt-4 leading-relaxed text-muted">
                     {tr(p, locale)}

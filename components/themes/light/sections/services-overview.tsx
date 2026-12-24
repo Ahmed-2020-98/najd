@@ -29,24 +29,24 @@ export function ServicesOverview({ c, locale, learnMore }: SectionProps<"service
             <Reveal key={i} delay={(i % 3) * 90} className="lift group relative">
               <Reticle />
               <Link href={href(it.href, locale)} className="chamfer block h-full bg-line p-px">
-                <span className="chamfer flex h-full flex-col bg-white">
+                <div className="chamfer flex h-full flex-col bg-white">
                   <DataHead code={`0${i + 1}`} />
-                  <span className={`relative block aspect-[16/10] overflow-hidden border-b border-line ${it.product ? productBackdrop : "bg-paper"}`}>
+                  <div className={`relative aspect-[16/10] overflow-hidden border-b border-line ${it.product ? productBackdrop : "bg-paper"}`}>
                     {it.product ? (
                       <Image src={it.image.src} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-contain p-8 transition duration-700 group-hover:scale-105" />
                     ) : (
                       <Photo src={it.image.src} alt="" flip={it.image.flip} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
                     )}
-                  </span>
-                  <span className="flex flex-1 flex-col p-6">
-                    <span className="font-display text-xl font-bold text-ink">{tr(it.title, locale)}</span>
-                    <span className="mt-2 flex-1 text-sm leading-relaxed text-muted">{tr(it.body, locale)}</span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="font-display text-xl font-bold text-ink">{tr(it.title, locale)}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{tr(it.body, locale)}</p>
                     <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-indigo">
                       {learnMore}
                       <Arrow className="h-4 w-4" />
                     </span>
-                  </span>
-                </span>
+                  </div>
+                </div>
               </Link>
             </Reveal>
           ))}
@@ -78,7 +78,7 @@ export function AboutTeaser({ c, locale }: SectionProps<"aboutTeaser">) {
         {customImage(c.image) ? (
           <Reveal delay={150} className="mx-auto w-full max-w-sm">
             <div className="group lift relative">
-              <div className="chamfer chamfer-lg relative aspect-square overflow-hidden border border-line bg-paper-2">
+              <div className="chamfer chamfer-lg relative aspect-square overflow-hidden border border-line bg-paper">
                 <Photo src={c.image.src} alt={alt(c.image, locale)} flip={c.image.flip} sizes="(min-width: 1024px) 24rem, 90vw" />
               </div>
               <Reticle />
@@ -94,7 +94,7 @@ export function AboutTeaser({ c, locale }: SectionProps<"aboutTeaser">) {
   );
 }
 
-/** Closing call to action for the home page: a navy band, the one dark moment before the footer. */
+/** Closing call to action on every page except Contact: a navy band, the one dark moment before the footer. */
 export function ContactCta({ c, locale, background }: SectionProps<"contactCta"> & { background: { src: string; flip?: boolean } }) {
   return (
     <section className="relative overflow-hidden bg-white py-20 sm:py-24">
