@@ -22,7 +22,14 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   // app/global-not-found.tsx: with one root layout per language there is no shared one to hold a 404 page.
-  experimental: { globalNotFound: true },
+  experimental: {
+    globalNotFound: true,
+    // GoDaddy's preview runs `next dev` where only the app's own port may be opened; the default
+    // (child processes that talk over a local port) fails there, so CSS is compiled in threads.
+    turbopackPluginRuntimeStrategy: "workerThreads",
+  },
+  // The preview address, so its pages can load the dev server's scripts.
+  allowedDevOrigins: ["**.airoapp.ai"],
   redirects: () =>
     // Browsers request Arabic addresses percent-encoded, so that is the form to match.
     OLD_SITE_PATHS.map(([from, to]) => ({ source: encodeURI(from), destination: to, permanent: true })),
