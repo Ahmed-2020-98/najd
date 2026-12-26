@@ -1,7 +1,7 @@
 import type { PageSlug } from "./content";
 
 /** The site's official address: canonical links, hreflang, sitemap and structured data. */
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.najdrobotics.com";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://najdrobotics.com";
 
 /**
  * Where this build is actually served. Share pictures load from here: until the official
